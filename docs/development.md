@@ -133,7 +133,7 @@ usos_uam:
   callback_url: http://localhost:3000/auth/uam_usos/callback
 ```
 
-W zależności od uczelni i instalacji USOS, klucze generuje administrator bądź generujesz je sam. Proces opisano w [configuration.md](configuration.md#klucze-usos-usos_uam).
+Klucze uzyskuje się w instalacji USOS swojej uczelni. Na UAM generujesz je sam, na innych uczelniach może to wymagać kontaktu z administratorami USOS. Proces opisano w [configuration.md](configuration.md#proces-uzyskania-kluczy).
 
 ## Credentiale
 
