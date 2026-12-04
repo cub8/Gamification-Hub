@@ -29,7 +29,7 @@ gem 'crass', '>= 1.0.8' # To adress 1.0.7 vulnerability
 gem 'csv', '~> 3.3' # CSV generation for story-group configuration exports/imports
 gem 'erb', '>= 6.0.4' # To address 6.0.2 vulnerability
 gem 'haml-rails', '~> 3.0' # For easier writing HTML with embedded Ruby
-gem 'image_processing', '~> 1.2' # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
+gem 'image_processing', '~> 2.0' # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem 'omniauth', '~> 2.1' # OAuth framework
 gem 'omniauth-oauth', '~> 1.2' # OAuth 1.0
 gem 'omniauth-rails_csrf_protection', '~> 2.0' # OAuth CSRF compatibility
@@ -38,6 +38,7 @@ gem 'rack-attack', '~> 6.8.0' # For throttling incoming request in authenticatio
 gem 'rails-i18n', '~> 8.0' # For internationalization [https://github.com/svenfuchs/rails-i18n]
 gem 'rondo_form', '~> 1.0' # For nested forms
 gem 'rqrcode', '~> 3.0' # For generating QR codes
+gem 'ruby-vips', '~> 2.2' # processor for Active Storage variants and image analysis
 gem 'tzinfo-data', '~> 1', platforms: %i[windows jruby] # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'view_component', '~> 4.15' # Reusable, testable & encapsulated view components [https://viewcomponent.org/]
 
