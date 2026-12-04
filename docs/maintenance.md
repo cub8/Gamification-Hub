@@ -19,7 +19,7 @@ Dokument zakłada znajomość Linuksa i Dockera, ale niekoniecznie Railsów.
 | zwolnić miejsce na dysku              | [Sprzątanie dysku](#sprzątanie-dysku)                               |
 | zabezpieczyć dane                     | [Kopie zapasowe](#kopie-zapasowe)                                   |
 | zmienić hasło lub klucz               | [Rotacja sekretów](#rotacja-sekretów)                               |
-| założyć pierwsze konto administratora | [Pierwszy administrator globalny](#pierwszy-administrator-globalny) |
+| założyć pierwsze konta administratorów | [Pierwsi administratorzy](#pierwsi-administratorzy)                 |
 | zdiagnozować awarię                   | [Typowe awarie](#typowe-awarie)                                     |
 
 ## Szybki test stanu instancji
@@ -368,11 +368,50 @@ bin/kamal deploy
 
 **Gdy nie działa:** kroki 1 i 2 muszą się zgadzać. Jeśli aplikacja nie łączy się z bazą, przywróć stare hasło w pliku i wdróż ponownie.
 
-## Pierwszy administrator globalny
+## Pierwsi administratorzy
 
-Na świeżej instancji nie ma żadnych kont. Konta studentów powstają same przy pierwszym logowaniu przez USOS ([architecture.md](architecture.md#użytkownicy-i-role)), ale pierwszego administratora trzeba utworzyć ręcznie w [konsoli Rails](#konsola-rails).
+Na świeżej instancji nie ma żadnych kont. Konta studentów powstają same przy pierwszym logowaniu przez USOS ([architecture.md](architecture.md#użytkownicy-i-role)), ale uprawnienia administratora trzeba nadać ręcznie w [konsoli Rails](#konsola-rails).
 
-TODO(autor): potwierdzić i opisać sprawdzoną procedurę założenia pierwszego administratora globalnego (konto powstałe przed pierwszym logowaniem przez USOS lub e-mail, zachowanie roli przy pierwszym logowaniu, dostępność logowania e-mailem bez poczty). Dopóki nie zostanie opisana, nie zakładaj, że da się ją wykonać wyłącznie według tego akapitu.
+### Administrator organizacji (USOS)
+
+Administrator organizacji zarządza użytkownikami swojej organizacji. Organizacja powiązana z USOS powstaje sama przy pierwszym logowaniu przez USOS ([configuration.md](configuration.md#organizacja-usos)), więc najprościej założyć konto przez zwykłe logowanie, a następnie podnieść mu rolę.
+
+**Kroki:**
+
+1. Zaloguj się do aplikacji przez USOS na konto, które ma zostać administratorem. Konto powstaje z rolą *student* i zostaje przypisane do organizacji USOS.
+2. Otwórz [konsolę Rails](#konsola-rails) i nadaj temu kontu rolę `organization_admin`:
+
+   ```ruby
+   user = User.find_by(email: 'admin@uczelnia.example')   # e-mail, który USOS zwrócił dla tego konta
+   user.organization                                      # kontrola: powinna to być organizacja USOS
+   user.organization_admin!                               # ustawia rolę i zapisuje rekord
+   ```
+
+   `organization_admin!` to metoda wygenerowana przez `enum` w modelu `User`: zmienia rolę i od razu ją zapisuje, więc osobne `save` nie jest potrzebne.
+
+**Weryfikacja:** `user.reload.organization_admin?` zwraca `true`. Po ponownym zalogowaniu przez USOS konto ma dostęp do zarządzania użytkownikami organizacji.
+
+**Gdy nie działa:** `nil` zamiast użytkownika oznacza, że e-mail nie zgadza się z tym, który zwrócił USOS (sprawdź `User.last`) albo że konto jeszcze nie powstało (wróć do kroku 1).
+
+Zmiana roli nie zmienia przypisania do organizacji: konto zostaje w organizacji USOS, którą zarządza.
+
+### Administrator globalny
+
+Administrator globalny zarządza organizacjami. Nie musi należeć do żadnej organizacji, więc konto można założyć od razu w konsoli, bez logowania przez USOS. Zaloguj się na nie przez link logowania wysłany e-mailem (magic link), dlatego użyj własnego, działającego adresu.
+
+**Kroki:**
+
+1. Otwórz [konsolę Rails](#konsola-rails) i utwórz konto:
+
+   ```ruby
+   User.create!(email: 'ty@example.com', full_name: 'Imię Nazwisko', role: :global_admin)
+   ```
+
+2. Na stronie logowania podaj ten adres e-mail i kliknij w link z wiadomości (ważny 5 minut, jednorazowy).
+
+**Weryfikacja:** `User.find_by(email: 'ty@example.com').global_admin?` zwraca `true`, a po zalogowaniu widzisz zarządzanie organizacjami.
+
+**Gdy nie działa:** wiadomość nie przychodzi, jeśli poczta nie jest skonfigurowana ([configuration.md](configuration.md#poczta-smtp-tbd)). Link logowania zależy od poczty, a logowanie przez USOS nie.
 
 ## Dane przykładowe na produkcji
 

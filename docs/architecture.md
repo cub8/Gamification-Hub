@@ -68,7 +68,7 @@ Skąd biorą się konta:
 - **Logowanie przez USOS**: konto powstaje przy pierwszym logowaniu, z rolą *student*, a dane (imię, nazwisko, e-mail, numer albumu) pochodzą z USOS.
 - **Link logowania przez e-mail** (magic link): dla istniejących kont. Link jest jednorazowy i ważny 5 minut, a liczbę prób ogranicza Rack::Attack.
 - **Zaproszenia**: nauczycieli zaprasza się do grupy przez e-mail, a studenci dołączają do grup przez kod lub kod QR.
-- **Administratorzy**: patrz [maintenance.md](maintenance.md#pierwszy-administrator-globalny).
+- **Administratorzy**: patrz [maintenance.md](maintenance.md#pierwsi-administratorzy).
 
 ## Model domenowy
 

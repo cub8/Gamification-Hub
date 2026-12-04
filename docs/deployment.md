@@ -25,11 +25,11 @@ flowchart TB
     W -.->|OAuth 1.0a| USOS[USOS]
 ```
 
-| Kontener | Rola |
-| :-- | :-- |
-| `web` | Aplikacja: Thruster (kompresja, cache zasobów) przed serwerem Puma. Nasłuchuje na porcie 80 w kontenerze. |
-| `job` | Ten sam obraz, polecenie `bin/jobs`: zadania w tle (Solid Queue), np. wysyłka wiadomości i sprzątanie. |
-| `db` | PostgreSQL 18 jako *accessory* Kamala. Port jest wystawiony wyłącznie na `127.0.0.1` serwera. |
+| Kontener      | Rola                                                                                                                |
+| :------------ | :------------------------------------------------------------------------------------------------------------------ |
+| `web`         | Aplikacja: Thruster (kompresja, cache zasobów) przed serwerem Puma. Nasłuchuje na porcie 80 w kontenerze.           |
+| `job`         | Ten sam obraz, polecenie `bin/jobs`: zadania w tle (Solid Queue), np. wysyłka wiadomości i sprzątanie.              |
+| `db`          | PostgreSQL 18 jako *accessory* Kamala. Port jest wystawiony wyłącznie na `127.0.0.1` serwera.                       |
 | `kamal-proxy` | Dodawany przez Kamala: kieruje ruch do `web`, sprawdza zdrowie aplikacji (`/up`) i umożliwia wdrożenia bez przerwy. |
 
 Aplikacja używa **czterech baz** w jednym serwerze PostgreSQL: `primary` (dane), `cache`, `queue` i `cable`. Tworzy je i uzupełnia automatycznie `bin/rails db:prepare`, które kontener `web` wykonuje przy każdym starcie.
@@ -46,7 +46,7 @@ Szczegółowy opis składników: [architecture.md](architecture.md).
 - Docker (Kamal potrafi go doinstalować, jeśli użytkownik SSH ma uprawnienia root),
 - konto użytkownika, na które logujesz się po SSH kluczem, z prawem uruchamiania `docker` (grupa `docker`),
 - port 80 dostępny dla kamal-proxy (i 443, jeśli używasz Let's Encrypt),
-- około 2 GB RAM i kilka GB dysku na obrazy i dane (TODO(autor): doprecyzować minimalne wymagania na podstawie obciążenia).
+- co najmniej 1 GB RAM i kilka GB dysku na obrazy i dane. Maszyna na której aplikacja działa dla ok. 60 użytkowników ma 1 GB RAM, 1 vCPU oraz 10 GB dysku.
 
 **Twój komputer (z którego wdrażasz):**
 
@@ -80,8 +80,6 @@ sudo mkdir -p /opt/<aplikacja>/storage /opt/postgres
 sudo chown 1000:1000 /opt/<aplikacja>/storage
 ```
 
-TODO(autor): potwierdzić na działającej instancji właściciela i uprawnienia `/opt/postgres` oraz to, czy użytkownik SSH musi je tworzyć sam.
-
 **Weryfikacja** (z Twojego komputera):
 
 ```sh
@@ -92,28 +90,28 @@ Polecenie powinno wypisać (pustą) listę kontenerów i oba katalogi.
 
 **Gdy nie działa:**
 
-| Objaw | Przyczyna |
-| :-- | :-- |
-| `permission denied` przy `docker ps` | Użytkownik nie jest w grupie `docker` (wyloguj się i zaloguj ponownie po `usermod`). |
-| `Permission denied (publickey)` | Klucz nie jest w `authorized_keys` albo ścieżka w `ssh.keys` w `deploy.yml` jest błędna. |
-| Aplikacja nie zapisuje plików (błędy przy wgrywaniu obrazów) | Katalog `storage` nie należy do UID 1000. |
+| Objaw                                                        | Przyczyna                                                                                |
+| :----------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
+| `permission denied` przy `docker ps`                         | Użytkownik nie jest w grupie `docker` (wyloguj się i zaloguj ponownie po `usermod`).     |
+| `Permission denied (publickey)`                              | Klucz nie jest w `authorized_keys` albo ścieżka w `ssh.keys` w `deploy.yml` jest błędna. |
+| Aplikacja nie zapisuje plików (błędy przy wgrywaniu obrazów) | Katalog `storage` nie należy do UID 1000.                                                |
 
 ## Pola do zmiany
 
 Zacznij od pliku `config/deploy.yml`. Wartości w repozytorium dotyczą pierwotnej instancji.
 
-| Pole | Co wpisać |
-| :-- | :-- |
-| `service` | Nazwa aplikacji (małe litery, `_` lub `-`). **Wpływa na nazwę kontenera bazy**, patrz niżej. |
-| `image` | `<login-do-rejestru>/<nazwa-obrazu>` |
-| `ssh.user` | `<uzytkownik-ssh>` |
-| `ssh.keys` | Ścieżka do klucza prywatnego, np. `~/.ssh/id_<aplikacja>` |
-| `proxy.host` | `<twoja-domena>` |
-| `proxy.ssl` | `true` albo `false`, patrz [HTTPS](#https-dwa-warianty) |
-| `servers.web.hosts`, `servers.job.hosts` | `<host-serwera>` |
-| `registry.username` | `<login-do-rejestru>`. Dla rejestru innego niż Docker Hub dodaj też `registry.server`. |
-| `accessories.db.host` | `<host-serwera>` |
-| `volumes` | `/opt/<aplikacja>/storage:/rails/storage` |
+| Pole                                     | Co wpisać                                                                                    |
+| :--------------------------------------- | :------------------------------------------------------------------------------------------- |
+| `service`                                | Nazwa aplikacji (małe litery, `_` lub `-`). **Wpływa na nazwę kontenera bazy**, patrz niżej. |
+| `image`                                  | `<login-do-rejestru>/<nazwa-obrazu>`                                                         |
+| `ssh.user`                               | `<uzytkownik-ssh>`                                                                           |
+| `ssh.keys`                               | Ścieżka do klucza prywatnego, np. `~/.ssh/id_<aplikacja>`                                    |
+| `proxy.host`                             | `<twoja-domena>`                                                                             |
+| `proxy.ssl`                              | `true` albo `false`, patrz [HTTPS](#https-dwa-warianty)                                      |
+| `servers.web.hosts`, `servers.job.hosts` | `<host-serwera>`                                                                             |
+| `registry.username`                      | `<login-do-rejestru>`. Dla rejestru innego niż Docker Hub dodaj też `registry.server`.       |
+| `accessories.db.host`                    | `<host-serwera>`                                                                             |
+| `volumes`                                | `/opt/<aplikacja>/storage:/rails/storage`                                                    |
 
 Pola, które możesz zostawić: `proxy.forward_headers`, `proxy.buffering` (limit przesyłanych plików to 30 MB), `env`, `aliases`, `asset_path`, `builder.arch`, `accessories.db.image` (`postgres:18.4-alpine`) i `accessories.db.directories`.
 
@@ -174,11 +172,11 @@ proxy:
 
 **Gdy nie działa:**
 
-| Objaw | Przyczyna |
-| :-- | :-- |
-| Pętla przekierowań (`ERR_TOO_MANY_REDIRECTS`) | Load balancer nie ustawia `X-Forwarded-Proto: https`. |
-| W logach adres IP load balancera zamiast klienta | Adres LB nie jest na liście `trusted_proxies` w `production.rb`. |
-| Linki w wiadomościach i zaproszeniach prowadzą na zły adres | Nieaktualna domena w `action_mailer.default_url_options`. |
+| Objaw                                                       | Przyczyna                                                        |
+| :---------------------------------------------------------- | :--------------------------------------------------------------- |
+| Pętla przekierowań (`ERR_TOO_MANY_REDIRECTS`)               | Load balancer nie ustawia `X-Forwarded-Proto: https`.            |
+| W logach adres IP load balancera zamiast klienta            | Adres LB nie jest na liście `trusted_proxies` w `production.rb`. |
+| Linki w wiadomościach i zaproszeniach prowadzą na zły adres | Nieaktualna domena w `action_mailer.default_url_options`.        |
 
 ## Pierwsze wdrożenie
 
@@ -211,16 +209,16 @@ Następnie otwórz stronę główną i sprawdź, czy wyświetla się ekran logow
 
 **Gdy nie działa:**
 
-| Objaw | Co robić |
-| :-- | :-- |
-| Błąd logowania do rejestru | Sprawdź `registry.username` i zawartość `config/deploy_secrets/kamal_registry_password` (bez znaku nowej linii, token z prawem zapisu). |
-| `exec format error` w kontenerze | Obraz zbudowano dla złej architektury. Serwer musi być `amd64` (`builder.arch`). |
-| Kontener `web` restartuje się w pętli | `bin/kamal logs`. Najczęściej błąd credentiali (zły `production.key`) albo brak połączenia z bazą (zła nazwa hosta w `database.yml`). |
-| `PG::ConnectionBad` | Kontener `db` nie działa (`bin/kamal accessory details db`) albo hasło w `gamification_hub_database_password` różni się od tego, którym zainicjowano bazę. |
-| Kontrola zdrowia `/up` nie przechodzi | Aplikacja nie wstała: zobacz logi. Wdrożenie jest wtedy przerywane, a poprzednia wersja (jeśli była) działa dalej. |
-| `Permission denied` przy zapisie plików | Uprawnienia do katalogu `storage` (patrz [Przygotowanie serwera](#przygotowanie-serwera)). |
+| Objaw                                   | Co robić                                                                                                                                                   |
+| :-------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Błąd logowania do rejestru              | Sprawdź `registry.username` i zawartość `config/deploy_secrets/kamal_registry_password` (bez znaku nowej linii, token z prawem zapisu).                    |
+| `exec format error` w kontenerze        | Obraz zbudowano dla złej architektury. Serwer musi być `amd64` (`builder.arch`).                                                                           |
+| Kontener `web` restartuje się w pętli   | `bin/kamal logs`. Najczęściej błąd credentiali (zły `production.key`) albo brak połączenia z bazą (zła nazwa hosta w `database.yml`).                      |
+| `PG::ConnectionBad`                     | Kontener `db` nie działa (`bin/kamal accessory details db`) albo hasło w `gamification_hub_database_password` różni się od tego, którym zainicjowano bazę. |
+| Kontrola zdrowia `/up` nie przechodzi   | Aplikacja nie wstała: zobacz logi. Wdrożenie jest wtedy przerywane, a poprzednia wersja (jeśli była) działa dalej.                                         |
+| `Permission denied` przy zapisie plików | Uprawnienia do katalogu `storage` (patrz [Przygotowanie serwera](#przygotowanie-serwera)).                                                                 |
 
-Po pierwszym wdrożeniu utwórz pierwszego administratora: patrz [maintenance.md](maintenance.md#pierwszy-administrator-globalny).
+Po pierwszym wdrożeniu utwórz pierwszego administratora: patrz [maintenance.md](maintenance.md#pierwsi-administratorzy).
 
 ## Kolejne wdrożenia
 
@@ -269,20 +267,20 @@ bin/kamal rollback <wersja>
 
 W `config/deploy.yml` zdefiniowano skróty:
 
-| Polecenie | Co robi |
-| :-- | :-- |
-| `bin/kamal console` | Konsola Rails w działającym kontenerze |
-| `bin/kamal shell` | Powłoka `bash` w kontenerze aplikacji |
-| `bin/kamal logs` | Logi aplikacji na żywo (`-f`) |
-| `bin/kamal dbc` | Konsola `psql` do bazy (`rails dbconsole --include-password`) |
+| Polecenie           | Co robi                                                       |
+| :------------------ | :------------------------------------------------------------ |
+| `bin/kamal console` | Konsola Rails w działającym kontenerze                        |
+| `bin/kamal shell`   | Powłoka `bash` w kontenerze aplikacji                         |
+| `bin/kamal logs`    | Logi aplikacji na żywo (`-f`)                                 |
+| `bin/kamal dbc`     | Konsola `psql` do bazy (`rails dbconsole --include-password`) |
 
 Użyteczne polecenia wbudowane w Kamala:
 
-| Polecenie | Co robi |
-| :-- | :-- |
-| `bin/kamal details` | Stan wszystkich kontenerów |
-| `bin/kamal app logs --roles=job` | Logi kontenera zadań w tle |
-| `bin/kamal accessory details db` | Stan bazy danych |
-| `bin/kamal accessory logs db` | Logi bazy danych |
-| `bin/kamal proxy logs` | Logi kamal-proxy |
-| `bin/kamal app boot` / `stop` | Uruchomienie lub zatrzymanie aplikacji |
+| Polecenie                        | Co robi                                |
+| :------------------------------- | :------------------------------------- |
+| `bin/kamal details`              | Stan wszystkich kontenerów             |
+| `bin/kamal app logs --roles=job` | Logi kontenera zadań w tle             |
+| `bin/kamal accessory details db` | Stan bazy danych                       |
+| `bin/kamal accessory logs db`    | Logi bazy danych                       |
+| `bin/kamal proxy logs`           | Logi kamal-proxy                       |
+| `bin/kamal app boot` / `stop`    | Uruchomienie lub zatrzymanie aplikacji |
