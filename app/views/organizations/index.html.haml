@@ -3,7 +3,7 @@
 %section.gh-panel.gh-page-header
   .gh-page-header-text
     %h1.gh-h1= t('.title')
-    %p.gh-lead= t('.lead', usos: Organization::USOS_NAME)
+    %p.gh-lead= t('.lead', usos: InstanceSettings.usos_university_name)
 
   - if policy(:organization).create?
     = link_to new_organization_path, class: 'gh-btn', data: { turbo_frame: 'modal' } do

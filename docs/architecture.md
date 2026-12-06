@@ -68,7 +68,7 @@ Skąd biorą się konta:
 - **Logowanie przez USOS**: konto powstaje przy pierwszym logowaniu, z rolą *student*, a dane (imię, nazwisko, e-mail, numer albumu) pochodzą z USOS.
 - **Link logowania przez e-mail** (magic link): dla istniejących kont. Link jest jednorazowy i ważny 5 minut, a liczbę prób ogranicza Rack::Attack.
 - **Zaproszenia**: nauczycieli zaprasza się do grupy przez e-mail, a studenci dołączają do grup przez kod lub kod QR.
-- **Administratorzy**: patrz [maintenance.md](maintenance.md#pierwszy-administrator-globalny).
+- **Administratorzy**: patrz [maintenance.md](maintenance.md#pierwsi-administratorzy).
 
 ## Model domenowy
 
@@ -106,6 +106,7 @@ flowchart TD
 | `app/views`                      | Widoki HAML.                                                                                           |
 | `app/javascript`                 | TypeScript i kontrolery Stimulus (`controllers/`, rejestrowane w `controllers/index.ts`).              |
 | `app/assets/stylesheets`         | Wejście Tailwinda (`application.css`) i style ekranów (`components/`).                                 |
+| `config/instance_settings.rb`    | Jedyne miejsce, które czyta ustawienia instancji (uczelnia USOS, domena, zaufane proxy) z credentiali ([configuration.md](configuration.md#ustawienia-instancji-app)). Leży w `config/`, bo korzystają z niego initializery, które działają przed autoładowaniem `app/`. |
 | `config/locales`                 | Tłumaczenia (`pl` i `en`). Dla każdego widoku osobny plik.                                             |
 | `db/seeds`, `db/production_seed` | Dane testowe (tylko development) i jednorazowy skrypt produkcyjny.                                     |
 | `test`, `e2e`                    | Testy Minitest oraz testy Playwright.                                                                  |

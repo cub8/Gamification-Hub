@@ -28,7 +28,7 @@ module Providers
 
       assert_equal 'Jan Nowak', user_params[:full_name]
       assert_equal 'jan.nowak@gmail.com', user_params[:email]
-      assert_equal 'Uniwersytet im. Adama Mickiewicza', user_params[:university_name]
+      assert_equal InstanceSettings.usos_university_name, user_params[:university_name]
       assert_equal '987654', user_params[:university_number]
       assert_equal '123456', user_params[:usos_id]
       assert_equal 'student', user_params[:role]

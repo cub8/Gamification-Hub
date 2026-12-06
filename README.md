@@ -21,10 +21,22 @@ Najważniejsze możliwości:
 
 Aplikacja jest napisana w Ruby on Rails (Hotwire, Tailwind) z bazą PostgreSQL i jest wdrażana w kontenerach Docker przez Kamal.
 
+## Jak to wygląda na prawdziwych zajęciach?
+
+Weźmy typowe zajęcia ze studentami, zakończone oceną. Prowadzący tworzy grupę, w której **ranga odpowiada ocenie**: rangi 3, 3,5, 4, 4,5 i 5 mają progi w zebranej walucie, a ranga na koniec semestru to ocena końcowa. Student po każdych zajęciach widzi, ile już zebrał i ile brakuje mu do następnej oceny, a nie dopiero po egzaminie.
+
+- **Arkusze ocen** powstają z szablonów („Ćwiczenia 1–12", „Kolokwium 1–2"), więc cała punktacja z semestru jest w jednym miejscu.
+- **Sklep** zamienia zebraną walutę w realne ułatwienia: dodatkowy czas na kolokwium, punkty do egzaminu, poprawę zadania.
+- **Życia** odpowiadają nieusprawiedliwionym nieobecnościom. Student bez żyć traci dostęp do sklepu.
+- **Odznaki** nagradzają to, czego nie widać w punktach (systematyczność, pomoc innym) i odblokowują najcenniejsze przedmioty.
+
+Pełny przykład z tabelą rang, sklepem i przebiegiem semestru: **[docs/use-case.md](docs/use-case.md)**.
+
 ## Kim jesteś?
 
 | Jeśli… | Przeczytaj |
 | :-- | :-- |
+| chcesz zobaczyć **praktyczny przykład** użycia na zajęciach | [docs/use-case.md](docs/use-case.md) |
 | chcesz uruchomić aplikację **lokalnie** (rozwój, testy, wypróbowanie) | [docs/development.md](docs/development.md) |
 | chcesz **wdrożyć** ją u siebie (np. na własnej uczelni) | [docs/configuration.md](docs/configuration.md), a potem [docs/deployment.md](docs/deployment.md) |
 | **utrzymujesz** działającą instancję | [docs/maintenance.md](docs/maintenance.md) |
@@ -58,10 +70,22 @@ Highlights:
 
 The app is written in Ruby on Rails (Hotwire, Tailwind) on PostgreSQL and is deployed as Docker containers with Kamal.
 
+### What does it look like in a real course?
+
+Take a typical university course that ends with a grade. The teacher creates a group where **the rank is the grade**: ranks for 3, 3.5, 4, 4.5 and 5 have currency thresholds, and the rank a student holds at the end of the semester is their final grade. After every class students see how much they have earned and how far they are from the next grade, instead of finding out after the exam.
+
+- **Grade sheets** are built from templates ("Exercises 1–12", "Midterm 1–2"), so all of the semester's points live in one place.
+- The **shop** turns earned currency into real perks: extra time on a quiz, exam points, a chance to redo a task.
+- **Lives** stand for unexcused absences. A student with no lives loses access to the shop.
+- **Badges** reward what points do not capture (consistency, helping others) and unlock the most valuable items.
+
+The full example with the rank table, shop and semester flow (in Polish): **[docs/use-case.md](docs/use-case.md)**.
+
 ### Who are you?
 
 | If you want to… | Read |
 | :-- | :-- |
+| see a **practical example** of use in a course | [docs/use-case.md](docs/use-case.md) |
 | run the app **locally** | [docs/development.md](docs/development.md) |
 | **deploy** it at your institution | [docs/configuration.md](docs/configuration.md), then [docs/deployment.md](docs/deployment.md) |
 | **operate** a running instance | [docs/maintenance.md](docs/maintenance.md) |

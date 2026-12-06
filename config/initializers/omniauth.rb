@@ -1,28 +1,27 @@
 # frozen_string_literal: true
 
-if Rails.application.credentials.usos_uam.blank?
+unless InstanceSettings.usos_configured?
   Rails.logger.warn(
     "=============================\n\n" \
-    "No AUM credentials found!\n\n" \
+    "No USOS credentials found!\n\n" \
     '=============================',
   )
 
   return
 end
 
-uam_usos_credentials = Rails.application.credentials.usos_uam!
+OmniAuth.config.full_host = InstanceSettings.app_url if InstanceSettings.app_url
 
 Rails.application.config.middleware.use OmniAuth::Builder do
   provider :oauth, {
-    name:            :uam_usos,
-    consumer_key:    uam_usos_credentials.consumer_key!,
-    consumer_secret: uam_usos_credentials.consumer_secret!,
+    name:            InstanceSettings::USOS_PROVIDER,
+    consumer_key:    InstanceSettings.usos_consumer_key,
+    consumer_secret: InstanceSettings.usos_consumer_secret,
     client_options:  {
-      site:               uam_usos_credentials.base_url!,
+      site:               InstanceSettings.usos_base_url,
       request_token_path: '/services/oauth/request_token',
       authorize_path:     '/services/oauth/authorize',
       access_token_path:  '/services/oauth/access_token',
-      redirect_uri:       uam_usos_credentials.callback_url!,
     },
     request_params:  {
       scopes: 'email|studies',

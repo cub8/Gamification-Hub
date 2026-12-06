@@ -4,7 +4,7 @@ Ten dokument opisuje wdrożenie Gamification Hub **od zera na dowolnym serwerze*
 
 Konkretna konfiguracja działającej instancji uczelnianej jest w [uam.md](uam.md). To jedna z możliwych konfiguracji, a nie wzorzec.
 
-Przed wdrożeniem przeczytaj [configuration.md](configuration.md): potrzebujesz credentiali i sekretów, a część ustawień jest zapisana w kodzie.
+Przed wdrożeniem przeczytaj [configuration.md](configuration.md): potrzebujesz credentiali (w tym domeny i uczelni USOS) oraz sekretów. Wszystko, co dotyczy Twojej instancji, jest w credentialach i w `config/deploy.yml`.
 
 ## Co zostanie uruchomione
 
@@ -25,11 +25,11 @@ flowchart TB
     W -.->|OAuth 1.0a| USOS[USOS]
 ```
 
-| Kontener | Rola |
-| :-- | :-- |
-| `web` | Aplikacja: Thruster (kompresja, cache zasobów) przed serwerem Puma. Nasłuchuje na porcie 80 w kontenerze. |
-| `job` | Ten sam obraz, polecenie `bin/jobs`: zadania w tle (Solid Queue), np. wysyłka wiadomości i sprzątanie. |
-| `db` | PostgreSQL 18 jako *accessory* Kamala. Port jest wystawiony wyłącznie na `127.0.0.1` serwera. |
+| Kontener      | Rola                                                                                                                |
+| :------------ | :------------------------------------------------------------------------------------------------------------------ |
+| `web`         | Aplikacja: Thruster (kompresja, cache zasobów) przed serwerem Puma. Nasłuchuje na porcie 80 w kontenerze.           |
+| `job`         | Ten sam obraz, polecenie `bin/jobs`: zadania w tle (Solid Queue), np. wysyłka wiadomości i sprzątanie.              |
+| `db`          | PostgreSQL 18 jako *accessory* Kamala. Port jest wystawiony wyłącznie na `127.0.0.1` serwera.                       |
 | `kamal-proxy` | Dodawany przez Kamala: kieruje ruch do `web`, sprawdza zdrowie aplikacji (`/up`) i umożliwia wdrożenia bez przerwy. |
 
 Aplikacja używa **czterech baz** w jednym serwerze PostgreSQL: `primary` (dane), `cache`, `queue` i `cable`. Tworzy je i uzupełnia automatycznie `bin/rails db:prepare`, które kontener `web` wykonuje przy każdym starcie.
@@ -46,7 +46,7 @@ Szczegółowy opis składników: [architecture.md](architecture.md).
 - Docker (Kamal potrafi go doinstalować, jeśli użytkownik SSH ma uprawnienia root),
 - konto użytkownika, na które logujesz się po SSH kluczem, z prawem uruchamiania `docker` (grupa `docker`),
 - port 80 dostępny dla kamal-proxy (i 443, jeśli używasz Let's Encrypt),
-- około 2 GB RAM i kilka GB dysku na obrazy i dane (TODO(autor): doprecyzować minimalne wymagania na podstawie obciążenia).
+- co najmniej 1 GB RAM i kilka GB dysku na obrazy i dane. Maszyna na której aplikacja działa dla ok. 60 użytkowników ma 1 GB RAM, 1 vCPU oraz 10 GB dysku.
 
 **Twój komputer (z którego wdrażasz):**
 
@@ -54,12 +54,13 @@ Szczegółowy opis składników: [architecture.md](architecture.md).
 - Docker z możliwością budowania obrazów,
 - dostęp po SSH do serwera,
 - konto w rejestrze obrazów Docker (np. Docker Hub) i token do niego,
-- skonfigurowane [credentiale i sekrety](configuration.md): `config/credentials/production.key` oraz pliki z `config/deploy_secrets/`.
+- skonfigurowane [credentiale i sekrety](configuration.md): `config/credentials/production.key` oraz pliki z `config/deploy_secrets/`,
+- własny `config/deploy.yml` ([niżej](#pola-do-zmiany)): nie ma go w repozytorium.
 
 **Inne:**
 
 - **domena** wskazująca na serwer (albo na load balancer przed nim),
-- **klucze USOS** z instalacji USOS Twojej uczelni ([configuration.md](configuration.md#klucze-usos-usos_uam)),
+- **klucze USOS** z instalacji USOS Twojej uczelni ([configuration.md](configuration.md#klucze-usos-usos)),
 - serwer SMTP (patrz [Poczta](configuration.md#poczta-smtp-tbd): obecnie nieskonfigurowana).
 
 ## Przygotowanie serwera
@@ -80,8 +81,6 @@ sudo mkdir -p /opt/<aplikacja>/storage /opt/postgres
 sudo chown 1000:1000 /opt/<aplikacja>/storage
 ```
 
-TODO(autor): potwierdzić na działającej instancji właściciela i uprawnienia `/opt/postgres` oraz to, czy użytkownik SSH musi je tworzyć sam.
-
 **Weryfikacja** (z Twojego komputera):
 
 ```sh
@@ -92,34 +91,40 @@ Polecenie powinno wypisać (pustą) listę kontenerów i oba katalogi.
 
 **Gdy nie działa:**
 
-| Objaw | Przyczyna |
-| :-- | :-- |
-| `permission denied` przy `docker ps` | Użytkownik nie jest w grupie `docker` (wyloguj się i zaloguj ponownie po `usermod`). |
-| `Permission denied (publickey)` | Klucz nie jest w `authorized_keys` albo ścieżka w `ssh.keys` w `deploy.yml` jest błędna. |
-| Aplikacja nie zapisuje plików (błędy przy wgrywaniu obrazów) | Katalog `storage` nie należy do UID 1000. |
+| Objaw                                                        | Przyczyna                                                                                |
+| :----------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
+| `permission denied` przy `docker ps`                         | Użytkownik nie jest w grupie `docker` (wyloguj się i zaloguj ponownie po `usermod`).     |
+| `Permission denied (publickey)`                              | Klucz nie jest w `authorized_keys` albo ścieżka w `ssh.keys` w `deploy.yml` jest błędna. |
+| Aplikacja nie zapisuje plików (błędy przy wgrywaniu obrazów) | Katalog `storage` nie należy do UID 1000.                                                |
 
 ## Pola do zmiany
 
-Zacznij od pliku `config/deploy.yml`. Wartości w repozytorium dotyczą pierwotnej instancji.
+`config/deploy.yml` opisuje konkretną instancję (serwery, konto SSH, rejestr), więc **nie ma go w repozytorium** (jest w `.gitignore`). Zacznij od szablonu, w którym wartości instancji są placeholderami w nawiasach ostrych (`<...>`):
 
-| Pole | Co wpisać |
-| :-- | :-- |
-| `service` | Nazwa aplikacji (małe litery, `_` lub `-`). **Wpływa na nazwę kontenera bazy**, patrz niżej. |
-| `image` | `<login-do-rejestru>/<nazwa-obrazu>` |
-| `ssh.user` | `<uzytkownik-ssh>` |
-| `ssh.keys` | Ścieżka do klucza prywatnego, np. `~/.ssh/id_<aplikacja>` |
-| `proxy.host` | `<twoja-domena>` |
-| `proxy.ssl` | `true` albo `false`, patrz [HTTPS](#https-dwa-warianty) |
-| `servers.web.hosts`, `servers.job.hosts` | `<host-serwera>` |
-| `registry.username` | `<login-do-rejestru>`. Dla rejestru innego niż Docker Hub dodaj też `registry.server`. |
-| `accessories.db.host` | `<host-serwera>` |
-| `volumes` | `/opt/<aplikacja>/storage:/rails/storage` |
+```sh
+cp config/deploy.yml.example config/deploy.yml
+```
+
+Nie commituj tego pliku. **Zachowaj jego kopię** razem z sekretami ([configuration.md](configuration.md#kopie-sekretów)): bez niego nie wdrożysz aplikacji z innego komputera.
+
+| Pole                                     | Co wpisać                                                                                    |
+| :--------------------------------------- | :------------------------------------------------------------------------------------------- |
+| `service`                                | Nazwa aplikacji (małe litery, `_` lub `-`). **Wpływa na nazwę kontenera bazy**, patrz niżej. |
+| `image`                                  | `<login-do-rejestru>/<nazwa-obrazu>`                                                         |
+| `ssh.user`                               | `<uzytkownik-ssh>`                                                                           |
+| `ssh.keys`                               | Ścieżka do klucza prywatnego, np. `~/.ssh/id_<aplikacja>`                                    |
+| `proxy.host`                             | `<twoja-domena>`                                                                             |
+| `proxy.ssl`                              | `true` albo `false`, patrz [HTTPS](#https-dwa-warianty)                                      |
+| `servers.web.hosts`, `servers.job.hosts` | `<host-serwera>`                                                                             |
+| `registry.username`                      | `<login-do-rejestru>`. Dla rejestru innego niż Docker Hub dodaj też `registry.server`.       |
+| `accessories.db.host`                    | `<host-serwera>`                                                                             |
+| `volumes`                                | `/opt/<aplikacja>/storage:/rails/storage`                                                    |
 
 Pola, które możesz zostawić: `proxy.forward_headers`, `proxy.buffering` (limit przesyłanych plików to 30 MB), `env`, `aliases`, `asset_path`, `builder.arch`, `accessories.db.image` (`postgres:18.4-alpine`) i `accessories.db.directories`.
 
-> **Nazwa kontenera bazy.** Kamal nazywa kontener accessory `<service>-db`. Nazwa ta jest wpisana w `config/database.yml` (`host: gamification_hub-db`). Jeśli zmieniasz `service`, zmień ten wpis na `<nowy-service>-db`. W przeciwnym razie aplikacja nie połączy się z bazą.
+> **Nazwa kontenera bazy.** Kamal nazywa kontener accessory `<service>-db`, a aplikacja domyślnie łączy się z hostem `gamification_hub-db` (`config/database.yml`). Jeśli zmieniasz `service`, ustaw w `deploy.yml` w `env.clear` zmienną `DB_HOST: <nowy-service>-db` (w szablonie jest zakomentowana). W przeciwnym razie aplikacja nie połączy się z bazą.
 
-Poza `deploy.yml` w kodzie są jeszcze wartości dotyczące konkretnej instancji (domena w linkach z wiadomości, adres zaufanego proxy). Patrz [Elementy zapisane w kodzie](configuration.md#elementy-zapisane-w-kodzie-ograniczenia). **Zmień je przed pierwszym wdrożeniem.**
+Poza `deploy.yml` instancję opisują credentiale: domena (`app.host`), zaufane proxy (`app.trusted_proxies`) i uczelnia USOS (`usos`). Patrz [Klucze credentiali](configuration.md#klucze-credentiali) i [Ustawienia instancji](configuration.md#ustawienia-instancji-app). **Uzupełnij je przed pierwszym wdrożeniem.**
 
 ## HTTPS: dwa warianty
 
@@ -157,7 +162,8 @@ Dla serwera schowanego za load balancerem lub reverse proxy, które kończy HTTP
 
 - load balancer przekazuje ruch HTTP do `kamal-proxy` na serwerze (port 80),
 - przekazuje nagłówki `X-Forwarded-Proto: https` i `X-Forwarded-For`,
-- jego adres IP jest wpisany jako zaufany proxy w kodzie (patrz [Elementy zapisane w kodzie](configuration.md#elementy-zapisane-w-kodzie-ograniczenia)).
+- jeśli ma publiczny adres IP, jest on w credentialach w `app.trusted_proxies` (patrz [Ustawienia instancji](configuration.md#ustawienia-instancji-app)),
+- `app.host` jest ustawiony na domenę instancji.
 
 **Kroki:** w `config/deploy.yml`:
 
@@ -174,15 +180,15 @@ proxy:
 
 **Gdy nie działa:**
 
-| Objaw | Przyczyna |
-| :-- | :-- |
-| Pętla przekierowań (`ERR_TOO_MANY_REDIRECTS`) | Load balancer nie ustawia `X-Forwarded-Proto: https`. |
-| W logach adres IP load balancera zamiast klienta | Adres LB nie jest na liście `trusted_proxies` w `production.rb`. |
-| Linki w wiadomościach i zaproszeniach prowadzą na zły adres | Nieaktualna domena w `action_mailer.default_url_options`. |
+| Objaw                                                       | Przyczyna                                                  |
+| :---------------------------------------------------------- | :--------------------------------------------------------- |
+| Pętla przekierowań (`ERR_TOO_MANY_REDIRECTS`)               | Load balancer nie ustawia `X-Forwarded-Proto: https`.      |
+| W logach adres IP load balancera zamiast klienta            | Adres LB nie jest w `app.trusted_proxies` w credentialach. |
+| Linki w wiadomościach i zaproszeniach prowadzą na zły adres | Brak lub błędna domena w `app.host` w credentialach.       |
 
 ## Pierwsze wdrożenie
 
-**Wymagania:** spełnione wszystkie punkty z sekcji [Wymagania](#wymagania), serwer jest [przygotowany](#przygotowanie-serwera), `deploy.yml` [zmieniony](#pola-do-zmiany), sekrety [utworzone](configuration.md#sekrety-wdrożeniowe), a zmiany **zacommitowane** (Kamal buduje obraz z repozytorium Git).
+**Wymagania:** spełnione wszystkie punkty z sekcji [Wymagania](#wymagania), serwer jest [przygotowany](#przygotowanie-serwera), `deploy.yml` [przygotowany](#pola-do-zmiany) (lokalny plik, nie commitujesz go), sekrety [utworzone](configuration.md#sekrety-wdrożeniowe), a zmiany w kodzie i credentialach **zacommitowane**. Kamal buduje obraz z repozytorium Git, więc `production.yml.enc` musi być zacommitowany, a niezacommitowane zmiany nie trafią do obrazu.
 
 **Kroki:**
 
@@ -211,16 +217,16 @@ Następnie otwórz stronę główną i sprawdź, czy wyświetla się ekran logow
 
 **Gdy nie działa:**
 
-| Objaw | Co robić |
-| :-- | :-- |
-| Błąd logowania do rejestru | Sprawdź `registry.username` i zawartość `config/deploy_secrets/kamal_registry_password` (bez znaku nowej linii, token z prawem zapisu). |
-| `exec format error` w kontenerze | Obraz zbudowano dla złej architektury. Serwer musi być `amd64` (`builder.arch`). |
-| Kontener `web` restartuje się w pętli | `bin/kamal logs`. Najczęściej błąd credentiali (zły `production.key`) albo brak połączenia z bazą (zła nazwa hosta w `database.yml`). |
-| `PG::ConnectionBad` | Kontener `db` nie działa (`bin/kamal accessory details db`) albo hasło w `gamification_hub_database_password` różni się od tego, którym zainicjowano bazę. |
-| Kontrola zdrowia `/up` nie przechodzi | Aplikacja nie wstała: zobacz logi. Wdrożenie jest wtedy przerywane, a poprzednia wersja (jeśli była) działa dalej. |
-| `Permission denied` przy zapisie plików | Uprawnienia do katalogu `storage` (patrz [Przygotowanie serwera](#przygotowanie-serwera)). |
+| Objaw                                   | Co robić                                                                                                                                                   |
+| :-------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Błąd logowania do rejestru              | Sprawdź `registry.username` i zawartość `config/deploy_secrets/kamal_registry_password` (bez znaku nowej linii, token z prawem zapisu).                    |
+| `exec format error` w kontenerze        | Obraz zbudowano dla złej architektury. Serwer musi być `amd64` (`builder.arch`).                                                                           |
+| Kontener `web` restartuje się w pętli   | `bin/kamal logs`. Najczęściej błąd credentiali (zły `production.key`) albo brak połączenia z bazą (zła nazwa hosta w `database.yml`).                      |
+| `PG::ConnectionBad`                     | Kontener `db` nie działa (`bin/kamal accessory details db`) albo hasło w `gamification_hub_database_password` różni się od tego, którym zainicjowano bazę. |
+| Kontrola zdrowia `/up` nie przechodzi   | Aplikacja nie wstała: zobacz logi. Wdrożenie jest wtedy przerywane, a poprzednia wersja (jeśli była) działa dalej.                                         |
+| `Permission denied` przy zapisie plików | Uprawnienia do katalogu `storage` (patrz [Przygotowanie serwera](#przygotowanie-serwera)).                                                                 |
 
-Po pierwszym wdrożeniu utwórz pierwszego administratora: patrz [maintenance.md](maintenance.md#pierwszy-administrator-globalny).
+Po pierwszym wdrożeniu utwórz pierwszego administratora: patrz [maintenance.md](maintenance.md#pierwsi-administratorzy).
 
 ## Kolejne wdrożenia
 
@@ -269,20 +275,20 @@ bin/kamal rollback <wersja>
 
 W `config/deploy.yml` zdefiniowano skróty:
 
-| Polecenie | Co robi |
-| :-- | :-- |
-| `bin/kamal console` | Konsola Rails w działającym kontenerze |
-| `bin/kamal shell` | Powłoka `bash` w kontenerze aplikacji |
-| `bin/kamal logs` | Logi aplikacji na żywo (`-f`) |
-| `bin/kamal dbc` | Konsola `psql` do bazy (`rails dbconsole --include-password`) |
+| Polecenie           | Co robi                                                       |
+| :------------------ | :------------------------------------------------------------ |
+| `bin/kamal console` | Konsola Rails w działającym kontenerze                        |
+| `bin/kamal shell`   | Powłoka `bash` w kontenerze aplikacji                         |
+| `bin/kamal logs`    | Logi aplikacji na żywo (`-f`)                                 |
+| `bin/kamal dbc`     | Konsola `psql` do bazy (`rails dbconsole --include-password`) |
 
 Użyteczne polecenia wbudowane w Kamala:
 
-| Polecenie | Co robi |
-| :-- | :-- |
-| `bin/kamal details` | Stan wszystkich kontenerów |
-| `bin/kamal app logs --roles=job` | Logi kontenera zadań w tle |
-| `bin/kamal accessory details db` | Stan bazy danych |
-| `bin/kamal accessory logs db` | Logi bazy danych |
-| `bin/kamal proxy logs` | Logi kamal-proxy |
-| `bin/kamal app boot` / `stop` | Uruchomienie lub zatrzymanie aplikacji |
+| Polecenie                        | Co robi                                |
+| :------------------------------- | :------------------------------------- |
+| `bin/kamal details`              | Stan wszystkich kontenerów             |
+| `bin/kamal app logs --roles=job` | Logi kontenera zadań w tle             |
+| `bin/kamal accessory details db` | Stan bazy danych                       |
+| `bin/kamal accessory logs db`    | Logi bazy danych                       |
+| `bin/kamal proxy logs`           | Logi kamal-proxy                       |
+| `bin/kamal app boot` / `stop`    | Uruchomienie lub zatrzymanie aplikacji |

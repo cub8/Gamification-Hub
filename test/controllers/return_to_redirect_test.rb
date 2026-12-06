@@ -75,19 +75,19 @@ class ReturnToRedirectTest < ActionDispatch::IntegrationTest
 
   test 'USOS callback honours the stored path' do
     OmniAuth.config.test_mode = true
-    OmniAuth.config.mock_auth[:uam_usos] = OmniAuth::AuthHash.new(provider: 'uam_usos', uid: '1')
+    OmniAuth.config.mock_auth[:usos] = OmniAuth::AuthHash.new(provider: 'usos', uid: '1')
     Providers::UsosAdapter.stubs(:new).returns(stub)
     SessionUserBuilder.any_instance.stubs(:build).returns(@student)
 
     get join_path(code: @invite.code)
-    get auth_callback_path(provider: 'uam_usos')
+    get auth_callback_path(provider: 'usos')
 
     assert_redirected_to join_path(code: @invite.code)
   end
 
   teardown do
     OmniAuth.config.test_mode = false
-    OmniAuth.config.mock_auth.delete(:uam_usos)
+    OmniAuth.config.mock_auth.delete(:usos)
   end
 
   private

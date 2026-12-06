@@ -4,7 +4,7 @@
 %p.gh-lead= t('.lead')
 
 .gh-button-stack
-  = button_to '/auth/uam_usos', class: 'gh-btn', data: { turbo: false } do
+  = button_to InstanceSettings.usos_login_path, class: 'gh-btn', data: { turbo: false } do
     %i.fa-solid.fa-graduation-cap
     = t('.usos')
   %p.gh-signed-in-as= t('.usos_hint')

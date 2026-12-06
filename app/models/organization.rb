@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 class Organization < ApplicationRecord
-  USOS_NAME = 'Uniwersytet im. Adama Mickiewicza'
-
   has_many :users, dependent: :destroy
 
   validates :name, presence: true, length: { maximum: 100 }, uniqueness: true
@@ -14,7 +12,7 @@ class Organization < ApplicationRecord
 
   class << self
     def usos
-      find_by(usos: true) || create!(usos: true, name: USOS_NAME)
+      find_by(usos: true) || create!(usos: true, name: InstanceSettings.usos_university_name)
     rescue ActiveRecord::RecordNotUnique
       find_by!(usos: true)
     end

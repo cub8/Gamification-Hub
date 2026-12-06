@@ -3,7 +3,7 @@ default: &default
   encoding: unicode
   max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   username: postgres
-  host: localhost
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
 
 development:
   primary:
@@ -48,8 +48,9 @@ test:
 #   CACHE_DATABASE_URL="postgres://cacheuser:cachepass@localhost/cachedatabase"
 #
 # Production does not use these URLs: the password comes from the GAMIFICATION_HUB_DATABASE_PASSWORD
-# environment variable (see config/deploy.yml and .kamal/secrets), the host is the Kamal accessory
-# container named "<service>-db".
+# environment variable (see config/deploy.yml and .kamal/secrets), the host from DB_HOST. It defaults to
+# the Kamal accessory container named "<service>-db"; set DB_HOST when the service name differs, or to
+# host.docker.internal when testing the production container locally.
 #
 # Read https://guides.rubyonrails.org/configuring.html#configuring-a-database
 # for a full overview on how database connection configuration can be specified.
@@ -59,8 +60,7 @@ production:
     <<: *default
     database: gamification_hub_production
     username: postgres
-    host: gamification_hub-db # if real production
-    # host: host.docker.internal # if testing locally production container
+    host: <%= ENV.fetch("DB_HOST", "gamification_hub-db") %>
     password: <%= ENV["GAMIFICATION_HUB_DATABASE_PASSWORD"] %>
   cache:
     <<: *primary_production
