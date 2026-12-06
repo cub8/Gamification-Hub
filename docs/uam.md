@@ -32,7 +32,7 @@ Serwer jest dostępny po SSH **z sieci uczelni lub przez VPN**. Bez tego połąc
 
 Konfiguracja VPN wraz z instrukcją jest dostępna na stronie laboratoriów WMI: <https://laboratoria.wmi.amu.edu.pl/uslugi/vpn/>.
 
-Połączenie SSH i polecenia Kamala korzystają z danych z `config/deploy.yml`:
+Połączenie SSH i polecenia Kamala korzystają z danych z lokalnego pliku `config/deploy.yml` (nie ma go w repozytorium, szablon to `config/deploy.yml.example`):
 
 | Pole                                      | Wartość                             |
 | :---------------------------------------- | :---------------------------------- |
@@ -55,12 +55,12 @@ flowchart TD
 - **Dlaczego bez Let's Encrypt:** certyfikat Let's Encrypt (`ssl: true`) był wyłączony po ograniczeniu dostępu do domeny z zewnątrz. Weryfikacja domeny wymaga dostępu z internetu na port 80, którego serwer po tej zmianie nie ma.
 - Ograniczenie wielkości przesyłanych plików ustawiono w kamal-proxy na 30 MB (`proxy.buffering`).
 
-W kodzie (`config/environments/production.rb`) wpisane są na stałe dwie wartości tej instancji:
+W credentialach produkcyjnych (sekcja `app`, [opis pól](configuration.md#ustawienia-instancji-app)) tej instancji są dwie wartości:
 
-| Ustawienie                          | Wartość                                                            |
-| :---------------------------------- | :----------------------------------------------------------------- |
-| `trusted_proxies`                   | adres IP `150.254.78.20` (zakładamy, że to load balancer wydziału) |
-| `action_mailer.default_url_options` | host `gamificationhub.projektstudencki.pl`, protokół `https`       |
+| Pole                  | Wartość                                                            |
+| :-------------------- | :----------------------------------------------------------------- |
+| `app.host`            | `gamificationhub.projektstudencki.pl`                              |
+| `app.trusted_proxies` | adres IP `150.254.78.20` (zakładamy, że to load balancer wydziału) |
 
 ## Rejestr obrazów
 
@@ -75,17 +75,21 @@ Wdrożeń i dostępu do serwera nie dzieli się między wiele osób:
 
 Plik `config/credentials/production.yml.enc` zacommitowany w repozytorium należy do tej instancji i odszyfruje go tylko `production.key`.
 
+Plik `config/deploy.yml` tej instancji **nie jest w repozytorium** (jest w `.gitignore`), więc jego kopię trzeba przechowywać razem z sekretami.
+
 ## USOS
 
 Logowanie przez USOS działa przez instalację USOS UAM:
 
-| Pole w credentialach (`usos_uam`) | Wartość                                                                                                                                                                  |
+| Pole w credentialach (`usos`)     | Wartość                                                                                                                                                                  |
 | :-------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `base_url`                        | `https://usosapps.amu.edu.pl`                                                                                                                                            |
-| `callback_url`                    | `https://gamificationhub.projektstudencki.pl/auth/uam_usos/callback`                                                                                                     |
+| `university_name`                 | `Uniwersytet im. Adama Mickiewicza`                                                                                                                                      |
 | `consumer_key`, `consumer_secret` | wygenerowane samodzielnie na <https://usosapps.amu.edu.pl/developers/> ([configuration.md](configuration.md#proces-uzyskania-kluczy)); wartości są tylko w credentialach |
 
-W kodzie nazwa uczelni to `Uniwersytet im. Adama Mickiewicza` (`USOS_NAME` w `app/models/organization.rb` i `university_name` w `app/services/providers/usos_adapter.rb`). Z tą nazwą utworzona jest organizacja USOS ([configuration.md](configuration.md#organizacja-usos)).
+Z nazwą `usos.university_name` utworzona jest organizacja USOS ([configuration.md](configuration.md#organizacja-usos)). Nie zmieniaj jej po pierwszych logowaniach.
+
+Adres callback to `https://gamificationhub.projektstudencki.pl/auth/usos/callback`: aplikacja buduje go z `app.host`. Na UAM nie rejestruje się go przy generowaniu kluczy.
 
 ## Poczta
 

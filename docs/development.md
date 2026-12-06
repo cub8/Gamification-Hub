@@ -11,7 +11,7 @@ Wdrożenie na serwerze opisuje [deployment.md](deployment.md), a konfigurację i
 | <img src="images/ruby.png" height="15"> Ruby           | 3.4           | Dokładna wersja jest w pliku `.ruby-version`. Polecany `rbenv`.       |
 | <img src="images/node.png" height="20"> Node.js        | 25            | Dokładna wersja jest w pliku `.node-version`. Polecany `nvm`.         |
 | Yarn                                                   | 1.x (classic) | Używa go `Procfile.dev` (`yarn build:dev`, `yarn watch:css`).         |
-| <img src="images/postgres.png" height="18"> PostgreSQL | 18            | Taka sama główna wersja jak na produkcji (patrz `config/deploy.yml`). |
+| <img src="images/postgres.png" height="18"> PostgreSQL | 18            | Taka sama główna wersja jak na produkcji (patrz `config/deploy.yml.example`). |
 | <img src="images/overmind.png" height="18"> Overmind   | najnowsza     | Uruchamia procesy z `Procfile.dev`. Wymaga zainstalowanego `tmux`.    |
 
 ### Ruby
@@ -38,7 +38,7 @@ npm install --global yarn
 
 ### PostgreSQL
 
-Domyślna konfiguracja (`config/database.yml`) zakłada, że baza działa na `localhost`, a użytkownik to `postgres` **bez hasła**. Jeśli masz inaczej, skopiuj `config/database.yml` do własnego pliku i dostosuj go lokalnie (nie commituj tej zmiany), albo ustaw zmienną `DATABASE_URL`.
+Domyślna konfiguracja (`config/database.yml`) zakłada, że baza działa na `localhost`, a użytkownik to `postgres` **bez hasła**. Jeśli masz inaczej, nie edytuj tego pliku: inny host ustaw zmienną środowiskową `DB_HOST`, a inny host, użytkownika lub hasło zmienną `DATABASE_URL`.
 
 - [Instalacja PostgreSQL na Ubuntu](https://ubuntu.com/server/docs/how-to/databases/install-postgresql/)
 
@@ -119,29 +119,36 @@ Link jest ważny 5 minut i można go użyć jeden raz. Na WSL linki nie otwieraj
 
 Świeża instalacja nie ma kluczy USOS, więc przycisk logowania przez USOS nie zadziała. (Aplikacja startuje normalnie i tylko zapisuje ostrzeżenie w logu).
 
-Aby go włączyć, dopisz w credentialach development sekcję `usos_uam`:
+Aby go włączyć, dopisz w credentialach development sekcje `usos` i `app`:
 
 ```sh
 EDITOR="code --wait" bin/rails credentials:edit --environment development
 ```
 
 ```yaml
-usos_uam:
+usos:
   consumer_key: ...
   consumer_secret: ...
   base_url: https://usosapps.<twoja-uczelnia>
-  callback_url: http://localhost:3000/auth/uam_usos/callback
+  university_name: <pełna nazwa uczelni>
+
+app:
+  host: localhost:3000
 ```
+
+`app.host` to adres, pod którym otwierasz aplikację lokalnie (razem z portem). Aplikacja buduje z niego adres callback USOS (`http://localhost:3000/auth/usos/callback`). Jeśli Twój USOS wymaga rejestracji callbacku, podaj go przy kluczach. Opis pól: [configuration.md](configuration.md#klucze-credentiali).
 
 Klucze uzyskuje się w instalacji USOS swojej uczelni. Na UAM generujesz je sam, na innych uczelniach może to wymagać kontaktu z administratorami USOS. Proces opisano w [configuration.md](configuration.md#proces-uzyskania-kluczy).
 
 ## Credentiale
 
-Credentiale to zaszyfrowane pliki YAML w `config/credentials/`, w których trzymamy wszystko, co wrażliwe (klucze USOS, klucze szyfrowania danych). Szczegóły i lista kluczy: [configuration.md](configuration.md#credentiale-rails).
+Credentiale to zaszyfrowane pliki YAML w `config/credentials/`, w których trzymamy wszystko, co wrażliwe lub zależne od instancji (klucze USOS, nazwa uczelni, domena, klucze szyfrowania danych). Szczegóły i lista kluczy: [configuration.md](configuration.md#credentiale-rails).
 
 W repozytorium znajdują się pliki `*.yml.enc.example` z wartościami domyślnymi dla `development` i `test`. `bin/setup` kopiuje je do właściwych plików. Klucze deszyfrujące `development.key` i `test.key` są commitowane celowo, bo chronią wyłącznie dane lokalne i testowe. Klucz produkcyjny (`production.key`) **nigdy** nie trafia do repozytorium.
 
 Jeśli w swoim feature'ze dodajesz nowy klucz do credentiali, **dopisz go też do plików `.example`**. Nie commituj prawdziwych kluczy API.
+
+Credentiale testowe **muszą zawierać sekcję `usos`** (z `university_name`): test logowania przez USOS (`test/controllers/auth/usos_controller_test.rb`) uruchamia prawdziwy middleware OmniAuth, który bez tej sekcji w ogóle nie jest montowany.
 
 Edycja:
 
@@ -168,7 +175,7 @@ Co powstaje (kolejność jak w `db/seeds.rb`):
 | Seed                     | Zawartość                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Users`                  | 19 studentów, 5 nauczycieli, 1 administrator organizacji i 1 administrator globalny. Wszyscy z domeną `example.com`.                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `Organizations`          | Organizacje „Example university" (limit 50 członków) i „Politechnika Przykładowa" (limit 20) oraz organizacja USOS (patrz [configuration.md](configuration.md#organizacja-usos)). Użytkownicy z nazwą uczelni „Example university" trafiają do pierwszej z nich. Administratorami „Example university" są `pawel.wisniewski@example.com` i `zofia.nowicka@example.com` (ta druga ma jeszcze nieukończone konto, czyli bez imienia i nazwiska, więc przy pierwszym logowaniu zobaczysz formularz uzupełnienia konta). |
+| `Organizations`          | Organizacje „Example university" (limit 50 członków) i „Politechnika Przykładowa" (limit 20) oraz, gdy w credentialach development jest sekcja `usos`, organizacja USOS o nazwie z `usos.university_name` (patrz [configuration.md](configuration.md#organizacja-usos)). Użytkownicy z nazwą uczelni „Example university" trafiają do pierwszej z nich. Administratorami „Example university" są `pawel.wisniewski@example.com` i `zofia.nowicka@example.com` (ta druga ma jeszcze nieukończone konto, czyli bez imienia i nazwiska, więc przy pierwszym logowaniu zobaczysz formularz uzupełnienia konta). |
 | `StoryGroups`            | Jedna grupa „Kosmiczne króliki" z walutą „Złota Marchewka" i 3 życiami domyślnie.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `Ranks`                  | 5 rang (od „Rekrut" do „Mistrz Marchewki").                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `Badges`                 | Zestaw odznak.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |

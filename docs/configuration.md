@@ -1,18 +1,18 @@
 # Konfiguracja instancji
 
-Ten dokument opisuje wszystko, co konfiguruje instancję Gamification Hub **niezależnie od tego, na jakim serwerze działa**: credentiale Rails, klucze USOS, sekrety wdrożeniowe i zmienne środowiskowe. Pola specyficzne dla serwera (hosty, domena, rejestr obrazów) opisuje [deployment.md](deployment.md).
+Ten dokument opisuje wszystko, co konfiguruje instancję Gamification Hub **niezależnie od tego, na jakim serwerze działa**: credentiale Rails (klucze USOS, uczelnia, domena instancji, zaufane proxy), sekrety wdrożeniowe i zmienne środowiskowe. Pola specyficzne dla serwera (hosty, konto SSH, rejestr obrazów) opisuje [deployment.md](deployment.md).
 
-> **Ważne ograniczenie.** Aplikacja jest dziś przygotowana pod **jedną uczelnię na instancję** i część jej ustawień jest zapisana w kodzie. Pełna lista rzeczy, które musi zmienić inna uczelnia, jest w sekcji [Elementy zapisane w kodzie](#elementy-zapisane-w-kodzie-ograniczenia).
+> **Ograniczenie.** Aplikacja obsługuje logowanie przez USOS **jednej uczelni na instancję** (patrz [Ograniczenia](#ograniczenia)). Własną uczelnię, domenę i proxy ustawiasz w credentialach.
 
 ## Spis konfiguracji
 
-| Co                     | Gdzie                                                      | Opis                                                                      |
-| :--------------------- | :--------------------------------------------------------- | :------------------------------------------------------------------------ |
-| Credentiale Rails      | `config/credentials/production.yml.enc` + `production.key` | Klucze USOS, klucze szyfrowania danych, `secret_key_base`                 |
-| Sekrety wdrożeniowe    | `.kamal/secrets` + `config/deploy_secrets/`                | Hasło do rejestru obrazów, hasło do bazy                                  |
-| Konfiguracja wdrożenia | `config/deploy.yml`                                        | Serwery, domena, rejestr, wolumeny (patrz [deployment.md](deployment.md)) |
-| Zmienne środowiskowe   | `config/deploy.yml` (`env`)                                | Strojenie wydajności i logów                                              |
-| Organizacja USOS       | baza danych                                                | Organizacja bez limitu członków dla użytkowników z USOS                   |
+| Co                     | Gdzie                                                               | Opis                                                                                |
+| :--------------------- | :------------------------------------------------------------------ | :---------------------------------------------------------------------------------- |
+| Credentiale Rails      | `config/credentials/production.yml.enc` + `production.key`          | Klucze USOS, uczelnia, domena i proxy, klucze szyfrowania danych, `secret_key_base` |
+| Sekrety wdrożeniowe    | `.kamal/secrets` + `config/deploy_secrets/`                         | Hasło do rejestru obrazów, hasło do bazy                                            |
+| Konfiguracja wdrożenia | `config/deploy.yml` (kopia `config/deploy.yml.example`, poza gitem) | Serwery, konto SSH, rejestr, wolumeny (patrz [deployment.md](deployment.md))        |
+| Zmienne środowiskowe   | `config/deploy.yml` (`env`)                                         | Strojenie wydajności i logów, host bazy                                             |
+| Organizacja USOS       | baza danych                                                         | Organizacja bez limitu członków dla użytkowników z USOS                             |
 
 ## Credentiale Rails
 
@@ -27,13 +27,14 @@ Przy wdrożeniu Kamal czyta `production.key` i przekazuje go do kontenera jako z
 
 > Repozytorium zawiera plik `production.yml.enc` należący do pierwotnej instancji. **Nie da się go odszyfrować bez jej klucza**, więc własna instancja musi mieć własne credentiale (kroki poniżej).
 
-### Wymagane klucze
+### Klucze credentiali
 
-| Klucz                      | Podklucze                                                     | Do czego                                                                         |
-| :------------------------- | :------------------------------------------------------------ | :------------------------------------------------------------------------------- |
-| `secret_key_base`          | –                                                             | Podpisywanie sesji i ciasteczek                                                  |
-| `usos_uam`                 | `consumer_key`, `consumer_secret`, `base_url`, `callback_url` | Logowanie przez USOS ([niżej](#klucze-usos-usos_uam))                            |
-| `active_record_encryption` | `primary_key`, `deterministic_key`, `key_derivation_salt`     | Szyfrowanie w bazie: e-maila, imienia i nazwiska oraz numeru albumu użytkowników |
+| Klucz                      | Podklucze                                                        | Do czego                                                                                                                       |
+| :------------------------- | :--------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| `secret_key_base`          | –                                                                | Podpisywanie sesji i ciasteczek                                                                                                |
+| `active_record_encryption` | `primary_key`, `deterministic_key`, `key_derivation_salt`        | Szyfrowanie w bazie: e-maila, imienia i nazwiska oraz numeru albumu użytkowników                                               |
+| `usos`                     | `consumer_key`, `consumer_secret`, `base_url`, `university_name` | Logowanie przez USOS ([niżej](#klucze-usos-usos)). **Opcjonalny**: bez niego działa tylko logowanie przez e-mail               |
+| `app`                      | `host`, `trusted_proxies`                                        | Domena instancji i zaufane proxy ([niżej](#ustawienia-instancji-app)). `host` jest wymagany w produkcji, `trusted_proxies` nie |
 
 Poczta (`smtp`) nie jest skonfigurowana (patrz [Poczta](#poczta-smtp-tbd)).
 
@@ -67,11 +68,16 @@ active_record_encryption:
   deterministic_key: <z db:encryption:init>
   key_derivation_salt: <z db:encryption:init>
 
-usos_uam:
+usos:                       # opcjonalne: bez tej sekcji nie działa logowanie przez USOS
   consumer_key: <klucz konsumencki USOS>
   consumer_secret: <sekret konsumencki USOS>
   base_url: https://usosapps.<twoja-uczelnia>
-  callback_url: https://<twoja-domena>/auth/uam_usos/callback
+  university_name: <pełna nazwa uczelni>
+
+app:
+  host: <twoja-domena>      # bez https:// i bez końcowego /
+  # trusted_proxies:        # tylko gdy przed aplikacją stoi proxy z publicznym adresem IP
+  #   - <adres-ip-proxy>
 ```
 
 Edytor musi czekać na zamknięcie pliku. Dla VS Code użyj `EDITOR="code --wait"`.
@@ -103,19 +109,23 @@ EDITOR="vim" bin/rails credentials:edit --environment production
 
 Po zmianie zacommituj `production.yml.enc` i **wdróż aplikację ponownie** ([deployment.md](deployment.md)), bo credentiale trafiają do obrazu razem z kodem.
 
-## Klucze USOS (`usos_uam`)
+## Klucze USOS (`usos`)
 
 Logowanie przez USOS używa protokołu OAuth 1.0a. Aplikacja jest po stronie USOS zarejestrowana jako „konsument" i dostaje parę kluczy.
 
-**Klucze są ważne tylko w jednej instalacji USOS**, czyli na serwerze USOS API jednej uczelni. Sposób ich uzyskania zależy od uczelni: na części instalacji generuje się je samodzielnie, na innych wydają je administratorzy USOS. Na UAM każdy może wygenerować klucze sam, bez pośrednictwa administratorów ([niżej](#proces-uzyskania-kluczy)). Bez kluczy logowanie przez USOS nie działa. (Logowanie przez e-mail jest osobnym mechanizmem).
+**Klucze są ważne tylko w jednej instalacji USOS**, czyli na serwerze USOS API jednej uczelni. Sposób ich uzyskania zależy od uczelni: na części instalacji generuje się je samodzielnie, na innych wydają je administratorzy USOS. Na UAM każdy może wygenerować klucze sam, bez pośrednictwa administratorów ([niżej](#proces-uzyskania-kluczy)). Sekcja `usos` jest opcjonalna: bez niej aplikacja działa, ale logowanie przez USOS nie. (Logowanie przez e-mail jest osobnym mechanizmem).
 
 ### Parametry
 
-| Pole                              | Opis                                                                                                                         |
-| :-------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
-| `consumer_key`, `consumer_secret` | Para kluczy uzyskana w instalacji USOS Twojej uczelni (patrz [niżej](#proces-uzyskania-kluczy)).                             |
-| `base_url`                        | Adres instalacji USOS API Twojej uczelni (bez końcowego `/`). Lista instalacji: patrz [niżej](#proces-uzyskania-kluczy).     |
-| `callback_url`                    | Adres, na który USOS odsyła użytkownika po zalogowaniu. Aplikacja przekazuje go USOS przy każdym logowaniu.                  |
+| Pole                              | Opis                                                                                                                                                                                  |
+| :-------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `consumer_key`, `consumer_secret` | Para kluczy uzyskana w instalacji USOS Twojej uczelni (patrz [niżej](#proces-uzyskania-kluczy)).                                                                                      |
+| `base_url`                        | Adres instalacji USOS API Twojej uczelni (bez końcowego `/`). Lista instalacji: patrz [niżej](#proces-uzyskania-kluczy).                                                              |
+| `university_name`                 | Pełna nazwa uczelni, np. `Uniwersytet im. Adama Mickiewicza`. Nazwa tworzonej automatycznie [organizacji USOS](#organizacja-usos) i uczelni zapisywanej każdemu użytkownikowi z USOS. |
+
+Adresu, na który USOS odsyła użytkownika po zalogowaniu (callback), **nie wpisujesz tutaj**: aplikacja buduje go z `app.host` ([niżej](#ustawienia-instancji-app)).
+
+> **Nie zmieniaj `university_name` po pierwszych logowaniach.** Każdy użytkownik z USOS ma zapisaną tę nazwę, użytkownika identyfikuje para (`usos_id`, `university_name`), a część funkcji dopasowuje konta po nazwie uczelni (np. lista nauczycieli do dodania do grupy). Po zmianie nowe konta dostałyby inną nazwę niż dotychczasowe. Jeśli musisz ją zmienić, zmień też nazwę organizacji USOS i `university_name` istniejących użytkowników w [konsoli Rails](maintenance.md#konsola-rails).
 
 Aplikacja używa następujących elementów USOS API (`config/initializers/omniauth.rb`, `app/services/usos_api_client.rb`):
 
@@ -127,7 +137,7 @@ Aplikacja używa następujących elementów USOS API (`config/initializers/omnia
 | Zakresy (scopes) | `email\|studies`                                                                         |
 | Dane użytkownika | `<base_url>/services/users/user?fields=id\|first_name\|last_name\|email\|student_number` |
 
-Z tego wynika, że aplikacja potrzebuje dostępu do adresu e-mail i danych studenta (numer albumu), a `callback_url` ma postać `https://<twoja-domena>/auth/uam_usos/callback`. Zakresy i adres callback aplikacja podaje sama przy każdym logowaniu, więc na UAM nie zgłasza się ich przy generowaniu kluczy. Na innej uczelni procedura może wymagać ich podania.
+Z tego wynika, że aplikacja potrzebuje dostępu do adresu e-mail i danych studenta (numer albumu), a adres callback ma postać `https://<app.host>/auth/usos/callback` (`app.host` opisano [niżej](#ustawienia-instancji-app)). Zakresy i adres callback aplikacja podaje sama przy każdym logowaniu, więc na UAM nie zgłasza się ich przy generowaniu kluczy. Na innej uczelni procedura może wymagać ich podania: wpisz wtedy dokładnie ten adres.
 
 ### Proces uzyskania kluczy
 
@@ -150,16 +160,37 @@ Po wysłaniu formularza dostaniesz `consumer_key` i `consumer_secret`. **Zapisz 
 2. Powinno nastąpić przekierowanie na stronę logowania Twojego USOS, a po zalogowaniu powrót do aplikacji.
 3. W logu aplikacji nie powinno być wpisu `USOS login failed`.
 
-Brak sekcji `usos_uam` w credentialach nie blokuje startu aplikacji. W logu pojawia się tylko ostrzeżenie `No AUM credentials found!`, a logowanie przez USOS nie działa.
+Brak sekcji `usos` w credentialach nie blokuje startu aplikacji. W logu pojawia się tylko ostrzeżenie `No USOS credentials found!`, a logowanie przez USOS nie działa. Sekcja, w której brakuje któregoś pola (np. `university_name`), jest błędem: aplikacja zgłasza wtedy `KeyError` z nazwą pola (przy starcie albo przy pierwszym użyciu).
 
 ### Gdy nie działa
 
-| Objaw                                                    | Co sprawdzić                                                                                                 |
-| :------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |
-| Komunikat „Nie udało się zalogować przez USOS"           | Log aplikacji: wpis `USOS login failed: <komunikat>`.                                                        |
-| USOS zgłasza błędny callback                             | `callback_url` w credentialach jest błędny (protokół, domena, ścieżka) albo Twoja instalacja USOS wymaga zarejestrowania callbacku razem z kluczami. |
-| USOS odrzuca klucz                                       | Klucze pochodzą z innej instalacji USOS niż `base_url` albo zostały unieważnione.                            |
-| Po zalogowaniu aplikacja wraca na stronę główną z błędem | Brak wymaganych danych (np. e-mail) z USOS: sprawdź, czy instalacja udostępnia zakresy `email` i `studies`.  |
+| Objaw                                                    | Co sprawdzić                                                                                                                                                                                                          |
+| :------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Komunikat „Nie udało się zalogować przez USOS"           | Log aplikacji: wpis `USOS login failed: <komunikat>`.                                                                                                                                                                 |
+| USOS zgłasza błędny callback                             | `app.host` w credentialach jest błędny albo go brak (wtedy domena pochodzi z nagłówka żądania), albo Twoja instalacja USOS wymaga zarejestrowania callbacku `https://<app.host>/auth/usos/callback` razem z kluczami. |
+| USOS odrzuca klucz                                       | Klucze pochodzą z innej instalacji USOS niż `base_url` albo zostały unieważnione.                                                                                                                                     |
+| Po zalogowaniu aplikacja wraca na stronę główną z błędem | Brak wymaganych danych (np. e-mail) z USOS: sprawdź, czy instalacja udostępnia zakresy `email` i `studies`.                                                                                                           |
+
+## Ustawienia instancji (`app`)
+
+Sekcja `app` w credentialach mówi, pod jakim adresem i za jakimi serwerami działa instancja. Odczytuje ją jeden plik, `config/instance_settings.rb`.
+
+| Pole              | Wymagane    | Opis                                                                                                                                                                                                                                                                                                 |
+| :---------------- | :---------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `host`            | w produkcji | Publiczna domena instancji, bez schematu i końcowego `/` (np. `gamification.uczelnia.pl`). Służy za host w linkach z wiadomości e-mail oraz w adresie callback USOS (`https://<host>/auth/usos/callback`). Schemat to `https`, bo produkcja wymusza SSL.                                             |
+| `trusted_proxies` | nie         | Lista adresów IP lub zakresów CIDR proxy albo load balancera stojącego przed aplikacją, np. `["203.0.113.7", "198.51.100.0/24"]`. Od niej zależy odczyt adresu IP klienta (limity prób logowania, logi). Rails ufa domyślnie sieciom prywatnym, więc dopisz tylko adresy publiczne. Bez proxy pomiń. |
+
+**Bez `host`** aplikacja startuje (także przy budowaniu obrazu, które odbywa się bez credentiali), ale:
+
+- wysyłka wiadomości z linkami kończy się błędem,
+- adres callback USOS jest budowany z nagłówka `Host` żądania. Klient może go podrobić, jeśli żadne proxy go nie sprawdza.
+
+**Weryfikacja** (po wdrożeniu, `bin/kamal console`):
+
+```ruby
+InstanceSettings.app_url          # => "https://<twoja-domena>"
+InstanceSettings.trusted_proxies  # => lista adresów albo []
+```
 
 ## Organizacja USOS
 
@@ -174,10 +205,10 @@ Użytkownik logujący się przez USOS, który nie należy jeszcze do żadnej org
 Organizacja jest tworzona automatycznie (`Organization.usos`) przy pierwszym logowaniu przez USOS. Można ją też utworzyć wcześniej, z konsoli Rails (patrz [maintenance.md](maintenance.md#konsola-rails)):
 
 ```ruby
-Organization.create!(usos: true, name: 'Nazwa organizacji')
+Organization.create!(usos: true, name: 'Uniwersytet im. Adama Mickiewicza')   # dokładnie jak usos.university_name
 ```
 
-Jeśli jej nie utworzysz ręcznie, dostanie nazwę ze stałej `USOS_NAME` (`app/models/organization.rb`).
+Jeśli jej nie utworzysz ręcznie, dostanie nazwę z `usos.university_name`. Przy ręcznym tworzeniu wpisz **dokładnie tę samą nazwę**: konta dodawane przez administratora organizacji dostają nazwę uczelni równą nazwie organizacji, a konta z USOS nazwę z credentiali. Rozbieżność rozdzieliłaby je, np. na liście nauczycieli do dodania do grupy.
 
 ## Sekrety wdrożeniowe
 
@@ -219,18 +250,19 @@ git status --short             # plików z config/deploy_secrets/ nie może być
 
 ### Kopie sekretów
 
-Sekretów nie da się odtworzyć z repozytorium. **Przechowuj kopię** `production.key` oraz plików z `config/deploy_secrets/` w menedżerze haseł. Przy zmianie osoby zajmującej się wdrożeniami przekazujesz właśnie te pliki. Rotację sekretów opisuje [maintenance.md](maintenance.md#rotacja-sekretów).
+Sekretów nie da się odtworzyć z repozytorium. **Przechowuj kopię** `production.key`, plików z `config/deploy_secrets/` oraz lokalnego `config/deploy.yml` (nie ma go w repozytorium) w menedżerze haseł. Przy zmianie osoby zajmującej się wdrożeniami przekazujesz właśnie te pliki. Rotację sekretów opisuje [maintenance.md](maintenance.md#rotacja-sekretów).
 
 ## Zmienne środowiskowe
 
 Ustawiane w sekcji `env` pliku `config/deploy.yml`. Wszystkie są opcjonalne.
 
-| Zmienna               | Domyślnie                | Opis                                                                                                                   |
-| :-------------------- | :----------------------- | :--------------------------------------------------------------------------------------------------------------------- |
-| `RAILS_MAX_THREADS`   | `3` (Puma)               | Liczba wątków serwera. Wpływa też na pulę połączeń z bazą.                                                             |
-| `JOB_CONCURRENCY`     | `1`                      | Liczba procesów roboczych zadań w tle (Solid Queue).                                                                   |
-| `SOLID_QUEUE_IN_PUMA` | `false` (w `deploy.yml`) | Czy zadania w tle uruchamiać wewnątrz procesu serwera. W produkcji działają w osobnym kontenerze, więc zostaw `false`. |
-| `RAILS_LOG_LEVEL`     | `info`                   | Poziom logów (`debug`, `info`, `warn`, `error`).                                                                       |
+| Zmienna               | Domyślnie                | Opis                                                                                                                                                                                      |
+| :-------------------- | :----------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RAILS_MAX_THREADS`   | `3` (Puma)               | Liczba wątków serwera. Wpływa też na pulę połączeń z bazą.                                                                                                                                |
+| `JOB_CONCURRENCY`     | `1`                      | Liczba procesów roboczych zadań w tle (Solid Queue).                                                                                                                                      |
+| `SOLID_QUEUE_IN_PUMA` | `false` (w `deploy.yml`) | Czy zadania w tle uruchamiać wewnątrz procesu serwera. W produkcji działają w osobnym kontenerze, więc zostaw `false`.                                                                    |
+| `RAILS_LOG_LEVEL`     | `info`                   | Poziom logów (`debug`, `info`, `warn`, `error`).                                                                                                                                          |
+| `DB_HOST`             | `gamification_hub-db`    | Host bazy danych. Domyślnie nazwa kontenera bazy w Kamalu (`<service>-db`). Ustaw, gdy zmieniasz `service` w `deploy.yml` albo baza działa gdzie indziej. Lokalnie domyślnie `localhost`. |
 
 ## Poczta (SMTP): TBD
 
@@ -238,22 +270,10 @@ W produkcji wysyłka poczty **nie jest skonfigurowana**: w `config/environments/
 
 Nie sprawdzaliśmy jeszcze na produkcji, jak aplikacja zachowuje się bez poczty, więc ten temat jest otwarty. Logowanie przez USOS od poczty nie zależy.
 
-TODO(autor): po wybraniu serwera SMTP opisać: klucze `smtp` w credentialach, odkomentowanie i uzupełnienie `config.action_mailer.smtp_settings`, adres nadawcy oraz sposób testu (wysłanie wiadomości z konsoli).
+TODO(autor): po wybraniu serwera SMTP opisać: klucze `smtp` w credentialach, odkomentowanie i uzupełnienie `config.action_mailer.smtp_settings`, adres nadawcy (dziś wpisany na sztywno jako `from@example.com` w `ApplicationMailer`, docelowo z credentiali) oraz sposób testu (wysłanie wiadomości z konsoli).
 
-## Elementy zapisane w kodzie (ograniczenia)
+## Ograniczenia
 
-Poniższe wartości są wpisane na stałe w kodzie. Inna uczelnia musi je zmienić w swoim forku, zanim wdroży aplikację. **Nie ma na razie możliwości ustawienia ich przez konfigurację.**
-
-| Plik                                                                                                             | Co jest zapisane                                                                                                                                         | Co zmienić                                                                                          |
-| :--------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------- |
-| `config/environments/production.rb`                                                                              | `action_mailer.default_url_options` ma domenę pierwotnej instancji. Wchodzi w to każdy link wysyłany w wiadomościach.                                    | Wpisz `<twoja-domena>`.                                                                             |
-| `config/environments/production.rb`                                                                              | `action_dispatch.trusted_proxies` zawiera adres IP load balancera pierwotnej instancji. Od niego zależy odczyt adresu IP klienta (limity zapytań, logi). | Wpisz adres swojego proxy/load balancera albo usuń wpis.                                            |
-| `app/models/organization.rb`                                                                                     | Stała `USOS_NAME`: nazwa tworzonej automatycznie organizacji USOS.                                                                                       | Wpisz nazwę swojej uczelni.                                                                         |
-| `app/services/providers/usos_adapter.rb`                                                                         | `@university_name`: nazwa uczelni zapisywana użytkownikom z USOS. Para (`usos_id`, `university_name`) identyfikuje użytkownika.                          | Wpisz nazwę swojej uczelni i trzymaj ją w zgodzie z `USOS_NAME`.                                    |
-| `db/seeds/organizations.rb`                                                                                      | Nazwa uczelni USOS w danych testowych (tylko development).                                                                                               | Opcjonalnie.                                                                                        |
-| `config/initializers/omniauth.rb`, `app/controllers/auth/usos_controller.rb`, `app/views/sessions/new.html.haml` | Nazwa dostawcy `uam_usos` (i ścieżka `/auth/uam_usos/callback`), klucz credentiali `usos_uam`.                                                           | Można zostawić (to tylko etykiety), ale `callback_url` w credentialach musi się z nimi zgadzać.     |
-| `config/database.yml`                                                                                            | Host bazy w produkcji to `gamification_hub-db`, czyli nazwa kontenera Kamala `<service>-db`.                                                             | Zmień razem z polem `service` w `deploy.yml` (patrz [deployment.md](deployment.md#pola-do-zmiany)). |
-
-Ponieważ w bazie może być **tylko jedna organizacja USOS**, jedna instancja obsługuje logowanie przez USOS tylko jednej uczelni. Obsługa wielu uczelni na jednej instancji wymagałaby zmian w kodzie.
-
-TODO(autor): potwierdzić, czy przenieść `trusted_proxies`, domenę poczty i nazwę uczelni do credentiali albo zmiennych środowiskowych (to zmiana kodu, poza zakresem tej dokumentacji).
+- **Jedna uczelnia USOS na instancję.** W bazie może być **tylko jedna organizacja USOS**, więc jedna instancja obsługuje logowanie przez USOS tylko jednej uczelni. Obsługa wielu uczelni na jednej instancji wymagałaby zmian w kodzie.
+- **Adres nadawcy wiadomości** jest wpisany w kodzie (`app/mailers/application_mailer.rb`, `from@example.com`). Zmieni się razem z konfiguracją poczty ([Poczta](#poczta-smtp-tbd)).
+- **Nazwa dostawcy logowania** (`usos`, czyli ścieżki `/auth/usos` i `/auth/usos/callback`) jest stała (`InstanceSettings::USOS_PROVIDER`). Nie zależy od uczelni, ale jeśli Twój USOS wymaga rejestracji callbacku, użyj dokładnie tej ścieżki.

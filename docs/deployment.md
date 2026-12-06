@@ -4,7 +4,7 @@ Ten dokument opisuje wdrożenie Gamification Hub **od zera na dowolnym serwerze*
 
 Konkretna konfiguracja działającej instancji uczelnianej jest w [uam.md](uam.md). To jedna z możliwych konfiguracji, a nie wzorzec.
 
-Przed wdrożeniem przeczytaj [configuration.md](configuration.md): potrzebujesz credentiali i sekretów, a część ustawień jest zapisana w kodzie.
+Przed wdrożeniem przeczytaj [configuration.md](configuration.md): potrzebujesz credentiali (w tym domeny i uczelni USOS) oraz sekretów. Wszystko, co dotyczy Twojej instancji, jest w credentialach i w `config/deploy.yml`.
 
 ## Co zostanie uruchomione
 
@@ -54,12 +54,13 @@ Szczegółowy opis składników: [architecture.md](architecture.md).
 - Docker z możliwością budowania obrazów,
 - dostęp po SSH do serwera,
 - konto w rejestrze obrazów Docker (np. Docker Hub) i token do niego,
-- skonfigurowane [credentiale i sekrety](configuration.md): `config/credentials/production.key` oraz pliki z `config/deploy_secrets/`.
+- skonfigurowane [credentiale i sekrety](configuration.md): `config/credentials/production.key` oraz pliki z `config/deploy_secrets/`,
+- własny `config/deploy.yml` ([niżej](#pola-do-zmiany)): nie ma go w repozytorium.
 
 **Inne:**
 
 - **domena** wskazująca na serwer (albo na load balancer przed nim),
-- **klucze USOS** z instalacji USOS Twojej uczelni ([configuration.md](configuration.md#klucze-usos-usos_uam)),
+- **klucze USOS** z instalacji USOS Twojej uczelni ([configuration.md](configuration.md#klucze-usos-usos)),
 - serwer SMTP (patrz [Poczta](configuration.md#poczta-smtp-tbd): obecnie nieskonfigurowana).
 
 ## Przygotowanie serwera
@@ -98,7 +99,13 @@ Polecenie powinno wypisać (pustą) listę kontenerów i oba katalogi.
 
 ## Pola do zmiany
 
-Zacznij od pliku `config/deploy.yml`. Wartości w repozytorium dotyczą pierwotnej instancji.
+`config/deploy.yml` opisuje konkretną instancję (serwery, konto SSH, rejestr), więc **nie ma go w repozytorium** (jest w `.gitignore`). Zacznij od szablonu, w którym wartości instancji są placeholderami w nawiasach ostrych (`<...>`):
+
+```sh
+cp config/deploy.yml.example config/deploy.yml
+```
+
+Nie commituj tego pliku. **Zachowaj jego kopię** razem z sekretami ([configuration.md](configuration.md#kopie-sekretów)): bez niego nie wdrożysz aplikacji z innego komputera.
 
 | Pole                                     | Co wpisać                                                                                    |
 | :--------------------------------------- | :------------------------------------------------------------------------------------------- |
@@ -115,9 +122,9 @@ Zacznij od pliku `config/deploy.yml`. Wartości w repozytorium dotyczą pierwotn
 
 Pola, które możesz zostawić: `proxy.forward_headers`, `proxy.buffering` (limit przesyłanych plików to 30 MB), `env`, `aliases`, `asset_path`, `builder.arch`, `accessories.db.image` (`postgres:18.4-alpine`) i `accessories.db.directories`.
 
-> **Nazwa kontenera bazy.** Kamal nazywa kontener accessory `<service>-db`. Nazwa ta jest wpisana w `config/database.yml` (`host: gamification_hub-db`). Jeśli zmieniasz `service`, zmień ten wpis na `<nowy-service>-db`. W przeciwnym razie aplikacja nie połączy się z bazą.
+> **Nazwa kontenera bazy.** Kamal nazywa kontener accessory `<service>-db`, a aplikacja domyślnie łączy się z hostem `gamification_hub-db` (`config/database.yml`). Jeśli zmieniasz `service`, ustaw w `deploy.yml` w `env.clear` zmienną `DB_HOST: <nowy-service>-db` (w szablonie jest zakomentowana). W przeciwnym razie aplikacja nie połączy się z bazą.
 
-Poza `deploy.yml` w kodzie są jeszcze wartości dotyczące konkretnej instancji (domena w linkach z wiadomości, adres zaufanego proxy). Patrz [Elementy zapisane w kodzie](configuration.md#elementy-zapisane-w-kodzie-ograniczenia). **Zmień je przed pierwszym wdrożeniem.**
+Poza `deploy.yml` instancję opisują credentiale: domena (`app.host`), zaufane proxy (`app.trusted_proxies`) i uczelnia USOS (`usos`). Patrz [Klucze credentiali](configuration.md#klucze-credentiali) i [Ustawienia instancji](configuration.md#ustawienia-instancji-app). **Uzupełnij je przed pierwszym wdrożeniem.**
 
 ## HTTPS: dwa warianty
 
@@ -155,7 +162,8 @@ Dla serwera schowanego za load balancerem lub reverse proxy, które kończy HTTP
 
 - load balancer przekazuje ruch HTTP do `kamal-proxy` na serwerze (port 80),
 - przekazuje nagłówki `X-Forwarded-Proto: https` i `X-Forwarded-For`,
-- jego adres IP jest wpisany jako zaufany proxy w kodzie (patrz [Elementy zapisane w kodzie](configuration.md#elementy-zapisane-w-kodzie-ograniczenia)).
+- jeśli ma publiczny adres IP, jest on w credentialach w `app.trusted_proxies` (patrz [Ustawienia instancji](configuration.md#ustawienia-instancji-app)),
+- `app.host` jest ustawiony na domenę instancji.
 
 **Kroki:** w `config/deploy.yml`:
 
@@ -172,15 +180,15 @@ proxy:
 
 **Gdy nie działa:**
 
-| Objaw                                                       | Przyczyna                                                        |
-| :---------------------------------------------------------- | :--------------------------------------------------------------- |
-| Pętla przekierowań (`ERR_TOO_MANY_REDIRECTS`)               | Load balancer nie ustawia `X-Forwarded-Proto: https`.            |
-| W logach adres IP load balancera zamiast klienta            | Adres LB nie jest na liście `trusted_proxies` w `production.rb`. |
-| Linki w wiadomościach i zaproszeniach prowadzą na zły adres | Nieaktualna domena w `action_mailer.default_url_options`.        |
+| Objaw                                                       | Przyczyna                                                  |
+| :---------------------------------------------------------- | :--------------------------------------------------------- |
+| Pętla przekierowań (`ERR_TOO_MANY_REDIRECTS`)               | Load balancer nie ustawia `X-Forwarded-Proto: https`.      |
+| W logach adres IP load balancera zamiast klienta            | Adres LB nie jest w `app.trusted_proxies` w credentialach. |
+| Linki w wiadomościach i zaproszeniach prowadzą na zły adres | Brak lub błędna domena w `app.host` w credentialach.       |
 
 ## Pierwsze wdrożenie
 
-**Wymagania:** spełnione wszystkie punkty z sekcji [Wymagania](#wymagania), serwer jest [przygotowany](#przygotowanie-serwera), `deploy.yml` [zmieniony](#pola-do-zmiany), sekrety [utworzone](configuration.md#sekrety-wdrożeniowe), a zmiany **zacommitowane** (Kamal buduje obraz z repozytorium Git).
+**Wymagania:** spełnione wszystkie punkty z sekcji [Wymagania](#wymagania), serwer jest [przygotowany](#przygotowanie-serwera), `deploy.yml` [przygotowany](#pola-do-zmiany) (lokalny plik, nie commitujesz go), sekrety [utworzone](configuration.md#sekrety-wdrożeniowe), a zmiany w kodzie i credentialach **zacommitowane**. Kamal buduje obraz z repozytorium Git, więc `production.yml.enc` musi być zacommitowany, a niezacommitowane zmiany nie trafią do obrazu.
 
 **Kroki:**
 
