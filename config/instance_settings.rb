@@ -11,9 +11,10 @@
 #
 # Expected credentials:
 #   usos:
-#     consumer_key, consumer_secret, base_url, callback_url, university_name
+#     consumer_key, consumer_secret, base_url, university_name
 #   app:
-#     host            (optional, host used in links generated outside a request, e.g. mailers)
+#     host            (the public host, e.g. "app.example.com"; used in mailer links and as the
+#                      OAuth callback host, so set it in production)
 #     trusted_proxies (optional list of IPs or CIDRs, leave out when there is no reverse proxy)
 module InstanceSettings
   # OmniAuth strategy name. It is also the path segment: /auth/usos and /auth/usos/callback.
@@ -31,12 +32,18 @@ module InstanceSettings
 
     def usos_base_url = usos.base_url!
 
-    def usos_callback_url = usos.callback_url!
-
     # nil when USOS is not configured at all, but a configured section without a name is an error.
     def usos_university_name = (usos.university_name! if usos_configured?)
 
     def app_host = credentials.dig(:app, :host)
+
+    # Public root URL of the app, nil without app.host. It is https whenever the app forces SSL.
+    def app_url
+      return if app_host.blank?
+
+      scheme = Rails.configuration.force_ssl ? 'https' : 'http'
+      "#{scheme}://#{app_host}"
+    end
 
     # Empty when no proxies are configured, so only Rails' own defaults (private ranges) are trusted.
     def trusted_proxies

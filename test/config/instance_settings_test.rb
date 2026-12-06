@@ -7,7 +7,6 @@ class InstanceSettingsTest < ActiveSupport::TestCase
     consumer_key:    'key',
     consumer_secret: 'secret',
     base_url:        'https://usos.example',
-    callback_url:    'https://app.example/auth/usos/callback',
     university_name: 'Example University',
   }.freeze
 
@@ -18,7 +17,6 @@ class InstanceSettingsTest < ActiveSupport::TestCase
     assert_equal 'key', InstanceSettings.usos_consumer_key
     assert_equal 'secret', InstanceSettings.usos_consumer_secret
     assert_equal 'https://usos.example', InstanceSettings.usos_base_url
-    assert_equal 'https://app.example/auth/usos/callback', InstanceSettings.usos_callback_url
     assert_equal 'Example University', InstanceSettings.usos_university_name
   end
 
@@ -49,6 +47,26 @@ class InstanceSettingsTest < ActiveSupport::TestCase
     stub_credentials({})
 
     assert_nil InstanceSettings.app_host
+  end
+
+  test 'the app URL uses http unless the app forces SSL' do
+    stub_credentials(app: { host: 'app.example' })
+    Rails.configuration.stubs(:force_ssl).returns(false)
+
+    assert_equal 'http://app.example', InstanceSettings.app_url
+  end
+
+  test 'the app URL uses https when the app forces SSL' do
+    stub_credentials(app: { host: 'app.example' })
+    Rails.configuration.stubs(:force_ssl).returns(true)
+
+    assert_equal 'https://app.example', InstanceSettings.app_url
+  end
+
+  test 'there is no app URL without a host' do
+    stub_credentials({})
+
+    assert_nil InstanceSettings.app_url
   end
 
   test 'parses trusted proxies given as IPs and CIDRs' do

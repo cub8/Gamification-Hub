@@ -10,6 +10,8 @@ unless InstanceSettings.usos_configured?
   return
 end
 
+OmniAuth.config.full_host = InstanceSettings.app_url if InstanceSettings.app_url
+
 Rails.application.config.middleware.use OmniAuth::Builder do
   provider :oauth, {
     name:            InstanceSettings::USOS_PROVIDER,
@@ -20,7 +22,6 @@ Rails.application.config.middleware.use OmniAuth::Builder do
       request_token_path: '/services/oauth/request_token',
       authorize_path:     '/services/oauth/authorize',
       access_token_path:  '/services/oauth/access_token',
-      redirect_uri:       InstanceSettings.usos_callback_url,
     },
     request_params:  {
       scopes: 'email|studies',
