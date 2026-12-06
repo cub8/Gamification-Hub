@@ -64,7 +64,7 @@
 
       %section.gh-panel.gh-my-groups-panel
         %h2.gh-h2= t('.how_title')
-        %p.gh-small= t('.how_body', usos: Organization::USOS_NAME)
+        %p.gh-small= t('.how_body', usos: InstanceSettings.usos_university_name)
 - else
   %section.gh-panel.gh-empty-state
     %h2.gh-h2= t('.empty_title')

@@ -30,7 +30,7 @@ class Auth::UsosController < ApplicationController
 
   def find_provider
     case params['provider']
-    when 'uam_usos'
+    when InstanceSettings::USOS_PROVIDER.to_s
       auth = request.env['omniauth.auth']
       Providers::UsosAdapter.new(auth)
     else

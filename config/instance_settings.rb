@@ -1,0 +1,52 @@
+# frozen_string_literal: true
+
+# The one place that reads instance-specific settings (which university, which host, which proxies)
+# from Rails credentials. No other code spells out a credentials key, so a typo fails here, once.
+#
+# It lives in config/ rather than app/ because initializers and environment files need it, and
+# app/ constants cannot be autoloaded that early (see config/application.rb).
+#
+# Values are read lazily, never cached: assets:precompile runs without the master key, so a missing
+# value must not raise at boot, only when something actually needs it.
+#
+# Expected credentials:
+#   usos:
+#     consumer_key, consumer_secret, base_url, callback_url, university_name
+#   app:
+#     host            (optional, host used in links generated outside a request, e.g. mailers)
+#     trusted_proxies (optional list of IPs or CIDRs, leave out when there is no reverse proxy)
+module InstanceSettings
+  # OmniAuth strategy name. It is also the path segment: /auth/usos and /auth/usos/callback.
+  USOS_PROVIDER = :usos
+
+  class << self
+    # USOS login is optional: without a `usos` section the app boots and only that login is unavailable.
+    def usos_configured? = credentials.usos.present?
+
+    def usos_login_path = "/auth/#{USOS_PROVIDER}"
+
+    def usos_consumer_key = usos.consumer_key!
+
+    def usos_consumer_secret = usos.consumer_secret!
+
+    def usos_base_url = usos.base_url!
+
+    def usos_callback_url = usos.callback_url!
+
+    # nil when USOS is not configured at all, but a configured section without a name is an error.
+    def usos_university_name = (usos.university_name! if usos_configured?)
+
+    def app_host = credentials.dig(:app, :host)
+
+    # Empty when no proxies are configured, so only Rails' own defaults (private ranges) are trusted.
+    def trusted_proxies
+      Array(credentials.dig(:app, :trusted_proxies)).map { |proxy| IPAddr.new(proxy) }
+    end
+
+    private
+
+    def usos = credentials.usos!
+
+    def credentials = Rails.application.credentials
+  end
+end

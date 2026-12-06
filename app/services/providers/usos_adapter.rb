@@ -21,7 +21,7 @@ module Providers
       @university_number = user_data['student_number']
       @full_name = "#{first_name} #{last_name}"
       @email = user_data['email']
-      @university_name = 'Uniwersytet im. Adama Mickiewicza'
+      @university_name = InstanceSettings.usos_university_name
       @role = 'student'
     end
 

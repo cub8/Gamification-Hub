@@ -35,8 +35,9 @@ Rails.application.configure do
   # Skip http-to-https redirect for the default health check endpoint.
   config.ssl_options = { redirect: { exclude: ->(request) { request.path == '/up' } } }
 
+  # Reverse proxies from credentials (app.trusted_proxies), on top of Rails' defaults (private ranges).
   config.action_dispatch.trusted_proxies =
-    [IPAddr.new('150.254.78.20')] + ActionDispatch::RemoteIp::TRUSTED_PROXIES # rubocop:disable Style/IpAddresses
+    InstanceSettings.trusted_proxies + ActionDispatch::RemoteIp::TRUSTED_PROXIES
 
   # Log to STDOUT with the current request id as a default log tag.
   config.log_tags = [:request_id]
@@ -63,7 +64,8 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: 'gamificationhub.projektstudencki.pl', protocol: 'https' }
+  # The host comes from credentials (app.host); it is nil while precompiling assets, which sends no mail.
+  config.action_mailer.default_url_options = { host: InstanceSettings.app_host, protocol: 'https' }
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {

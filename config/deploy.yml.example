@@ -1,14 +1,16 @@
+# Copy to config/deploy.yml (git-ignored) and fill in the values of your own instance.
+# Everything that identifies a server, account or domain is a placeholder here.
 service: gamification_hub
-image: cub8/gamification_hub
+image: <docker-registry-user>/gamification_hub
 
 ssh:
-  user: gamification-hub
+  user: <ssh-user>
   keys:
-    - ~/.ssh/id_gamification_hub
+    - ~/.ssh/<ssh-key>
 
 proxy:
   ssl: false
-  host: gamificationhub.projektstudencki.pl
+  host: <app-domain>
   forward_headers: true
   buffering:
     requests: true
@@ -18,14 +20,14 @@ proxy:
 servers:
   web:
     hosts:
-      - gamificationhub.vm.wmi.amu.edu.pl
+      - <server-host>
   job:
     hosts:
-      - gamificationhub.vm.wmi.amu.edu.pl
+      - <server-host>
     cmd: bin/jobs
 
 registry:
-  username: cub8
+  username: <docker-registry-user>
   password:
     - KAMAL_REGISTRY_PASSWORD
 
@@ -35,6 +37,9 @@ env:
     - GAMIFICATION_HUB_DATABASE_PASSWORD
   clear:
     SOLID_QUEUE_IN_PUMA: false
+    # Host of the database accessory below. config/database.yml defaults to "<service>-db",
+    # so set it only if you change `service` or run the database elsewhere.
+    # DB_HOST: gamification_hub-db
 
 aliases:
   console: app exec --interactive --reuse "bin/rails console"
@@ -53,7 +58,7 @@ builder:
 accessories:
   db:
     image: postgres:18.4-alpine
-    host: gamificationhub.vm.wmi.amu.edu.pl
+    host: <server-host>
     port: "127.0.0.1:5432:5432"
     env:
       secret:

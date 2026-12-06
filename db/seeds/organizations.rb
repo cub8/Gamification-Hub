@@ -7,8 +7,6 @@ module Seeds
       { name: 'Politechnika Przykładowa', max_members: 20 },
     ].freeze
 
-    USOS_UNIVERSITY_NAME = 'Uniwersytet im. Adama Mickiewicza'
-
     ADMINS = {
       'Example university' => [
         { email: 'pawel.wisniewski@example.com' },
@@ -28,12 +26,18 @@ module Seeds
         assign_members(organization, university_name: organization.name)
       end
 
-      assign_members(Organization.usos, university_name: USOS_UNIVERSITY_NAME)
+      assign_usos_members if InstanceSettings.usos_configured?
 
       log_finish 'organizations'
     end
 
     private
+
+    # The USOS organization is named after the university from credentials (usos.university_name).
+    def assign_usos_members
+      usos_organization = Organization.usos
+      assign_members(usos_organization, university_name: usos_organization.name)
+    end
 
     def assign_members(organization, university_name:)
       User.where(university_name: university_name, organization_id: nil)

@@ -4,7 +4,7 @@ require 'test_helper'
 
 class Auth::UsosControllerTest < ActionDispatch::IntegrationTest
   test 'failed USOS login redirects to login with an alert instead of 404' do
-    get auth_failure_path(message: 'invalid_credentials', strategy: 'uam_usos')
+    get auth_failure_path(message: 'invalid_credentials', strategy: 'usos')
 
     assert_redirected_to login_path
     assert_equal I18n.t('auth.flash.usos_failure'), flash[:alert]
@@ -24,12 +24,12 @@ class Auth::UsosControllerTest < ActionDispatch::IntegrationTest
       'email' => 'ewa.mazur@st.amu.edu.pl', 'student_number' => '123123',
     )
 
-    post '/auth/uam_usos'
+    post '/auth/usos'
 
-    assert_equal 'http://www.example.com/auth/uam_usos/callback', oauth_callback
+    assert_equal 'http://www.example.com/auth/usos/callback', oauth_callback
     assert_match %r{\Ahttps://usos\.example/authorize\?.*oauth_token=request-token}, response.location
 
-    get '/auth/uam_usos/callback', params: { oauth_token: 'request-token', oauth_verifier: 'verifier' }
+    get '/auth/usos/callback', params: { oauth_token: 'request-token', oauth_verifier: 'verifier' }
 
     assert_redirected_to home_path
     user = User.find_by!(usos_id: '424242')

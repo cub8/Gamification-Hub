@@ -4,12 +4,10 @@ class UsosApiClient
   attr_reader :access_token
 
   def initialize(token, secret)
-    usos_uam_credentials = Rails.application.credentials.usos_uam!
-
     consumer = OAuth::Consumer.new(
-      usos_uam_credentials.consumer_key!,
-      usos_uam_credentials.consumer_secret!,
-      site: usos_uam_credentials.base_url!,
+      InstanceSettings.usos_consumer_key,
+      InstanceSettings.usos_consumer_secret,
+      site: InstanceSettings.usos_base_url,
     )
 
     @access_token = OAuth::AccessToken.new(consumer, token, secret)
