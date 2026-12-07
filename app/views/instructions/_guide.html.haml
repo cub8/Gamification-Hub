@@ -1,0 +1,20 @@
+- sections = guide.sections
+
+- if sections.size > 2
+  %nav.gh-guide-toc{ 'aria-labelledby': "#{guide.key}-contents" }
+    %h2.gh-page-kicker{ id: "#{guide.key}-contents" }= t('instructions.guide.contents')
+    %ol
+      - sections.each_with_index do |section, index|
+        %li= link_to section[:title], "##{guide.key}-#{index + 1}"
+
+- sections.each_with_index do |section, index|
+  %section.gh-guide-section{ id: "#{guide.key}-#{index + 1}" }
+    %h2.gh-h2
+      %span.gh-guide-number= "#{index + 1}."
+      = section[:title]
+
+    - Array(section[:videos]).each do |video|
+      = render 'instructions/video', video: video, section: section[:title]
+
+    - section[:body].each do |block|
+      = render 'instructions/block', block: block

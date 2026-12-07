@@ -1,0 +1,16 @@
+-# An embedded player, so videos play without leaving the app; guide_video loads it only once opened.
+- label = video[:label] ? t('instructions.guide.watch_named', name: video[:label]) : t('instructions.guide.watch')
+- src   = "https://www.youtube-nocookie.com/embed/#{video[:id]}?rel=0"
+
+%details.gh-guide-video.gh-octagon-clip{data: { controller:            'guide-video',
+                                                action:                'toggle->guide-video#toggle',
+                                                guide_video_src_value: src, }}
+  %summary
+    %i.fa-solid.fa-circle-play{ 'aria-hidden': 'true' }
+    = label
+  .gh-guide-video-frame
+    %iframe{title:           "#{section}: #{label}",
+            allow:           'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture',
+            allowfullscreen: true,
+            referrerpolicy:  'strict-origin-when-cross-origin',
+            data:            { guide_video_target: 'frame' },}

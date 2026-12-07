@@ -1,0 +1,20 @@
+- content_for :title, @guide.title
+
+- if @current_user
+  %section.gh-panel.gh-page-header.gh-page-header--stacked
+    %p.gh-page-kicker= t('.kicker')
+    %h1.gh-h1= @guide.title
+    %p.gh-lead= @guide.lead
+- else
+  = link_to login_path, class: 'gh-back-link' do
+    %i.fa-solid.fa-arrow-left{ 'aria-hidden': 'true' }
+    %span= t('.back_to_login')
+  %h1.gh-h1= @guide.title
+  %p.gh-lead= @guide.lead
+
+%nav.gh-group-tabs.gh-guide-tabs{ 'aria-label': t('.tabs') }
+  - @tabs.each do |tab|
+    = link_to tab.tab_label, instruction_path(tab), class: 'gh-group-tab', 'aria-current': (tab == @guide).to_s
+
+%article.gh-guide{ class: ('gh-panel gh-tab-panel' if @current_user) }
+  = render 'instructions/guide', guide: @guide

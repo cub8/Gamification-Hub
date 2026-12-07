@@ -25,7 +25,7 @@
         = link_to root_path, class: 'gh-brand-lockup no-underline' do
           = image_tag 'logo.png', alt: '', class: 'h-[46px] w-[46px] object-contain'
           %span Gamification Hub
-        %section.gh-panel.gh-auth-card
+        %section.gh-panel.gh-auth-card{ class: ('gh-auth-card--wide' if @wide_auth_card) }
           = render 'layouts/flash'
           = yield
         = render 'layouts/theme_toggle'

@@ -1,0 +1,12 @@
+%section.gh-panel.gh-instructions-banner#instructions-banner{ 'aria-labelledby': 'gh-instructions-banner-title' }
+  %span.gh-instructions-banner-icon.gh-octagon-clip{ 'aria-hidden': 'true' }
+    %i.fa-solid.fa-book-open
+  .gh-instructions-banner-text
+    %h2.gh-h3#gh-instructions-banner-title= t('.title')
+    %p= t('.body')
+    %p.gh-small= t('.where')
+  = link_to t('.open'), instruction_path(guide), class: 'gh-btn'
+  = button_to dismiss_instructions_path, method: :delete, class: 'gh-close',
+    form: { class: 'gh-instructions-banner-close', data: { turbo_stream: true } },
+    'aria-label': t('.dismiss') do
+    %i.fa-solid.fa-xmark
