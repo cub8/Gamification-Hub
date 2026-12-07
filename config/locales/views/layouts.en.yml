@@ -74,16 +74,18 @@ en:
       create_group: "Create a group"
       account: "Account"
       account_settings: "Account settings"
+      instructions: "User guide"
       logout: "Log out"
 
     account_menu:
       label: "Account"
       account_settings: "Account settings"
+      instructions: "User guide"
       logout: "Log out"
 
     theme_toggle:
       help: "Help:"
-      contact: "contact"
+      instructions: "user guide"
 
     locale_switcher:
       switch_to: "Polski"

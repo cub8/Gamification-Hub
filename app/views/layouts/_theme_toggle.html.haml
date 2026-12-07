@@ -8,4 +8,4 @@
   = render 'layouts/locale_switcher'
   %span
     = t('.help')
-    %button.gh-link-button{ type: 'button' }= t('.contact')
+    = link_to t('.instructions'), instructions_path, class: 'gh-link-button'

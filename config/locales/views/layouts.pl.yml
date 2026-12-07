@@ -76,17 +76,19 @@ pl:
       create_group: "Utwórz grupę"
       account: "Konto"
       account_settings: "Ustawienia konta"
+      instructions: "Instrukcja"
       logout: "Wyloguj się"
 
     account_menu:
       label: "Konto"
       account_settings: "Ustawienia konta"
+      instructions: "Instrukcja"
       logout: "Wyloguj się"
 
 
     theme_toggle:
       help: "Pomoc:"
-      contact: "kontakt"
+      instructions: "instrukcja"
 
     locale_switcher:
       switch_to: "English"

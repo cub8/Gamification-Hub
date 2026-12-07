@@ -16,6 +16,10 @@
           %i.fa-solid.fa-gear
           %span= t('.account_settings')
       %li
+        = link_to instructions_path do
+          %i.fa-solid.fa-book-open
+          %span= t('.instructions')
+      %li
         %button{ type: 'button', data: { action: 'theme#toggle' } }
           %i.fa-solid.fa-moon.gh-theme-icon-moon
           %i.fa-solid.fa-sun.gh-theme-icon-sun
