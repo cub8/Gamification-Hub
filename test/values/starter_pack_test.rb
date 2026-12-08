@@ -15,7 +15,7 @@ class StarterPackTest < ActiveSupport::TestCase
     assert_equal 132, preset.total_earnable
     assert_equal [0, 20, 40, 65, 100], preset.ranks.map(&:threshold)
     assert_equal [0, 3, 5, 10, 15], preset.ranks.map(&:discount)
-    assert_equal [11, 17, 11, 22, 28, 33, 79], preset.items.map(&:price)
+    assert_equal [11, 17, 11, 22, 28, 33], preset.items.map(&:price)
   end
 
   test 'every pack has the same shape and differs only in names' do
@@ -24,7 +24,7 @@ class StarterPackTest < ActiveSupport::TestCase
     sets.each do |preset|
       assert_equal 5, preset.ranks.size
       assert_equal 6, preset.badges.size
-      assert_equal 7, preset.items.size
+      assert_equal 6, preset.items.size
       assert_equal 8, preset.categories.size
     end
 

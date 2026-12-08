@@ -43,7 +43,6 @@ class StarterPack
     { x: 2.0,  glyph: 'shield',    unlock: 2,   discount_rank: 3, discount_badges: [1, 3] },
     { x: 2.5,  glyph: 'note',      unlock: 2,   discount_rank: 3, discount_badges: [] },
     { m: 0.25, glyph: 'heartPlus', unlock: nil, discount_rank: 4, discount_badges: [3, 5, 2], at_zero_lives: true },
-    { m: 0.60, glyph: 'percent',   unlock: 3,   discount_rank: 4, discount_badges: [5, 1] },
   ].freeze
 
   RANK_GLYPHS = {

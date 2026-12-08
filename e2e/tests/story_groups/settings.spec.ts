@@ -87,5 +87,5 @@ test("exports the configuration as CSV files that seed a new group", async({ pag
   await page.getByRole("button", { name: "Dalej" }).click()
   await page.getByRole("button", { name: "Utwórz grupę z importu" }).click()
 
-  await expect(page.getByText("Utworzono 5 rang, 6 odznak, 7 przedmiotów oraz 8 kategorii")).toBeVisible()
+  await expect(page.getByText("Utworzono 5 rang, 6 odznak, 6 przedmiotów oraz 8 kategorii")).toBeVisible()
 })

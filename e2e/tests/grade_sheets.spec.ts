@@ -161,16 +161,16 @@ test.describe("grading", () => {
 
   test("awards the checked categories after a review", async({ page }) => {
     await cell(page, "Jan Nowak", "Obecność").getByRole("checkbox").click({ force: true })
-    await page.getByRole("columnheader", { name: /^Pomoc innym/ }).getByRole("button", { name: "Wszyscy" }).click()
+    await page.getByRole("columnheader", { name: /^Wsparcie kolegi/ }).getByRole("button", { name: "Wszyscy" }).click()
     await expect(page.getByText("Zaznaczone teraz: 4 pola u 3 studentów, razem +7")).toBeVisible()
 
     await page.getByRole("button", { name: "Przejrzyj i przyznaj" }).click()
     const dialog = page.getByRole("dialog", { name: "Przyznajesz 7 Złote monety 3 studentom" })
     await expect(dialog.getByRole("alert")).toContainText("Po zatwierdzeniu nie da się tego cofnąć.")
     await expect(dialog.getByRole("list")).toMatchAriaSnapshot(`
-      - listitem: /Jan Nowak Obecność \\+1 Pomoc innym \\+2 \\+3/
-      - listitem: /Ola Zielińska Pomoc innym \\+2 \\+2/
-      - listitem: /Piotr Wiśniewski Pomoc innym \\+2 \\+2/
+      - listitem: /Jan Nowak Obecność \\+1 Wsparcie kolegi lub koleżanki z grupy \\+2 \\+3/
+      - listitem: /Ola Zielińska Wsparcie kolegi lub koleżanki z grupy \\+2 \\+2/
+      - listitem: /Piotr Wiśniewski Wsparcie kolegi lub koleżanki z grupy \\+2 \\+2/
     `)
 
     await dialog.getByRole("button", { name: "Przyznaj 7 Złote monety" }).click()

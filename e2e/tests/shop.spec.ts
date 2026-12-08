@@ -28,12 +28,12 @@ test("a student buys an item, which the teacher then sees", async({ page, scenar
 })
 
 test("items above the student's rank are sealed", async({ page, scenario, signIn }) => {
-  await signIn(scenario.student)
+  await signIn(scenario.others[0])
   await page.goto(`/story_groups/${scenario.group.id}/shop`)
 
-  const sealed = card(page, "+0.5 oceny końcowej")
-  await expect(page.getByRole("heading", { name: "Zapieczętowane 1" })).toBeVisible()
-  await expect(sealed).toContainText("Wymaga rangi Ekspert")
+  const sealed = card(page, "Poprawa bez ryzyka")
+  await expect(page.getByRole("heading", { name: "Zapieczętowane 3" })).toBeVisible()
+  await expect(sealed).toContainText("Wymaga rangi Adept")
   await expect(sealed.getByRole("link", { name: /^Kup/ })).toHaveCount(0)
 })
 

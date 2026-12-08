@@ -148,7 +148,7 @@ pl:
       card_hint: "Tak przedmiot wygląda w sklepie i w ekwipunku studenta."
       name_placeholder: "np. Poprawa wejściówki"
       rules: "Co daje studentowi"
-      rules_placeholder: "np. Możliwość ponownego napisania wejściówki"
+      rules_placeholder: "np. Drugie podejście do jednej wejściówki"
       rules_hint: "Opis dydaktyczny: konkretna korzyść, bez fabuły."
       story: "Opis fabularny"
       story_placeholder: "np. Awaryjny powrót statku do bazy"

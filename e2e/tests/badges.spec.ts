@@ -7,7 +7,7 @@ test.beforeEach(async({ page, scenario, signIn }) => {
 
 test("lists the badges with their discount and how to earn them", async({ page }) => {
   await expect(page.getByText("6 odznak.")).toBeVisible()
-  await expect(card(page, "Bez skazy")).toContainText(/−2% w sklepie.*Pierwsza wejściówka bez błędów.*Nikt jej/s)
+  await expect(card(page, "Bez skazy")).toContainText(/−2% w sklepie.*Bezbłędnie napisana wejściówka.*Nikt jej/s)
 })
 
 test("adds a badge, previewing both sides of the card", async({ page }) => {
