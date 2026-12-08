@@ -2,11 +2,11 @@
 
 module Seeds
   class StoryGroups < Base
+    GROUP_NAME = 'Przykładowa grupa'
+
     DESCRIPTION = <<~DESC
-      Galaktyka jest wielka, ale nasze uszy są większe!
-      Dołącz do pionierów, którzy zamienili nory na stacje orbitalne.
-      Walczymy o prestiż, przetrwanie i pełne brzuchy, zbierając Złote Marchewki w świecie, gdzie grawitacja to tylko sugestia.
-      Pamiętaj: w kosmosie nikt nie usłyszy Twojego chrupania... chyba że zapomnisz wyłączyć interkom
+      Przykładowa grupa z neutralnym zestawem rang, odznak, przedmiotów i szablonem arkusza ocen.
+      Zbieraj punkty za aktywność na zajęciach, awansuj na kolejne rangi i wydawaj je w sklepie grupy.
     DESC
 
     def call
@@ -18,7 +18,7 @@ module Seeds
     private
 
     def build_story_group
-      return if StoryGroup.exists?(name: 'Kosmiczne króliki')
+      return if StoryGroup.exists?(name: GROUP_NAME)
 
       owner = User.find_by!(email: 'tomasz.nowakowski@example.com')
       teachers = [
@@ -30,33 +30,17 @@ module Seeds
       story_group = FactoryBot.create(
         :story_group,
         owner:         owner,
-        name:          'Kosmiczne króliki',
+        name:          GROUP_NAME,
         description:   DESCRIPTION,
-        currency_name: 'Złota Marchewka',
+        currency_name: 'Punkty',
         default_lives: 3,
       )
 
       story_group.teachers << teachers
       story_group.students << students
 
-      attach_images(story_group)
-    end
-
-    def attach_images(story_group)
-      icon_path = Rails.root.join('db', 'seeds', 'images', 'space-bunnies.jpg')
-      currency_icon_path = Rails.root.join('db', 'seeds', 'images', 'golden_carrot.png')
-
-      story_group.icon.attach(
-        io:           File.open(icon_path),
-        filename:     'space-bunnies.jpg',
-        content_type: 'image/jpeg',
-      )
-
-      story_group.currency_icon.attach(
-        io:           File.open(currency_icon_path),
-        filename:     'golden_carrot.png',
-        content_type: 'image/png',
-      )
+      StarterPackBuilder.new(story_group: story_group, pack: 'neutral',
+                             classes: StarterPack::DEFAULT_CLASSES,).call
     end
   end
 end

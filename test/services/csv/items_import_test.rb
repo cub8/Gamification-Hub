@@ -118,12 +118,12 @@ module Csv
 
     test 'resolves a rank/badge reference against the story group when not present in this batch' do
       story_group = FactoryBot.create(:story_group)
-      rank = FactoryBot.create(:rank, story_group: story_group, name: 'Kosmiczny Królik',
+      rank = FactoryBot.create(:rank, story_group: story_group, name: 'Adept',
                                       required_currency_value: 40,)
       badge = FactoryBot.create(:badge, story_group: story_group, name: 'Zuch')
       file = StringIO.new(<<~CSV)
         nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-        Tarcza,Opis,,42,nie,shield,Kosmiczny Królik (40),,Zuch,
+        Tarcza,Opis,,42,nie,shield,Adept (40),,Zuch,
       CSV
 
       row = ItemsImport.new(file: file, story_group: story_group).call.first

@@ -66,9 +66,9 @@ class StoryGroupsWizardTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select 'turbo-frame#starter_pack'
-    assert_select '.gh-preset-row', 5 + 6 + 7 + 8
+    assert_select '.gh-preset-row', 5 + 6 + 6 + 8
     assert_select 'input[name="setup[ranks][1][value]"][value="20"]'
-    assert_select 'input[name="setup[items][6][value]"][value="79"]'
+    assert_select 'input[name="setup[items][5][value]"][value="33"]'
     assert_match 'Giermek', response.body
   end
 
@@ -91,8 +91,8 @@ class StoryGroupsWizardTest < ActionDispatch::IntegrationTest
   test 'item and category rows show the coin beside the number' do
     get preset_preview_story_groups_path(pack: 'neutral', classes: 12, currency_name: 'Monet')
 
-    assert_select '.gh-preset-row-value .gh-currency-token[style=?]', '--gh-s: 20px', count: 7 + 8
-    assert_select '.gh-preset-row-value .gh-currency-token [data-group-wizard-target="markBox"]', count: 7 + 8
+    assert_select '.gh-preset-row-value .gh-currency-token[style=?]', '--gh-s: 20px', count: 6 + 8
+    assert_select '.gh-preset-row-value .gh-currency-token [data-group-wizard-target="markBox"]', count: 6 + 8
     assert_select '.gh-preset-row-value .gh-page-kicker', false
     assert_select 'input[aria-label=?]', 'Obecność: nagroda w Monet'
 
@@ -130,7 +130,7 @@ class StoryGroupsWizardTest < ActionDispatch::IntegrationTest
     assert_difference(['StoryGroup.count', 'ActivityGroupTemplate.count'], 1) do
       assert_difference('Rank.count', 5) do
         assert_difference('Badge.count', 6) do
-          assert_difference('Item.count', 7) do
+          assert_difference('Item.count', 6) do
             post story_groups_path,
                  params: {
                    story_group: group_params,
@@ -157,15 +157,15 @@ class StoryGroupsWizardTest < ActionDispatch::IntegrationTest
              classes: '12',
              items:   {
                '0' => { keep: '1', value: '99' },
-               '6' => { keep: '0' },
+               '5' => { keep: '0' },
              },
            },
          }
 
     group = StoryGroup.last
-    assert_equal 6, group.items.count
-    assert_equal 99, group.items.find_by(name: '+5 minut do wejściówki').price
-    assert_nil group.items.find_by(name: '+0.5 oceny końcowej')
+    assert_equal 5, group.items.count
+    assert_equal 99, group.items.find_by(name: 'Dodatkowy czas na wejściówce').price
+    assert_nil group.items.find_by(name: '1up: odzyskanie życia')
   end
 
   test 'the wizard can turn the ranking on' do
@@ -219,7 +219,7 @@ class StoryGroupsWizardTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select '.gh-wizard-success-panel'
     assert_match '5 rang', response.body
-    assert_match '7 przedmiotów', response.body
+    assert_match '6 przedmiotów', response.body
     assert_select '.gh-invite-code-display', false
   end
 

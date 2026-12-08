@@ -17,7 +17,7 @@ class StarterPackBuilderTest < ActiveSupport::TestCase
 
     assert_equal 5, @story_group.ranks.count
     assert_equal 6, @story_group.badges.count
-    assert_equal 7, @story_group.items.count
+    assert_equal 6, @story_group.items.count
     assert_equal 1, @story_group.activity_group_templates.count
     assert_equal 8, @story_group.activity_group_templates.first.categories.count
     assert_equal StarterPack.template_name,
@@ -45,7 +45,7 @@ class StarterPackBuilderTest < ActiveSupport::TestCase
     adept  = @story_group.ranks.find_by(name: 'Adept')
     expert = @story_group.ranks.find_by(name: 'Ekspert')
 
-    plus_five = @story_group.items.find_by(name: '+5 minut do wejściówki')
+    plus_five = @story_group.items.find_by(name: 'Dodatkowy czas na wejściówce')
     assert_nil plus_five.unlock_rank
     assert_equal adept, plus_five.min_rank_for_discount
 
@@ -53,7 +53,7 @@ class StarterPackBuilderTest < ActiveSupport::TestCase
     assert_equal uczen, retake.unlock_rank
     assert_equal expert, retake.min_rank_for_discount
 
-    safe = @story_group.items.find_by(name: 'Bezpieczna poprawa')
+    safe = @story_group.items.find_by(name: 'Poprawa bez ryzyka')
     assert_equal adept, safe.unlock_rank
     assert_equal ['Stała obecność', 'Iskra ciekawości'].sort,
                  safe.discount_badges.map(&:name).sort
@@ -69,12 +69,12 @@ class StarterPackBuilderTest < ActiveSupport::TestCase
   test 'skips the rows the teacher removed' do
     build(selection: {
             badges: { 0 => { keep: false } },
-            items:  { 6 => { keep: false } },
+            items:  { 5 => { keep: false } },
             cats:   { 7 => { keep: false } },
           })
 
     assert_equal 5, @story_group.badges.count
-    assert_equal 6, @story_group.items.count
+    assert_equal 5, @story_group.items.count
     assert_equal 7, @story_group.activity_group_templates.first.categories.count
     assert_nil @story_group.badges.find_by(name: 'Bez skazy')
   end
@@ -94,14 +94,14 @@ class StarterPackBuilderTest < ActiveSupport::TestCase
           })
 
     assert_equal 33, @story_group.ranks.find_by(name: 'Uczeń').required_currency_value
-    assert_equal 7, @story_group.items.find_by(name: '+5 minut do wejściówki').price
+    assert_equal 7, @story_group.items.find_by(name: 'Dodatkowy czas na wejściówce').price
     assert_equal 4, @story_group.activity_group_templates.first.categories.first.reward
   end
 
   test 'a blank override falls back to the preset value' do
     build(selection: { items: { 0 => { value: '' } } })
 
-    assert_equal 11, @story_group.items.find_by(name: '+5 minut do wejściówki').price
+    assert_equal 11, @story_group.items.find_by(name: 'Dodatkowy czas na wejściówce').price
   end
 
   test 'refuses two ranks edited onto the same threshold' do

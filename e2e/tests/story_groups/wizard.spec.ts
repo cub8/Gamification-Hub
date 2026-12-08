@@ -61,7 +61,7 @@ test.describe("creating a group", () => {
     await page.getByRole("button", { name: "Utwórz grupę z zestawem" }).click()
 
     await expect(page.getByRole("heading", { name: "Grupa „Zakon Algorytmów” jest gotowa" })).toBeVisible()
-    await expect(page.getByText("Utworzono 4 rangi, 6 odznak, 7 przedmiotów oraz 8 kategorii")).toBeVisible()
+    await expect(page.getByText("Utworzono 4 rangi, 6 odznak, 6 przedmiotów oraz 8 kategorii")).toBeVisible()
 
     await page.getByRole("link", { name: "Przejdź do grupy" }).click()
     await page.getByRole("navigation", { name: "Sekcje grupy" }).getByRole("link", { name: "Rangi" }).click()

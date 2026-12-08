@@ -10,10 +10,10 @@ test.beforeEach(async({ page, scenario, signIn }) => {
 })
 
 test("lists the shop items from the cheapest, with their requirements", async({ page }) => {
-  await expect(page.getByText("7 przedmiotów w sklepie, od najtańszego.")).toBeVisible()
+  await expect(page.getByText("6 przedmiotów w sklepie, od najtańszego.")).toBeVisible()
   const names = await itemNames(page)
-  expect(names[0]).toBe("+5 minut do wejściówki")
-  expect(names.at(-1)).toBe("+0.5 oceny końcowej")
+  expect(names[0]).toBe("Dodatkowy czas na wejściówce")
+  expect(names.at(-1)).toBe("1up: odzyskanie życia")
   await expect(card(page, "Poprawa wejściówki")).toContainText("Od rangi Uczeń")
   await expect(card(page, "1up: odzyskanie życia")).toContainText("Przy 0 życiach")
 })
@@ -39,7 +39,7 @@ test("adds an item with a rank and a badge requirement", async({ page }) => {
 
   await expect(page.getByText("Dodano przedmiot „Kryształ mocy” do sklepu.")).toBeVisible()
   await expect(card(page, "Kryształ mocy")).toContainText(/40.*Od rangi Adept.*Przy 0 życiach/s)
-  await expect(page.getByText("8 przedmiotów w sklepie")).toBeVisible()
+  await expect(page.getByText("7 przedmiotów w sklepie")).toBeVisible()
 
   await page.getByRole("link", { name: "Edytuj przedmiot Kryształ mocy" }).click()
   await expect(page.getByRole("checkbox", { name: "Można kupić przy 0 życiach" })).toBeChecked()
@@ -76,7 +76,7 @@ test("removes an item from the shop", async({ page }) => {
 
   await expect(page.getByText("Usunięto „Konsultacja” z oferty.")).toBeVisible()
   await expect(card(page, "Konsultacja")).toHaveCount(0)
-  await expect(page.getByText("6 przedmiotów w sklepie")).toBeVisible()
+  await expect(page.getByText("5 przedmiotów w sklepie")).toBeVisible()
 })
 
 test("imports items from CSV, linked to the group's ranks and badges", async({ page }) => {
@@ -85,5 +85,5 @@ test("imports items from CSV, linked to the group's ranks and badges", async({ p
   await dialog.getByRole("button", { name: "Zatwierdź import" }).click()
 
   await expect(card(page, "Kryształ mocy")).toContainText("Od rangi Adept")
-  await expect(page.getByText("8 przedmiotów w sklepie")).toBeVisible()
+  await expect(page.getByText("7 przedmiotów w sklepie")).toBeVisible()
 })

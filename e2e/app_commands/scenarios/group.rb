@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# A teacher's group filled from the quick-start pack (5 ranks, 6 badges, 7 items, a grade sheet template
+# A teacher's group filled from the quick-start pack (5 ranks, 6 badges, 6 items, a grade sheet template
 # with 8 categories) and three students:
 #   Jan Nowak "Kometa"   50 collected, 3 lives (rank Adept)
 #   Ola Zielińska "Feniks" 10 collected, 1 life  (rank Nowicjusz)

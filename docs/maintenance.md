@@ -417,7 +417,7 @@ Administrator globalny zarządza organizacjami. Nie musi należeć do żadnej or
 
 ## Dane przykładowe na produkcji
 
-Seedy deweloperskie (`db/seeds/`) **nie uruchamiają się na produkcji**. Do wgrania przykładowej grupy („Kosmiczne króliki" z rangami, odznakami, przedmiotami i szablonami arkuszy) służy osobny skrypt `db/production_seed/seed.rb`.
+Seedy deweloperskie (`db/seeds/`) **nie uruchamiają się na produkcji**. Do wgrania przykładowej grupy („Przykładowa grupa" z neutralnym zestawem rang, odznak, przedmiotów i szablonem arkusza, budowanym przez `StarterPackBuilder`) służy osobny skrypt `db/production_seed/seed.rb`.
 
 To skrypt jednorazowy, uruchamiany ręcznie. W obecnej postaci właścicielem grupy staje się **pierwszy użytkownik w bazie** (`User.find_by` bez warunku), więc przed użyciem zmień tę linię na konkretnego użytkownika. Najprościej wkleić zmodyfikowaną treść pliku do [konsoli Rails](#konsola-rails).
 
