@@ -151,7 +151,7 @@ pl:
       rules_placeholder: "np. Drugie podejście do jednej wejściówki"
       rules_hint: "Opis dydaktyczny: konkretna korzyść, bez fabuły."
       story: "Opis fabularny"
-      story_placeholder: "np. Awaryjny powrót statku do bazy"
+      story_placeholder: "np. Zegar cofnął się o chwilę i dostałeś drugie podejście"
       price_section: "Cena"
       price: "Cena"
       zero_lives: "Można kupić przy 0 życiach"

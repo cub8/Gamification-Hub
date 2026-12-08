@@ -143,7 +143,7 @@ en:
       rules_placeholder: "e.g. A second attempt at one quiz"
       rules_hint: "Didactic description: a concrete benefit, no story."
       story: "Story description"
-      story_placeholder: "e.g. The ship's emergency return to base"
+      story_placeholder: "e.g. The clock turned back a moment and you got a second try"
       price_section: "Price"
       price: "Price"
       zero_lives: "Can be bought at 0 lives"

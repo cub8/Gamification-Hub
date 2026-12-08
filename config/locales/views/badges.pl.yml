@@ -105,7 +105,7 @@ pl:
       rule_placeholder: "np. Trzy bezbłędne wejściówki z rzędu"
       rule_hint: "Studenci widzą to na odwrocie odznaki, której jeszcze nie mają. Pisz konkretnie."
       story: "Opis fabularny"
-      story_placeholder: "np. Lot bez najmniejszej rysy"
+      story_placeholder: "np. Przeszedłeś labirynt, nie dotykając ani jednej ściany"
       discount_section: "Zniżka w sklepie"
       discount_hint: "Działa tylko na przedmioty, które ją uwzględniają. Ustawiasz to w formularzu przedmiotu."
       discount: "Zniżka w sklepie"

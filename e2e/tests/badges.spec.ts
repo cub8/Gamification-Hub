@@ -12,22 +12,22 @@ test("lists the badges with their discount and how to earn them", async({ page }
 
 test("adds a badge, previewing both sides of the card", async({ page }) => {
   await page.getByRole("link", { name: "Nowa odznaka" }).click()
-  await page.getByLabel("Nazwa").fill("Perfekcyjny Lot")
+  await page.getByLabel("Nazwa").fill("Czysta seria")
   await page.getByLabel("Jak zdobyć").fill("Trzy wejściówki z rzędu bez błędów")
-  await page.getByLabel("Opis fabularny (opcjonalnie)").fill("Lot bez najmniejszej rysy")
+  await page.getByLabel("Opis fabularny (opcjonalnie)").fill("Przeszedłeś labirynt, nie dotykając ani jednej ściany")
   await choose(page.getByRole("radio", { name: "Grafika: Rakieta" }))
   await page.getByLabel("Zniżka w sklepie").fill("4")
 
   const preview = page.getByRole("complementary", { name: "Podgląd" })
-  await expect(preview.getByRole("heading", { name: "Perfekcyjny Lot" }).first()).toBeVisible()
+  await expect(preview.getByRole("heading", { name: "Czysta seria" }).first()).toBeVisible()
   await preview.getByRole("button", { name: "Jeszcze niezdobyta" }).click()
   await expect(preview.getByRole("button", { name: "Jeszcze niezdobyta" })).toHaveAttribute("aria-pressed", "true")
   await expect(preview.getByText("Trzy wejściówki z rzędu bez błędów").first()).toBeVisible()
 
   await page.getByRole("button", { name: "Dodaj odznakę" }).click()
 
-  await expect(page.getByText("Dodano odznakę „Perfekcyjny Lot”.")).toBeVisible()
-  await expect(card(page, "Perfekcyjny Lot")).toContainText(/−4% w sklepie.*Trzy wejściówki z rzędu bez błędów/s)
+  await expect(page.getByText("Dodano odznakę „Czysta seria”.")).toBeVisible()
+  await expect(card(page, "Czysta seria")).toContainText(/−4% w sklepie.*Trzy wejściówki z rzędu bez błędów/s)
   await expect(page.getByText("7 odznak.")).toBeVisible()
 })
 
