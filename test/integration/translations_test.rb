@@ -69,7 +69,8 @@ class TranslationsTest < ActionDispatch::IntegrationTest
     test "logged-out screens render in #{locale}" do
       choose(locale)
 
-      visit_all(locale, [login_path, new_auth_passwordless_path])
+      guides = InstructionGuide::KEYS.map { |key| instruction_path(key) }
+      visit_all(locale, [login_path, new_auth_passwordless_path, *guides])
 
       post auth_passwordless_path, params: { email: 'nobody@example.com' }
       visit_all(locale, [auth_passwordless_inbox_path])
@@ -465,6 +466,8 @@ class TranslationsTest < ActionDispatch::IntegrationTest
   def teacher_paths
     [
       home_path,
+      instruction_path('teacher'),
+      instruction_path('course'),
       story_groups_path,
       new_story_group_path,
       preset_preview_story_groups_path(pack: 'fantasy', classes: 12, currency_name: 'Coins'),
@@ -519,6 +522,7 @@ class TranslationsTest < ActionDispatch::IntegrationTest
   def student_paths
     [
       home_path,
+      instruction_path('student'),
       story_groups_path,
       story_group_path(@group),
       story_group_shop_index_path(@group),

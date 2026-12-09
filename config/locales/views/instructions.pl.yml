@@ -1,0 +1,421 @@
+pl:
+  # InstructionsController and the dashboard banner.
+  instructions:
+    banner:
+      title: "Widzimy, że jesteś tu nowy"
+      body: "Zachęcamy do zapoznania się z instrukcją. Krok po kroku i na krótkich filmach pokazuje, jak korzystać z aplikacji."
+      where: "Po ukryciu tego powiadomienia instrukcję nadal znajdziesz w menu konta."
+      open: "Otwórz instrukcję"
+      dismiss: "Ukryj powiadomienie o instrukcji"
+
+    show:
+      kicker: "Instrukcja"
+      back_to_login: "Wróć do logowania"
+      tabs: "Instrukcje"
+
+    # instructions/_guide, _video
+    guide:
+      contents: "Spis treści"
+      watch: "Obejrzyj wideo"
+      watch_named: "Obejrzyj wideo: %{name}"
+
+    # Each section's body is a list of blocks, shown by instructions/_block:
+    #   p: paragraph, h: subheading, note: highlighted tip,
+    #   steps: numbered list, list: bullet list (an item may be
+    #   { text:, list: } with nested bullets), table: { head:, rows: }.
+    # Text may use <b> and <a href>. Video ids are YouTube ids.
+    guides:
+      login:
+        tab: "Logowanie"
+        title: "Jak się zalogować"
+        lead: "Konto w Gamification Hub nie ma osobnego hasła. Logujesz się przez USOS albo linkiem wysłanym na e-mail."
+        sections:
+          - title: "Który sposób wybrać"
+            body:
+              - list:
+                  - "<b>Zaloguj się przez USOS</b> — dla studentów i nauczycieli uczelni. Używasz tego samego konta co w USOS."
+                  - "<b>Zaloguj się e-mailem</b> — dla uczniów szkół i osób dodanych przez administratora organizacji albo zaproszonych przez nauczyciela."
+              - p: "Jeśli logujesz się przez USOS, nie musisz zakładać konta — powstanie samo przy pierwszym logowaniu."
+          - title: "Logowanie przez USOS"
+            body:
+              - steps:
+                  - "Na ekranie <b>Zaloguj się</b> kliknij <b>Zaloguj się przez USOS</b>."
+                  - "Zostaniesz przeniesiony na stronę logowania USOS. Zaloguj się swoimi danymi uczelnianymi."
+                  - "Jeśli USOS zapyta o zgodę na dostęp aplikacji do Twojego konta, zaakceptuj ją."
+                  - "Po zalogowaniu wrócisz do aplikacji, na stronę <b>Start</b>."
+          - title: "Logowanie e-mailem"
+            body:
+              - steps:
+                  - "Na ekranie <b>Zaloguj się</b> kliknij <b>Zaloguj się e-mailem</b>."
+                  - "Wpisz adres e-mail, na który założono Twoje konto, i kliknij <b>Wyślij link</b>."
+                  - "Otwórz wiadomość od Gamification Hub i kliknij link do logowania. Link działa przez 5 minut."
+              - p: "Jeśli wiadomość nie dotarła, zajrzyj do folderu Spam albo kliknij <b>Wyślij link ponownie</b>. Działa tylko najnowszy link — wcześniejsze przestają działać."
+              - p: "Przy pierwszym logowaniu aplikacja może poprosić o uzupełnienie danych konta, np. imienia i nazwiska."
+          - title: "Co dalej"
+            body:
+              - p: "Po zalogowaniu instrukcja dla Twojej roli będzie dostępna w menu konta. Zanim się zalogujesz, możesz przeczytać instrukcję <a href=\"/instructions/student\">dla studenta</a> albo <a href=\"/instructions/teacher\">dla nauczyciela</a>."
+              - p: "Wylogujesz się w menu konta."
+
+      student:
+        tab: "Dla studenta"
+        title: "Instrukcja dla studenta"
+        lead: "Jak dołączyć do grupy, zdobywać walutę i wydawać ją w sklepie."
+        sections:
+          - title: "Logowanie przez USOS"
+            body:
+              - p: "Do aplikacji logujesz się tym samym kontem, którego używasz w USOS. Nie zakładasz osobnego konta."
+              - steps:
+                  - "Otwórz aplikację w przeglądarce. Zobaczysz ekran <b>Zaloguj się</b>."
+                  - "Kliknij <b>Zaloguj się przez USOS</b>."
+                  - "Zostaniesz przeniesiony na stronę logowania USOS. Zaloguj się swoimi danymi uczelnianymi."
+                  - "Jeśli USOS zapyta o zgodę na dostęp aplikacji do Twojego konta, zaakceptuj ją."
+                  - "Po zalogowaniu wrócisz do aplikacji, na stronę <b>Start</b>."
+              - p: "Wylogujesz się w menu konta."
+          - title: "Dołączanie do grupy przez kod QR"
+            body:
+              - p: "Prowadzący wyświetla na zajęciach kod QR i 6-znakowy kod grupy."
+              - steps:
+                  - "Zaloguj się do aplikacji na telefonie (punkt 1)."
+                  - "Zeskanuj kod QR aparatem telefonu i otwórz link. Kod grupy wpisze się sam."
+                  - "Zobaczysz ekran <b>Dołączasz do grupy …</b> (krok 2 z 2). W polu <b>Pseudonim w tej grupie</b> wpisz pseudonim (do 24 znaków). Inni, także w rankingu, zobaczą Cię pod tym pseudonimem. Zostaw pole puste, jeśli chcesz używać imienia i nazwiska."
+                  - "Kliknij <b>Dołącz do grupy</b>."
+                  - "Zobaczysz potwierdzenie <b>Dołączono do grupy …</b> z nazwiskiem prowadzącego i nazwą waluty. Kliknij <b>Gotowe</b>, żeby otworzyć grupę."
+              - p: "Jeśli nie byłeś zalogowany, aplikacja najpierw pokaże ekran logowania. Po zalogowaniu zeskanuj kod QR jeszcze raz."
+              - note: "Bez kodu QR: na stronie <b>Start</b> albo <b>Grupy</b> kliknij <b>Dołącz do grupy</b>, wpisz 6-znakowy kod i kliknij <b>Dalej</b>. Pseudonim zmienisz później w zakładce <b>Ustawienia w grupie</b>."
+          - title: "Sklep: jak działa i jak kupić przedmiot"
+            videos:
+              - id: "3Jw4YFzhPyY"
+            body:
+              - p: "Walutę zdobywasz na zajęciach, gdy prowadzący przyznaje nagrody. W sklepie wydajesz ją na przedmioty, np. dodatkowy czas na wejściówkę albo poprawę."
+              - h: "Jak działa sklep"
+              - list:
+                  - "Na górze sklepu widzisz dwie liczby: <b>do wydania</b> (ile możesz wydać) i <b>zebrane łącznie</b> (wszystko, co zdobyłeś). Zakupy zmniejszają tylko pierwszą liczbę."
+                  - text: "Przedmioty są podzielone na trzy grupy:"
+                    list:
+                      - "<b>Stać cię teraz</b> — możesz je od razu kupić,"
+                      - "<b>Zbierasz na to</b> — brakuje Ci waluty; pasek pokazuje, ile jeszcze zebrać,"
+                      - "<b>Zapieczętowane</b> — wymagają wyższej rangi albo konkretnej odznaki; lista pod kartą mówi, czego brakuje."
+                  - "Ranga i odznaki mogą dawać zniżkę. Wtedy na karcie widać przekreśloną starą cenę i etykietę zniżki."
+                  - "Gdy masz 0 żyć, kupisz tylko przedmioty oznaczone <b>Działa przy 0 życiach</b>, np. odzyskanie życia."
+              - h: "Kupowanie przedmiotu"
+              - steps:
+                  - "W grupie otwórz zakładkę <b>Sklep</b>."
+                  - "Na karcie przedmiotu w sekcji <b>Stać cię teraz</b> kliknij <b>Kup za …</b>."
+                  - "W oknie potwierdzenia sprawdź <b>Cenę</b> i ile waluty <b>Zostanie Ci</b>."
+                  - "Kliknij <b>Kup za …</b>, żeby potwierdzić, albo <b>Anuluj</b>."
+              - p: "Kupione przedmioty znajdziesz w zakładce <b>Moje przedmioty</b>. Prowadzący dostaje powiadomienie o zakupie, a sam przedmiot (np. poprawę) wykorzystujesz na zajęciach. Wszystkie wpływy i wydatki pokazuje zakładka <b>Historia waluty</b>."
+          - title: "Sprawdzanie rang i odznak"
+            body:
+              - h: "Rangi"
+              - p: "Ranga rośnie razem z łącznie zebraną walutą. Wydawanie waluty w sklepie nie obniża rangi."
+              - steps:
+                  - "W grupie otwórz zakładkę <b>Rangi</b>."
+                  - "Rangi są ułożone od najwyższej. Przy Twojej obecnej randze jest etykieta <b>Twoja ranga</b>."
+                  - text: "Przy każdej randze widać jej status:"
+                    list:
+                      - "<b>Zdobyta</b> — masz ją już za sobą,"
+                      - "pasek postępu z opisem „… z … do następnej” — ile brakuje do kolejnej rangi,"
+                      - "<b>Brakuje …</b> z kłódką — ranga jeszcze daleko przed Tobą."
+                  - "Opis rangi mówi też, jaką zniżkę w sklepie daje."
+              - h: "Odznaki"
+              - p: "Odznaki przyznaje prowadzący za konkretne osiągnięcia."
+              - steps:
+                  - "W grupie otwórz zakładkę <b>Odznaki</b>."
+                  - "Na górze widzisz, ile odznak masz, np. „Masz 2 z 6”."
+                  - "Zdobyte odznaki są kolorowe. Kliknij kartę, żeby ją odwrócić i zobaczyć szczegóły."
+                  - "Na odwrocie odznaki, której jeszcze nie masz, znajdziesz warunek jej zdobycia."
+              - p: "Odznaki ze zniżką obniżają ceny wybranych przedmiotów w sklepie (punkt 3). Swoje miejsce w grupie sprawdzisz w zakładce <b>Ranking</b>, jeśli prowadzący go włączył."
+
+      teacher:
+        tab: "Dla nauczyciela"
+        title: "Instrukcja dla nauczyciela"
+        lead: "Jak założyć grupę, przygotować sklep, rangi i odznaki, zaprosić studentów i oceniać ich na zajęciach."
+        sections:
+          - title: "Tworzenie grupy (Szybki start)"
+            videos:
+              - id: "c0vrqqZCk0c"
+            body:
+              - p: "Grupę tworzysz w czterech krokach kreatora. Opcja <b>Szybki start</b> od razu wypełnia ją gotowymi rangami, odznakami, przedmiotami i kategoriami zajęć. Wszystko zmienisz później w ustawieniach grupy."
+              - steps:
+                  - "Na stronie <b>Start</b> albo <b>Grupy</b> kliknij <b>Utwórz grupę</b>."
+                  - text: "<b>Krok 1 — Grupa i opowieść</b>:"
+                    list:
+                      - "wpisz <b>Nazwę grupy</b> (do 40 znaków), np. „Zakon Algorytmów”,"
+                      - "opcjonalnie dodaj <b>Opowieść</b>, czyli krótki wstęp fabularny,"
+                      - "wybierz gotową <b>Grafikę grupy</b> albo wgraj własną (JPG lub PNG). Grafika będzie też tłem ekranów grupy."
+                      - "Kliknij <b>Dalej</b>."
+                  - text: "<b>Krok 2 — Waluta i zasady</b>:"
+                    list:
+                      - "wpisz <b>Nazwę waluty</b> w liczbie mnogiej, np. „Marchewek”, bo pojawia się po liczbie („5 Marchewek”),"
+                      - "wybierz <b>Ikonę waluty</b> albo wgraj własną (najlepiej PNG z przezroczystym tłem),"
+                      - "ustaw <b>Życia na start</b> przyciskami − i + (od 0 do 10, domyślnie 3),"
+                      - "przełącznik <b>Pokazuj ranking studentom</b> możesz na razie zostawić wyłączony (zob. punkt 7)."
+                      - "Kliknij <b>Dalej</b>."
+                  - text: "<b>Krok 3 — Jak zaczynasz</b>:"
+                    list:
+                      - "wybierz <b>Szybki start</b> (zamiast „Od zera”, które tworzy pustą grupę),"
+                      - "wybierz <b>Klimat zestawu</b>: Neutralny, Fantasy albo Sci-fi. Klimat zmienia tylko nazwy rang i odznak."
+                      - "ustaw <b>Ile zajęć planujesz?</b> (domyślnie 12). Na tej podstawie aplikacja dobiera progi rang i ceny tak, żeby najwyższa ranga była osiągalna w semestrze."
+                      - "Kliknij <b>Dalej</b>."
+                  - text: "<b>Krok 4 — Podsumowanie</b>: zobaczysz listę wszystkiego, co powstanie: rangi, odznaki, przedmioty w sklepie i kategorie zajęć (w szablonie arkusza „Zajęcia”)."
+                    list:
+                      - "Aby usunąć przedmiot lub odznakę, kliknij × na końcu jego wiersza. Ponowne kliknięcie przywraca wiersz."
+                      - "W polach liczbowych możesz od razu poprawić progi rang, ceny przedmiotów i nagrody za kategorie."
+                  - "Kliknij <b>Utwórz grupę</b>."
+              - p: "Po utworzeniu zobaczysz ekran „Grupa … jest gotowa” z liczbą utworzonych rang, odznak, przedmiotów i kategorii. Kliknij <b>Przejdź do grupy</b> albo od razu <b>Utwórz zaproszenie</b> (punkt 4)."
+              - note: "Wszystkie sekcje grupy znajdziesz w panelu bocznym: Przegląd, Studenci, Arkusze ocen, Przedmioty, Rangi, Odznaki, Ranking, Zaproszenia, Nauczyciele i Ustawienia grupy."
+          - title: "Dodawanie i edycja przedmiotów"
+            videos:
+              - id: "kSO-aRaN6pA"
+            body:
+              - p: "Przedmioty to oferta sklepu grupy. Zarządzasz nimi w zakładce <b>Przedmioty</b> w panelu bocznym. Lista jest ułożona od najtańszego przedmiotu."
+              - h: "Dodawanie przedmiotu"
+              - steps:
+                  - "W zakładce <b>Przedmioty</b> kliknij <b>Nowy przedmiot</b>."
+                  - text: "W sekcji <b>Karta przedmiotu</b> wpisz:"
+                    list:
+                      - "<b>Nazwę</b> (do 50 znaków), np. „Poprawa wejściówki”,"
+                      - "<b>Co daje studentowi</b>, czyli konkretną korzyść bez fabuły,"
+                      - "opcjonalnie <b>Opis fabularny</b>,"
+                      - "wybierz gotową ikonę albo wgraj własną grafikę."
+                  - "W sekcji <b>Cena</b> podaj cenę w walucie grupy. Włącz <b>Można kupić przy 0 życiach</b> dla przedmiotów, które przywracają życie."
+                  - "W sekcji <b>Kto może kupić</b> opcjonalnie ustaw wymaganą rangę (<b>Kupić może</b>) i <b>Wymagane odznaki</b>. Bez wymagań przedmiot jest dostępny dla wszystkich."
+                  - "W sekcji <b>Zniżki</b> opcjonalnie wybierz, od której rangi działa zniżka (<b>Zniżka dla rang</b>) i za które odznaki (<b>Zniżka za odznaki</b>). Zniżki z odznak się sumują. Notka pod polami pokazuje przykładową cenę po zniżce."
+                  - "Sprawdź podgląd obok formularza — tak kartę zobaczą studenci — i kliknij <b>Dodaj przedmiot</b>."
+              - h: "Edycja przedmiotu"
+              - steps:
+                  - "W zakładce <b>Przedmioty</b> kliknij ikonę ołówka na karcie przedmiotu."
+                  - "Zmień wybrane pola i kliknij <b>Zapisz zmiany</b>."
+              - p: "Jeśli ktoś już kupił przedmiot, zmiany ceny, wymagań i zniżek dotyczą tylko nowych zakupów. Na dole formularza edycji jest przycisk <b>Usuń przedmiot</b>: przedmiot znika ze sklepu, ale studenci, którzy go kupili, nadal go mają."
+          - title: "Dodawanie i edycja rang i odznak"
+            videos:
+              - id: "xIkaBuP220E"
+                label: "odznaki"
+              - id: "8oXckBv5f2Y"
+                label: "rangi"
+            body:
+              - p: "Rangi student zdobywa automatycznie za łącznie zebraną walutę; wydawanie waluty w sklepie nie obniża rangi. Odznaki przyznajesz ręcznie za konkretne osiągnięcia. Jedne i drugie mogą dawać zniżkę w sklepie."
+              - h: "Dodawanie rangi"
+              - steps:
+                  - "W panelu bocznym otwórz zakładkę <b>Rangi</b> i kliknij <b>Nowa ranga</b>."
+                  - "W sekcji <b>Karta rangi</b> wpisz <b>Nazwę</b> (do 40 znaków), np. „Admirał Floty”, i wybierz ikonę albo wgraj grafikę."
+                  - text: "W sekcji <b>Próg i nagroda</b> podaj:"
+                    list:
+                      - "<b>Wymagane zebrane</b> — ile waluty łącznie student musi zebrać, żeby dostać tę rangę,"
+                      - "<b>Zniżkę w sklepie</b> w procentach (0–100)."
+                  - "Podgląd obok pokazuje, gdzie ranga trafi na drabince i ilu studentów obejmie. Kliknij <b>Dodaj rangę</b>."
+              - h: "Edycja rangi"
+              - steps:
+                  - "W zakładce <b>Rangi</b> kliknij <b>Edytuj</b> przy wybranej randze."
+                  - "Zmień pola i kliknij <b>Zapisz zmiany</b>. Zmiana progu może przesunąć studentów w górę lub w dół drabinki."
+              - h: "Dodawanie odznaki"
+              - steps:
+                  - "W panelu bocznym otwórz zakładkę <b>Odznaki</b> i kliknij <b>Nowa odznaka</b>."
+                  - text: "W sekcji <b>Karta odznaki</b> wpisz:"
+                    list:
+                      - "<b>Nazwę</b> (do 50 znaków), np. „Perfekcyjny Lot”,"
+                      - "<b>Jak zdobyć</b> — konkretny warunek, np. „Co najmniej 3 wejściówki z rzędu bez błędów”. Studenci widzą go na odwrocie odznaki, której jeszcze nie mają."
+                      - "opcjonalnie <b>Opis fabularny</b>,"
+                      - "wybierz ikonę albo wgraj grafikę."
+                  - "W sekcji <b>Zniżka w sklepie</b> podaj procent zniżki. Zniżka działa tylko na przedmioty, które ją uwzględniają (ustawiasz to w formularzu przedmiotu, punkt 2)."
+                  - "Podgląd obok pokazuje obie strony karty: zdobytą i niezdobytą. Kliknij <b>Dodaj odznakę</b>."
+              - h: "Edycja odznaki"
+              - steps:
+                  - "W zakładce <b>Odznaki</b> kliknij ikonę ołówka na karcie odznaki."
+                  - "Zmień pola i kliknij <b>Zapisz zmiany</b>. Nowa zniżka od razu obejmie kolejne zakupy studentów, którzy mają tę odznakę."
+              - p: "Na dole formularza edycji są przyciski <b>Usuń rangę</b> i <b>Usuń odznakę</b>. Studenci z usuniętą rangą spadają o rangę niżej; usunięta odznaka zostaje w historii studentów, którzy ją mieli."
+          - title: "Tworzenie zaproszeń"
+            videos:
+              - id: "28RZMSkrwJg"
+            body:
+              - p: "Studenci dołączają do grupy 6-znakowym kodem albo kodem QR. Kod nie zawiera mylących znaków (O, 0, I, 1, L). Możesz mieć kilka aktywnych kodów naraz."
+              - h: "Nowe zaproszenie"
+              - steps:
+                  - "W panelu bocznym otwórz zakładkę <b>Zaproszenia</b> i kliknij <b>Nowe zaproszenie</b>."
+                  - text: "Wybierz gotowe ustawienie albo ustaw ograniczenia ręcznie (oba są opcjonalne):"
+                    list:
+                      - "<b>Na dzisiejsze zajęcia</b> — kod ważny do końca dnia,"
+                      - "<b>Bez ograniczeń</b> — kod działa bez limitu osób i daty,"
+                      - "<b>Limit użyć</b> — kod przestanie działać, gdy dołączy podana liczba osób,"
+                      - "<b>Data ważności</b> — data i godzina, po której kod przestanie działać."
+                  - "Notka pod polami podsumowuje ustawienia, np. „Kod będzie działał dla 30 osób do …”. Kliknij <b>Utwórz zaproszenie</b>."
+              - h: "Pokazanie kodu studentom"
+              - steps:
+                  - "Na liście zaproszeń kliknij <b>Pokaż</b> przy aktywnym kodzie. Otworzy się okno z kodem i kodem QR — wyświetl je na rzutniku."
+                  - "Szybciej: w zakładce <b>Studenci</b> kliknij <b>Pokaż kod dla studentów</b>. Jeśli masz kilka aktywnych kodów, wybierz jeden z listy (najnowszy jest na górze)."
+                  - "Ikona kopiowania obok kodu kopiuje go do schowka, np. żeby wysłać go mailem."
+              - p: "Na liście widać status, liczbę użyć i ważność każdego kodu. Ikona ołówka zmienia ograniczenia (kod zostaje ten sam), a ikona kosza usuwa zaproszenie. Wygasłe i wyczerpane kody są w zwiniętej sekcji <b>Nieaktywne</b>."
+          - title: "Przyznawanie studentowi odznaki"
+            videos:
+              - id: "T_DSJTxq_kM"
+            body:
+              - p: "Odznakę przyznajesz ręcznie z listy studentów albo ze strony studenta. Każdą odznakę student może mieć tylko raz."
+              - steps:
+                  - "W panelu bocznym otwórz zakładkę <b>Studenci</b>. Możesz użyć pola <b>Szukaj studenta</b>."
+                  - "Kliknij ikonę odznaki w kolumnie <b>Akcje</b> przy studencie. Możesz też kliknąć nazwisko studenta, a na jego stronie przycisk <b>Przyznaj odznakę</b>."
+                  - "W oknie <b>Przyznaj odznakę</b> wybierz odznakę z listy (pole <b>Szukaj odznaki</b> filtruje listę). Odznaki, które student już ma, są wyszarzone."
+                  - "Notka pod listą opisuje, co da odznaka, np. zniżkę w sklepie. Kliknij <b>Przyznaj</b>."
+              - p: "Przyznaną odznakę zobaczysz na stronie studenta, w zakładce <b>Odznaki</b>. W zakładce grupy <b>Odznaki</b> przycisk <b>Przyznaj</b> na karcie odznaki prowadzi do listy studentów."
+          - title: "Tworzenie arkuszy ocen i ocenianie studentów"
+            videos:
+              - id: "oX8HD16CwwE"
+                label: "tworzenie arkuszy i szablonu"
+              - id: "UTphIqclpKM"
+                label: "ocenianie"
+            body:
+              - p: "Arkusz ocen to tabela na jedne zajęcia: wiersze to studenci, kolumny to kategorie nagród (np. „Obecność +1”). Arkusze tworzysz z szablonu arkusza. Jeśli grupa powstała przez Szybki start, ma już szablon „Zajęcia” z 8 kategoriami."
+              - h: "Szablon arkusza (jeśli go nie masz)"
+              - steps:
+                  - "W panelu bocznym otwórz zakładkę <b>Arkusze ocen</b> i kliknij <b>Nowy szablon</b>."
+                  - "Wpisz <b>Nazwę szablonu</b>, np. „Laboratoria”. Kolejne arkusze dostaną tę nazwę z numerem."
+                  - "W sekcji <b>Kategorie nagród</b> kliknij <b>Dodaj kategorię</b> dla każdej kolumny i podaj jej opis oraz nagrodę w walucie. Kolejność kategorii to kolejność kolumn."
+                  - "Kliknij <b>Utwórz szablon</b>. Szablon zmienisz później przyciskiem <b>Edytuj szablon</b>."
+              - h: "Tworzenie arkusza"
+              - steps:
+                  - "W zakładce <b>Arkusze ocen</b> kliknij <b>Utwórz arkusz</b> przy wybranym szablonie."
+                  - "Wybierz <b>Jeden arkusz</b> i popraw nazwę (możesz dopisać datę, np. „Zajęcia 1 (14.10)”) albo <b>Kilka naraz</b> i ustaw, ile arkuszy utworzyć."
+                  - "Kliknij <b>Utwórz arkusz</b>. Nowy arkusz pojawi się na liście pod szablonem."
+              - h: "Ocenianie"
+              - note: "Oceniaj na komputerze — na telefonie tabela się nie wyświetla."
+              - steps:
+                  - "Kliknij <b>Oceń</b> przy arkuszu. Arkusz czekający na ocenę widzisz też na stronie <b>Start</b>."
+                  - "Klikaj pola studentów, którzy zdobyli nagrodę w danej kategorii. Przycisk <b>Wszyscy</b> w nagłówku kolumny zaznacza całą kolumnę, a pole <b>Szukaj studenta</b> filtruje wiersze."
+                  - "Pasek na dole podsumowuje liczbę zaznaczeń i łączną kwotę. <b>Wyczyść zaznaczenia</b> cofa wszystko, co jeszcze nie zostało przyznane."
+                  - "Kliknij <b>Przejrzyj i przyznaj</b>. W oknie sprawdź listę studentów i nagród."
+                  - "Kliknij <b>Przyznaj …</b> (z kwotą), żeby zatwierdzić, albo <b>Wróć do edycji</b>."
+              - p: "Przyznanych nagród nie da się cofnąć — takie pola są oznaczone kłódką. Do tego samego arkusza możesz wrócić później i dodać kolejne nagrody. Ikona koła zębatego przy arkuszu otwiera jego ustawienia, gdzie zmienisz kolumny tylko tego arkusza."
+          - title: "Aktywowanie rankingu"
+            videos:
+              - id: "e9rRKLhAyPk"
+            body:
+              - p: "Ranking układa studentów według łącznie zebranej waluty. Domyślnie jest ukryty przed studentami; Ty widzisz go zawsze, razem z imionami i nazwiskami. Studenci widzą tylko pseudonimy."
+              - steps:
+                  - "W panelu bocznym otwórz zakładkę <b>Ranking</b>."
+                  - "Kliknij przełącznik <b>Widoczny dla studentów</b>."
+                  - text: "W oknie wybierz, ile mają widzieć:"
+                    list:
+                      - "<b>Podium i własne miejsce</b> — wszyscy widzą pierwsze 3 miejsca i swoje miejsce, ale nie cudze,"
+                      - "<b>Pełny ranking</b> — wszyscy widzą miejsca i pseudonimy całej grupy."
+                  - "Kliknij <b>Pokaż ranking</b>. Studenci zobaczą zakładkę <b>Ranking</b> od razu."
+              - p: "Tryb zmienisz później przyciskami nad tabelą rankingu. Żeby ukryć ranking, kliknij przełącznik ponownie i potwierdź <b>Ukryj ranking</b>; zebrana waluta i rangi się nie zmieniają. Ranking możesz też włączyć już przy tworzeniu grupy (punkt 1, krok 2)."
+          - title: "Podgląd przedmiotów studenta"
+            videos:
+              - id: "piIKRdWXFKo"
+            body:
+              - p: "Przedmioty kupione przez studenta widzisz na jego stronie. Samo wykorzystanie przedmiotu, np. poprawę wejściówki, rozliczasz na zajęciach."
+              - steps:
+                  - "W panelu bocznym otwórz zakładkę <b>Studenci</b> i kliknij nazwisko studenta."
+                  - "Na górze strony zobaczysz rangę z postępem do następnej, walutę <b>Do wydania</b>, walutę <b>Zebrane łącznie</b> i <b>Życia</b>."
+                  - "Otwórz zakładkę <b>Przedmioty</b>. Każda karta pokazuje przedmiot i cenę, jaką student za niego zapłacił. Przedmioty usunięte ze sklepu mają etykietę „Usunięty z oferty”."
+              - p: "Zakładka <b>Historia waluty</b> na tej samej stronie pokazuje wszystkie wpływy i wydatki studenta. Ostatnie zakupy ze wszystkich grup widzisz też na stronie <b>Start</b>."
+          - title: "Dodawanie nauczyciela wspomagającego"
+            videos:
+              - id: "E3empDbDgfo"
+            body:
+              - p: "Do grupy możesz dodać innych nauczycieli, np. prowadzącego drugą grupę laboratoryjną. Nauczyciel wspomagający ocenia, przyznaje odznaki i zmienia ustawienia grupy, ale tylko właściciel może usunąć grupę."
+              - steps:
+                  - "W panelu bocznym otwórz zakładkę <b>Nauczyciele</b> i kliknij <b>Dodaj nauczyciela</b>."
+                  - "W oknie <b>Dodaj nauczyciela</b> wpisz imię, nazwisko albo e-mail. Lista podpowiada konta nauczycieli z Twojej uczelni (do 8 wyników)."
+                  - "Kliknij <b>Dodaj</b> przy wybranej osobie. Dostanie dostęp do grupy od razu. Osoby, które już są w grupie, mają dopisek „Już w grupie”."
+                  - "Kliknij <b>Zamknij</b>."
+              - p: "Lista w zakładce <b>Nauczyciele</b> pokazuje rolę każdej osoby i datę dodania. Nauczyciel musi wcześniej choć raz zalogować się do aplikacji, żeby pojawił się w wynikach."
+          - title: "Korekta waluty studenta"
+            videos:
+              - id: "yVTuoNO9NQ0"
+            body:
+              - p: "Korekta pozwala ręcznie dodać lub odjąć walutę, np. gdy pomyłkowo nie przyznano nagrody albo student wykorzystał przedmiot poza sklepem."
+              - steps:
+                  - "W panelu bocznym otwórz zakładkę <b>Studenci</b>."
+                  - "Kliknij ikonę monet w kolumnie <b>Akcje</b> przy studencie. Możesz też otworzyć stronę studenta i kliknąć <b>Koryguj walutę</b>."
+                  - "W oknie <b>Koryguj walutę</b> wybierz <b>Dodaj</b> albo <b>Odejmij</b>."
+                  - "W polu <b>Ile</b> wpisz kwotę. Podgląd pokaże, jak zmieni się waluta <b>Do wydania</b>, <b>Zebrane łącznie</b> i ewentualnie ranga."
+                  - "Kliknij <b>Dodaj …</b> albo <b>Odejmij …</b> (z kwotą), żeby zatwierdzić."
+              - p: "Dodanie podnosi też sumę zebranych, więc może podnieść rangę. Odjęcie zmniejsza tylko walutę do wydania; suma zebranych i ranga się nie zmieniają. Nie odejmiesz więcej, niż student ma do wydania. Każda korekta pojawia się w zakładce <b>Historia waluty</b> na stronie studenta."
+          - title: "Co dalej"
+            body:
+              - p: "Gotowy przykład tego, jak oprzeć o aplikację całe zajęcia — z ocenianiem, oceną końcową i dodatkowymi warunkami — znajdziesz w zakładce <a href=\"/instructions/course\">Prowadzenie zajęć</a>."
+
+      course:
+        tab: "Prowadzenie zajęć"
+        title: "Jak oprzeć zajęcia o Gamification Hub"
+        lead: "Przykładowy semestr prowadzony w całości w aplikacji: od planu, przez ocenianie na zajęciach, po ocenę końcową. Liczby są tylko propozycją — dopasuj je do swojego przedmiotu."
+        sections:
+          - title: "Założenia przykładu"
+            body:
+              - p: "Przykład dotyczy laboratorium z 12 zajęciami. Waluta grupy pełni rolę punktów. Ranga, a z nią ocena, zależy od sumy <b>Zebrane łącznie</b>, a sklep zmniejsza tylko walutę <b>Do wydania</b>. Student może więc korzystać ze sklepu bez obawy, że obniży sobie ocenę."
+              - list:
+                  - "Grupa „Laboratorium z programowania”, waluta „Punktów”, 3 życia na start."
+                  - "Szablon arkusza „Zajęcia” — jeden arkusz ocen na każde zajęcia (punkt 2)."
+                  - "Rangi odpowiadają ocenom (punkt 3)."
+                  - "Odznaki zapisują dodatkowe osiągnięcia i warunki wyższych ocen (punkt 4)."
+                  - "Sklep oferuje przywileje, np. poprawę wejściówki albo dodatkowy czas (punkt 4)."
+              - note: "Zasady przedstaw studentom na pierwszych zajęciach. Najlepiej pokazać je od razu w aplikacji: rangi z ocenami, odznaki z warunkami i ofertę sklepu."
+          - title: "Ocenianie na zajęciach"
+            body:
+              - p: "Każde zajęcia mają swój arkusz ocen, a jego kolumny to kategorie nagród. W przykładzie student może zdobyć do 10 punktów na zajęciach, czyli 120 w semestrze:"
+              - table:
+                  head: ["Kategoria", "Nagroda", "Kiedy przyznać"]
+                  rows:
+                    - ["Obecność", "1", "student był na zajęciach"]
+                    - ["Wejściówka zaliczona", "2", "wynik co najmniej 50%"]
+                    - ["Wejściówka bezbłędna", "1", "dodatkowo, za wynik 100%"]
+                    - ["Zadanie laboratoryjne", "4", "zadanie oddane i zaliczone na zajęciach"]
+                    - ["Zadanie dodatkowe", "2", "trudniejsza część zadania, dla chętnych"]
+              - h: "Przebieg zajęć"
+              - steps:
+                  - "Przed zajęciami utwórz arkusz z szablonu. Możesz też od razu utworzyć arkusze na cały semestr opcją <b>Kilka naraz</b>."
+                  - "W trakcie zajęć zaznaczaj pola na bieżąco: obecność na początku, wejściówkę po sprawdzeniu, zadanie po jego oddaniu."
+                  - "Na koniec kliknij <b>Przejrzyj i przyznaj</b>. Studenci od razu widzą nową walutę i postęp do kolejnej rangi."
+                  - "Odznaki przyznawaj, gdy student spełni ich warunek (punkt 4)."
+                  - "Rozlicz przedmioty kupione od ostatnich zajęć — ostatnie zakupy widać na stronie <b>Start</b>."
+              - h: "Życia"
+              - p: "Życia dobrze sprawdzają się przy nieobecnościach i terminach: każda nieusprawiedliwiona nieobecność albo zadanie oddane po terminie odbiera jedno życie. Zmieniasz je przyciskami − i + w kolumnie życia na liście <b>Studenci</b>. Student z zerem żyć może kupić tylko przedmioty dostępne przy 0 życiach, np. „Odzyskanie życia”."
+              - p: "Ustal z góry, co oznacza zero żyć na koniec semestru — np. brak zaliczenia albo ocenę obniżoną o pół stopnia."
+              - note: "Przyznanych nagród nie da się cofnąć. Pomyłki poprawisz <b>Korektą waluty</b> na stronie studenta."
+          - title: "Ocena końcowa"
+            body:
+              - p: "Najprościej, gdy każda ranga odpowiada jednej ocenie. Próg rangi to suma <b>Zebrane łącznie</b>, więc ocena rośnie razem z punktami z zajęć i nie spada po zakupach w sklepie. Przy 120 możliwych punktach progi mogą wyglądać tak:"
+              - table:
+                  head: ["Ranga", "Wymagane zebrane", "Ocena"]
+                  rows:
+                    - ["Nowicjusz", "0", "2,0"]
+                    - ["Czeladnik (3,0)", "60 (50%)", "3,0"]
+                    - ["Rzemieślnik (3,5)", "72 (60%)", "3,5"]
+                    - ["Ekspert (4,0)", "84 (70%)", "4,0"]
+                    - ["Mistrz (4,5)", "96 (80%)", "4,5"]
+                    - ["Arcymistrz (5,0)", "108 (90%)", "5,0"]
+              - p: "Ocena dopisana w nazwie rangi sprawia, że student w zakładce <b>Rangi</b> od razu widzi, ile punktów brakuje mu do wyższej oceny. Ty widzisz rangę każdego studenta na liście <b>Studenci</b> — na koniec semestru przepisujesz z niej oceny."
+              - note: "Zostaw zapas: próg najwyższej oceny ustaw poniżej maksimum (tu 90%), żeby jedna nieobecność nie przekreślała piątki. Szybki start też dobiera progi rang do planowanej liczby zajęć — wystarczy je potem przemianować."
+          - title: "Dodatkowe warunki wyższej oceny"
+            body:
+              - p: "Same punkty nie muszą wystarczać. Dodatkowe warunki najwygodniej zapisać jako odznaki: pole <b>Jak zdobyć</b> student widzi na odwrocie karty, więc wymagania są w aplikacji, a nie tylko w regulaminie."
+              - h: "Odznaki jako warunek oceny"
+              - table:
+                  head: ["Odznaka", "Jak zdobyć", "Znaczenie"]
+                  rows:
+                    - ["Projekt obroniony", "obrona projektu semestralnego", "wymagana do oceny 4,0 i wyższej"]
+                    - ["Seria bez błędów", "3 bezbłędne wejściówki z rzędu", "wymagana do oceny 5,0"]
+                    - ["Pomocna dłoń", "pomoc innym w trakcie zajęć", "5% zniżki w sklepie"]
+              - p: "Ocena końcowa to wtedy najwyższa ranga, dla której student ma też wymagane odznaki. Przykład: student z rangą „Arcymistrz (5,0)” bez odznaki „Seria bez błędów” dostaje 4,5."
+              - h: "Sklep"
+              - p: "Sklep pozwala zamienić zebrane punkty na przywileje. Przykładowa oferta:"
+              - table:
+                  head: ["Przedmiot", "Cena", "Kto może kupić"]
+                  rows:
+                    - ["Odzyskanie życia", "10", "każdy, także przy 0 życiach"]
+                    - ["Dodatkowe 10 minut na wejściówce", "8", "każdy"]
+                    - ["Poprawa wejściówki", "15", "od rangi Czeladnik (3,0)"]
+                    - ["Przesunięcie terminu zadania o tydzień", "20", "od rangi Rzemieślnik (3,5)"]
+                    - ["Zwolnienie z jednego zadania laboratoryjnego", "35", "z odznaką „Projekt obroniony”"]
+              - p: "Zakupy nie zmniejszają sumy zebranych punktów, więc student wydaje tylko nadwyżkę i nie traci przez to oceny. Wykorzystanie przedmiotu rozliczasz na zajęciach, a o każdym zakupie dostajesz powiadomienie."
+              - note: "Lepiej, żeby przedmioty dawały drugą szansę (poprawa, dodatkowy czas, przesunięty termin) niż bezpośrednio podnosiły ocenę — ocena wynika z rangi, a tej sklep nie zmienia."
+              - h: "Ranking"
+              - p: "Ranking zwiększa rywalizację, ale nie każdemu odpowiada. Tryb <b>Podium i własne miejsce</b> pokazuje najlepszych, a nikt nie widzi, kto jest na końcu listy."
+          - title: "Semestr krok po kroku"
+            body:
+              - steps:
+                  - "<b>Przed semestrem</b>: utwórz grupę przez Szybki start, nazwij rangi ocenami, dodaj odznaki z warunkami i dopasuj ofertę sklepu."
+                  - "<b>Pierwsze zajęcia</b>: pokaż kod QR (zakładka <b>Studenci</b>, przycisk <b>Pokaż kod dla studentów</b>), omów zasady i przyznaj pierwsze punkty za obecność."
+                  - "<b>Każde zajęcia</b>: arkusz ocen, odznaki za spełnione warunki, rozliczenie kupionych przedmiotów."
+                  - "<b>Połowa semestru</b>: przejrzyj listę studentów — osoby z niską rangą albo bez żyć warto zaprosić na rozmowę."
+                  - "<b>Koniec semestru</b>: ocena to ranga z listy <b>Studenci</b>, obniżona, jeśli student nie ma odznak wymaganych do tej oceny."

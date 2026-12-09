@@ -1,3 +1,6 @@
 - content_for :title, t('.title')
 
+- unless @current_user.instructions_hidden?
+  = render 'instructions/banner', guide: InstructionGuide.default_for(@current_user)
+
 = render @dashboard

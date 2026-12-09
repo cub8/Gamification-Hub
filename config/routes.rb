@@ -136,6 +136,10 @@ Rails.application.routes.draw do
 
   resource :account_setup, only: %i[edit update]
 
+  resources :instructions, only: %i[index show], param: :guide do
+    delete :dismiss, on: :collection
+  end
+
   namespace 'auth' do
     get '/:provider/callback', to: 'usos#create', as: :callback
     get 'failure', to: 'usos#failure', as: :failure

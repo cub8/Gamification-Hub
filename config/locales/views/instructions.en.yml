@@ -1,0 +1,417 @@
+en:
+  # InstructionsController and the dashboard banner.
+  instructions:
+    banner:
+      title: "Looks like you're new here"
+      body: "Take a look at the user guide. It shows step by step, with short videos, how to use the app."
+      where: "Once you hide this notice, you'll still find the guide in the account menu."
+      open: "Open the guide"
+      dismiss: "Hide the user guide notice"
+
+    show:
+      kicker: "User guide"
+      back_to_login: "Back to sign-in"
+      tabs: "Guides"
+
+    # instructions/_guide, _video
+    guide:
+      contents: "Contents"
+      watch: "Watch the video"
+      watch_named: "Watch the video: %{name}"
+
+    # Same structure as instructions.pl.yml.
+    guides:
+      login:
+        tab: "Signing in"
+        title: "How to sign in"
+        lead: "Gamification Hub accounts have no separate password. You sign in through USOS or with a link sent to your e-mail."
+        sections:
+          - title: "Which way to choose"
+            body:
+              - list:
+                  - "<b>Log in with USOS</b> — for university students and teachers. You use the same account as in USOS."
+                  - "<b>Log in with e-mail</b> — for school pupils and people added by an organization administrator or invited by a teacher."
+              - p: "If you sign in through USOS, you don't need to create an account — it's created on your first sign-in."
+          - title: "Signing in through USOS"
+            body:
+              - steps:
+                  - "On the <b>Log in</b> screen, click <b>Log in with USOS</b>."
+                  - "You'll be taken to the USOS sign-in page. Sign in with your university credentials."
+                  - "If USOS asks you to let the app access your account, accept it."
+                  - "Once signed in, you'll return to the app, on the <b>Home</b> page."
+          - title: "Signing in with e-mail"
+            body:
+              - steps:
+                  - "On the <b>Log in</b> screen, click <b>Log in with e-mail</b>."
+                  - "Enter the e-mail address your account was created with and click <b>Send link</b>."
+                  - "Open the message from Gamification Hub and click the sign-in link. The link works for 5 minutes."
+              - p: "If the message hasn't arrived, check your Spam folder or click <b>Resend the link</b>. Only the newest link works — earlier ones stop working."
+              - p: "On your first sign-in, the app may ask you to complete your account details, such as your full name."
+          - title: "What next"
+            body:
+              - p: "Once you sign in, the guide for your role is in the account menu. Before signing in, you can read the guide <a href=\"/instructions/student\">for students</a> or <a href=\"/instructions/teacher\">for teachers</a>."
+              - p: "You log out in the account menu."
+
+      student:
+        tab: "For students"
+        title: "Guide for students"
+        lead: "How to join a group, earn currency and spend it in the shop."
+        sections:
+          - title: "Signing in through USOS"
+            body:
+              - p: "You sign in to the app with the same account you use in USOS. You don't create a separate account."
+              - steps:
+                  - "Open the app in your browser. You'll see the <b>Log in</b> screen."
+                  - "Click <b>Log in with USOS</b>."
+                  - "You'll be taken to the USOS sign-in page. Sign in with your university credentials."
+                  - "If USOS asks you to let the app access your account, accept it."
+                  - "Once signed in, you'll return to the app, on the <b>Home</b> page."
+              - p: "You log out in the account menu."
+          - title: "Joining a group with a QR code"
+            body:
+              - p: "In class, the teacher shows a QR code and a 6-character group code."
+              - steps:
+                  - "Sign in to the app on your phone (section 1)."
+                  - "Scan the QR code with your phone's camera and open the link. The group code fills in by itself."
+                  - "You'll see the <b>Joining the group …</b> screen (step 2 of 2). In the <b>Nickname in this group</b> field, enter a nickname (up to 24 characters). Others, including in the ranking, will see you under this nickname. Leave it empty to use your full name."
+                  - "Click <b>Join the group</b>."
+                  - "You'll see a confirmation with the teacher's name and the currency name. Click <b>Done</b> to open the group."
+              - p: "If you weren't signed in, the app shows the sign-in screen first. After signing in, scan the QR code again."
+              - note: "Without a QR code: on the <b>Home</b> or <b>Groups</b> page, click <b>Join a group</b>, enter the 6-character code and click <b>Next</b>. You can change your nickname later in the <b>Group settings</b> tab."
+          - title: "The shop: how it works and how to buy an item"
+            videos:
+              - id: "3Jw4YFzhPyY"
+            body:
+              - p: "You earn currency in class when the teacher awards rewards. In the shop you spend it on items, such as extra time for a quiz or a retake."
+              - h: "How the shop works"
+              - list:
+                  - "At the top of the shop you see two numbers: <b>to spend</b> (what you can spend) and <b>total collected</b> (everything you've earned). Purchases only lower the first one."
+                  - text: "Items are split into three groups:"
+                    list:
+                      - "<b>Available</b> — you can buy them right away,"
+                      - "<b>Saving up</b> — you're short of currency; the bar shows how much more to collect,"
+                      - "<b>Sealed</b> — they need a higher rank or a specific badge; the list under the card says what's missing."
+                  - "Your rank and badges may give a discount. The card then shows the old price crossed out and a discount label."
+                  - "At 0 lives you can only buy items marked as available at 0 lives, such as getting a life back."
+              - h: "Buying an item"
+              - steps:
+                  - "In the group, open the <b>Shop</b> tab."
+                  - "On an item card in the <b>Available</b> section, click <b>Buy for …</b>."
+                  - "In the confirmation window, check the price and how much currency you'll have left."
+                  - "Click <b>Buy for …</b> to confirm, or <b>Cancel</b>."
+              - p: "You'll find bought items in the <b>My items</b> tab. The teacher gets a notification about the purchase, and you use the item itself (for example a retake) in class. The <b>Currency history</b> tab shows everything you've earned and spent."
+          - title: "Checking ranks and badges"
+            body:
+              - h: "Ranks"
+              - p: "Your rank grows with the total currency you've collected. Spending currency in the shop doesn't lower your rank."
+              - steps:
+                  - "In the group, open the <b>Ranks</b> tab."
+                  - "Ranks are listed from the highest. Your current rank is labelled <b>Your rank</b>."
+                  - text: "Each rank shows its status:"
+                    list:
+                      - "achieved — you're already past it,"
+                      - "a progress bar — how much is left to the next rank,"
+                      - "a padlock with the missing amount — the rank is still far ahead."
+                  - "The rank description also says what shop discount it gives."
+              - h: "Badges"
+              - p: "The teacher awards badges for specific achievements."
+              - steps:
+                  - "In the group, open the <b>Badges</b> tab."
+                  - "At the top you see how many badges you have, for example “You have 2 of 6”."
+                  - "Earned badges are in colour. Click a card to flip it and see the details."
+                  - "The back of a badge you don't have yet shows how to earn it."
+              - p: "Badges with a discount lower the price of some shop items (section 3). You can check your place in the group in the <b>Ranking</b> tab, if the teacher has turned it on."
+
+      teacher:
+        tab: "For teachers"
+        title: "Guide for teachers"
+        lead: "How to set up a group, prepare the shop, ranks and badges, invite students and grade them in class."
+        sections:
+          - title: "Creating a group (Quick start)"
+            videos:
+              - id: "c0vrqqZCk0c"
+            body:
+              - p: "You create a group in four wizard steps. The <b>Quick start</b> option fills it right away with ready-made ranks, badges, items and class categories. You can change all of it later in the group settings."
+              - steps:
+                  - "On the <b>Home</b> or <b>Groups</b> page, click <b>Create a group</b>."
+                  - text: "<b>Step 1 — Name and story</b>:"
+                    list:
+                      - "enter the <b>Group name</b> (up to 40 characters),"
+                      - "optionally add a <b>Story</b>, a short narrative introduction,"
+                      - "pick a ready-made <b>Group image</b> or upload your own (JPG or PNG). The image also becomes the background of the group's screens."
+                      - "Click <b>Next</b>."
+                  - text: "<b>Step 2 — Currency and rules</b>:"
+                    list:
+                      - "enter the <b>Currency name</b> in the form that fits after a number, for example “Carrots” (“5 Carrots”),"
+                      - "pick a currency icon or upload your own (ideally a PNG with a transparent background),"
+                      - "set the <b>Starting lives</b> with the − and + buttons (0 to 10, 3 by default),"
+                      - "you can leave <b>Show the ranking to students</b> off for now (see section 7)."
+                      - "Click <b>Next</b>."
+                  - text: "<b>Step 3 — How you start</b>:"
+                    list:
+                      - "choose <b>Quick start</b> (rather than “From scratch”, which creates an empty group),"
+                      - "choose the <b>Set theme</b>: Neutral, Fantasy or Sci-fi. The theme only changes the names of ranks and badges."
+                      - "set the <b>Number of classes</b> you plan (12 by default). The app uses it to pick rank thresholds and prices so that the highest rank is reachable within the semester."
+                      - "Click <b>Next</b>."
+                  - text: "<b>Step 4 — Summary</b>: you'll see everything that will be created: ranks, badges, shop items and class categories (in the “Classes” sheet template)."
+                    list:
+                      - "To remove an item or a badge, click × at the end of its row. Clicking again brings the row back."
+                      - "In the number fields you can adjust rank thresholds, item prices and category rewards right away."
+                  - "Click <b>Create group</b>."
+              - p: "Once it's created, you'll see a screen saying the group is ready, with the number of ranks, badges, items and categories created. Click <b>Go to the group</b> or <b>Create an invite</b> right away (section 4)."
+              - note: "All group sections are in the side panel: Overview, Students, Grade sheets, Items, Ranks, Badges, Ranking, Invites, Teachers and Group settings."
+          - title: "Adding and editing items"
+            videos:
+              - id: "kSO-aRaN6pA"
+            body:
+              - p: "Items are what the group's shop offers. You manage them in the <b>Items</b> tab of the side panel. The list is sorted from the cheapest item."
+              - h: "Adding an item"
+              - steps:
+                  - "In the <b>Items</b> tab, click <b>New item</b>."
+                  - text: "In the <b>Item card</b> section, enter:"
+                    list:
+                      - "the <b>Name</b> (up to 50 characters), for example “Quiz retake”,"
+                      - "what it gives the student — a concrete benefit, without the story,"
+                      - "optionally a story description,"
+                      - "pick a ready-made icon or upload your own image."
+                  - "In the <b>Price</b> section, enter the price in the group's currency. Turn on buying at 0 lives for items that give a life back."
+                  - "In the <b>Can be bought by</b> section, optionally set a required rank and <b>Required badges</b>. Without requirements the item is available to everyone."
+                  - "In the <b>Discounts</b> section, optionally choose from which rank a discount applies and for which badges. Badge discounts add up. The note under the fields shows an example price after the discount."
+                  - "Check the preview next to the form — this is how students will see the card — and click <b>Add item</b>."
+              - h: "Editing an item"
+              - steps:
+                  - "In the <b>Items</b> tab, click the pencil icon on the item card."
+                  - "Change the fields you need and click <b>Save changes</b>."
+              - p: "If someone has already bought the item, changes to the price, requirements and discounts only apply to new purchases. At the bottom of the edit form there's a <b>Delete item</b> button: the item disappears from the shop, but students who bought it keep it."
+          - title: "Adding and editing ranks and badges"
+            videos:
+              - id: "xIkaBuP220E"
+                label: "badges"
+              - id: "8oXckBv5f2Y"
+                label: "ranks"
+            body:
+              - p: "Students get ranks automatically for the total currency collected; spending currency in the shop doesn't lower the rank. You award badges by hand for specific achievements. Both can give a shop discount."
+              - h: "Adding a rank"
+              - steps:
+                  - "In the side panel, open the <b>Ranks</b> tab and click <b>New rank</b>."
+                  - "In the <b>Rank card</b> section, enter the <b>Name</b> (up to 40 characters) and pick an icon or upload an image."
+                  - text: "In the threshold section, enter:"
+                    list:
+                      - "the required total — how much currency a student must collect in total to get this rank,"
+                      - "the shop discount in percent (0–100)."
+                  - "The preview next to it shows where the rank lands on the ladder and how many students it covers. Click <b>Add rank</b>."
+              - h: "Editing a rank"
+              - steps:
+                  - "In the <b>Ranks</b> tab, click <b>Edit</b> next to the rank."
+                  - "Change the fields and click <b>Save changes</b>. Changing the threshold may move students up or down the ladder."
+              - h: "Adding a badge"
+              - steps:
+                  - "In the side panel, open the <b>Badges</b> tab and click <b>New badge</b>."
+                  - text: "In the <b>Badge card</b> section, enter:"
+                    list:
+                      - "the <b>Name</b> (up to 50 characters),"
+                      - "<b>How to earn</b> — a concrete condition, for example “At least 3 quizzes in a row without mistakes”. Students see it on the back of a badge they don't have yet."
+                      - "optionally a story description,"
+                      - "pick an icon or upload an image."
+                  - "In the shop discount section, enter the discount percentage. The discount only applies to items that take it into account (you set that in the item form, section 2)."
+                  - "The preview next to it shows both sides of the card: earned and not earned. Click <b>Add badge</b>."
+              - h: "Editing a badge"
+              - steps:
+                  - "In the <b>Badges</b> tab, click the pencil icon on the badge card."
+                  - "Change the fields and click <b>Save changes</b>. A new discount applies right away to further purchases by students who have the badge."
+              - p: "At the bottom of the edit forms there are <b>Delete rank</b> and <b>Delete badge</b> buttons. Students with a deleted rank drop one rank lower; a deleted badge stays in the history of students who had it."
+          - title: "Creating invites"
+            videos:
+              - id: "28RZMSkrwJg"
+            body:
+              - p: "Students join a group with a 6-character code or a QR code. The code has no confusing characters (O, 0, I, 1, L). You can have several active codes at once."
+              - h: "New invite"
+              - steps:
+                  - "In the side panel, open the <b>Invites</b> tab and click <b>New invite</b>."
+                  - text: "Choose a ready-made setting or set the limits by hand (both are optional):"
+                    list:
+                      - "<b>For today's class</b> — the code is valid until the end of the day,"
+                      - "no limits — the code works with no limit on people or date,"
+                      - "a use limit — the code stops working once the given number of people have joined,"
+                      - "an expiry date — the date and time after which the code stops working."
+                  - "The note under the fields sums up the settings. Click <b>Create invite</b>."
+              - h: "Showing the code to students"
+              - steps:
+                  - "In the invite list, click <b>Show</b> next to an active code. A window opens with the code and a QR code — put it on the projector."
+                  - "Quicker: in the <b>Students</b> tab, click <b>Show code to students</b>. If you have several active codes, pick one from the list (the newest is at the top)."
+                  - "The copy icon next to the code copies it to the clipboard, for example to send it by e-mail."
+              - p: "The list shows the status, number of uses and validity of each code. The pencil icon changes the limits (the code stays the same), and the bin icon deletes the invite. Expired and used-up codes are in the collapsed inactive section."
+          - title: "Awarding a badge to a student"
+            videos:
+              - id: "T_DSJTxq_kM"
+            body:
+              - p: "You award badges by hand from the student list or from the student's page. A student can have each badge only once."
+              - steps:
+                  - "In the side panel, open the <b>Students</b> tab. You can use the student search field."
+                  - "Click the badge icon in the actions column next to the student. You can also click the student's name and then <b>Award a badge</b> on their page."
+                  - "In the <b>Award a badge</b> window, pick a badge from the list (the search field filters the list). Badges the student already has are greyed out."
+                  - "The note under the list describes what the badge gives, for example a shop discount. Confirm to award it."
+              - p: "You'll see the awarded badge on the student's page, in the <b>Badges</b> tab."
+          - title: "Creating grade sheets and grading students"
+            videos:
+              - id: "oX8HD16CwwE"
+                label: "sheets and templates"
+              - id: "UTphIqclpKM"
+                label: "grading"
+            body:
+              - p: "A grade sheet is a table for one class: rows are students, columns are reward categories (for example “Attendance +1”). You create sheets from a sheet template. If the group was made with Quick start, it already has a “Classes” template with 8 categories."
+              - h: "Sheet template (if you don't have one)"
+              - steps:
+                  - "In the side panel, open the <b>Grade sheets</b> tab and click <b>New template</b>."
+                  - "Enter the template name, for example “Labs”. Further sheets get this name with a number."
+                  - "In the reward categories section, add a category for each column and enter its description and reward in currency. The order of categories is the order of columns."
+                  - "Click <b>Create template</b>. You can change the template later with the edit button."
+              - h: "Creating a sheet"
+              - steps:
+                  - "In the <b>Grade sheets</b> tab, click <b>Create sheet</b> next to the template."
+                  - "Choose a single sheet and adjust its name (you can add a date, for example “Classes 1 (14.10)”), or several at once and set how many sheets to create."
+                  - "Confirm. The new sheet appears in the list under the template."
+              - h: "Grading"
+              - note: "Grade on a computer — the table isn't shown on a phone."
+              - steps:
+                  - "Click <b>Grade</b> next to the sheet. A sheet waiting to be graded also shows on the <b>Home</b> page."
+                  - "Click the cells of students who earned the reward in a given category. The button in a column header marks the whole column, and the student search field filters rows."
+                  - "The bar at the bottom sums up the number of marks and the total amount. <b>Clear marks</b> undoes everything that hasn't been awarded yet."
+                  - "Click <b>Review and award</b>. In the window, check the list of students and rewards."
+                  - "Confirm the award (the button shows the amount), or go back to editing."
+              - p: "Awarded rewards can't be undone — those cells are marked with a padlock. You can come back to the same sheet later and add more rewards. The gear icon next to a sheet opens its settings, where you change the columns of that sheet only."
+          - title: "Turning on the ranking"
+            videos:
+              - id: "e9rRKLhAyPk"
+            body:
+              - p: "The ranking orders students by the total currency collected. It's hidden from students by default; you always see it, with full names. Students only see nicknames."
+              - steps:
+                  - "In the side panel, open the <b>Ranking</b> tab."
+                  - "Click the <b>Visible to students</b> switch."
+                  - text: "In the window, choose how much they see:"
+                    list:
+                      - "<b>Podium and own place</b> — everyone sees the top 3 places and their own place, but not anyone else's,"
+                      - "<b>Full ranking</b> — everyone sees the places and nicknames of the whole group."
+                  - "Confirm. Students see the <b>Ranking</b> tab right away."
+              - p: "You can change the mode later with the buttons above the ranking table. To hide the ranking, click the switch again and confirm; collected currency and ranks don't change. You can also turn the ranking on when creating the group (section 1, step 2)."
+          - title: "Viewing a student's items"
+            videos:
+              - id: "piIKRdWXFKo"
+            body:
+              - p: "You see the items a student bought on their page. You settle the use of an item itself, such as a quiz retake, in class."
+              - steps:
+                  - "In the side panel, open the <b>Students</b> tab and click the student's name."
+                  - "At the top of the page you'll see the rank with progress to the next one, currency to spend, total collected and lives."
+                  - "Open the <b>Items</b> tab. Each card shows the item and the price the student paid for it. Items removed from the shop are labelled as such."
+              - p: "The <b>Currency history</b> tab on the same page shows everything the student earned and spent. Recent purchases from all groups also show on the <b>Home</b> page."
+          - title: "Adding an assisting teacher"
+            videos:
+              - id: "E3empDbDgfo"
+            body:
+              - p: "You can add other teachers to the group, for example the teacher of a second lab group. An assisting teacher grades, awards badges and changes group settings, but only the owner can delete the group."
+              - steps:
+                  - "In the side panel, open the <b>Teachers</b> tab and click the add button."
+                  - "In the window, type a first name, last name or e-mail. The list suggests teacher accounts from your university (up to 8 results)."
+                  - "Click <b>Add</b> next to the person. They get access to the group right away. People already in the group are marked as such."
+                  - "Close the window."
+              - p: "The list in the <b>Teachers</b> tab shows each person's role and the date they were added. A teacher must sign in to the app at least once to show up in the results."
+          - title: "Adjusting a student's currency"
+            videos:
+              - id: "yVTuoNO9NQ0"
+            body:
+              - p: "An adjustment lets you add or subtract currency by hand, for example when a reward was missed by mistake or a student used an item outside the shop."
+              - steps:
+                  - "In the side panel, open the <b>Students</b> tab."
+                  - "Click the coins icon in the actions column next to the student. You can also open the student's page and click <b>Adjust currency</b>."
+                  - "In the <b>Adjust currency</b> window, choose to add or subtract."
+                  - "Enter the <b>Amount</b>. The preview shows how the currency to spend, the total collected and possibly the rank will change."
+                  - "Click the add or subtract button (it shows the amount) to confirm."
+              - p: "Adding also raises the collected total, so it may raise the rank. Subtracting only lowers the currency to spend; the collected total and the rank don't change. You can't subtract more than the student has to spend. Every adjustment shows in the <b>Currency history</b> tab on the student's page."
+          - title: "What next"
+            body:
+              - p: "A ready-made example of running a whole course in the app — with grading, final grades and extra conditions — is in the <a href=\"/instructions/course\">Running a course</a> tab."
+
+      course:
+        tab: "Running a course"
+        title: "How to run a course on Gamification Hub"
+        lead: "An example semester run entirely in the app: from the plan, through grading in class, to the final grade. The numbers are only a suggestion — adjust them to your subject."
+        sections:
+          - title: "The example's assumptions"
+            body:
+              - p: "The example is a lab course with 12 classes. The group's currency works as points. The rank, and with it the grade, depends on the <b>total collected</b>, while the shop only lowers the currency <b>to spend</b>. Students can use the shop without worrying that it lowers their grade."
+              - list:
+                  - "A group called “Programming lab”, currency “Points”, 3 starting lives."
+                  - "A “Classes” sheet template — one grade sheet for each class (section 2)."
+                  - "Ranks match grades (section 3)."
+                  - "Badges record extra achievements and the conditions for higher grades (section 4)."
+                  - "The shop offers privileges, such as a quiz retake or extra time (section 4)."
+              - note: "Present the rules to students in the first class. It's best to show them right in the app: ranks with grades, badges with their conditions and the shop offer."
+          - title: "Grading in class"
+            body:
+              - p: "Each class has its own grade sheet, and its columns are reward categories. In the example a student can earn up to 10 points per class, so 120 in the semester:"
+              - table:
+                  head: ["Category", "Reward", "When to award"]
+                  rows:
+                    - ["Attendance", "1", "the student was in class"]
+                    - ["Quiz passed", "2", "a score of at least 50%"]
+                    - ["Flawless quiz", "1", "on top of that, for a score of 100%"]
+                    - ["Lab task", "4", "the task handed in and passed in class"]
+                    - ["Extra task", "2", "a harder part of the task, optional"]
+              - h: "During a class"
+              - steps:
+                  - "Before the class, create a sheet from the template. You can also create sheets for the whole semester at once."
+                  - "During the class, mark cells as you go: attendance at the start, the quiz once checked, the task once handed in."
+                  - "At the end, click <b>Review and award</b>. Students see the new currency and their progress to the next rank right away."
+                  - "Award badges when a student meets their condition (section 4)."
+                  - "Settle items bought since the last class — recent purchases show on the <b>Home</b> page."
+              - h: "Lives"
+              - p: "Lives work well for absences and deadlines: each unexcused absence or task handed in late takes one life. You change them with the − and + buttons in the lives column of the <b>Students</b> list. A student with no lives can only buy items available at 0 lives, such as getting a life back."
+              - p: "Decide up front what zero lives at the end of the semester means — for example failing the course, or a grade lowered by half a step."
+              - note: "Awarded rewards can't be undone. You fix mistakes with a currency adjustment on the student's page."
+          - title: "The final grade"
+            body:
+              - p: "It's simplest when each rank matches one grade. A rank's threshold is the total collected, so the grade grows with the points from classes and doesn't drop after shop purchases. With 120 possible points, the thresholds could look like this:"
+              - table:
+                  head: ["Rank", "Required total", "Grade"]
+                  rows:
+                    - ["Novice", "0", "2.0"]
+                    - ["Apprentice (3.0)", "60 (50%)", "3.0"]
+                    - ["Journeyman (3.5)", "72 (60%)", "3.5"]
+                    - ["Expert (4.0)", "84 (70%)", "4.0"]
+                    - ["Master (4.5)", "96 (80%)", "4.5"]
+                    - ["Grandmaster (5.0)", "108 (90%)", "5.0"]
+              - p: "With the grade in the rank's name, a student sees in the <b>Ranks</b> tab how many points they need for a higher grade. You see each student's rank in the <b>Students</b> list — at the end of the semester you copy the grades from there."
+              - note: "Leave some slack: set the threshold of the top grade below the maximum (90% here), so a single absence doesn't cost the top grade. Quick start also picks rank thresholds for the planned number of classes — you only need to rename them."
+          - title: "Extra conditions for a higher grade"
+            body:
+              - p: "Points alone don't have to be enough. Extra conditions are easiest to record as badges: students see the <b>How to earn</b> field on the back of the card, so the requirements live in the app, not just in the course rules."
+              - h: "Badges as grade conditions"
+              - table:
+                  head: ["Badge", "How to earn", "Meaning"]
+                  rows:
+                    - ["Project defended", "defending the semester project", "required for a 4.0 and higher"]
+                    - ["Flawless streak", "3 flawless quizzes in a row", "required for a 5.0"]
+                    - ["Helping hand", "helping others during class", "5% shop discount"]
+              - p: "The final grade is then the highest rank for which the student also has the required badges. For example, a student with the “Grandmaster (5.0)” rank but without the “Flawless streak” badge gets a 4.5."
+              - h: "The shop"
+              - p: "The shop lets students trade collected points for privileges. An example offer:"
+              - table:
+                  head: ["Item", "Price", "Who can buy"]
+                  rows:
+                    - ["Get a life back", "10", "everyone, also at 0 lives"]
+                    - ["Extra 10 minutes on a quiz", "8", "everyone"]
+                    - ["Quiz retake", "15", "from the Apprentice (3.0) rank"]
+                    - ["Task deadline moved by a week", "20", "from the Journeyman (3.5) rank"]
+                    - ["Skipping one lab task", "35", "with the “Project defended” badge"]
+              - p: "Purchases don't lower the collected total, so students only spend the surplus and don't lose any grade. You settle the use of an item in class, and you get a notification about every purchase."
+              - note: "It's better for items to give a second chance (a retake, extra time, a later deadline) than to raise the grade directly — the grade comes from the rank, and the shop doesn't change it."
+              - h: "Ranking"
+              - p: "The ranking adds competition, but it doesn't suit everyone. The <b>Podium and own place</b> mode shows the best students, and nobody sees who is at the bottom of the list."
+          - title: "The semester step by step"
+            body:
+              - steps:
+                  - "<b>Before the semester</b>: create the group with Quick start, name the ranks after grades, add badges with conditions and adjust the shop offer."
+                  - "<b>First class</b>: show the QR code (the <b>Students</b> tab, <b>Show code to students</b>), go through the rules and award the first points for attendance."
+                  - "<b>Every class</b>: the grade sheet, badges for met conditions, settling bought items."
+                  - "<b>Mid-semester</b>: go through the student list — it's worth talking to students with a low rank or no lives."
+                  - "<b>End of the semester</b>: the grade is the rank from the <b>Students</b> list, lowered if the student lacks the badges required for it."

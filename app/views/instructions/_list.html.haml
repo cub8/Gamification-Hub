@@ -1,0 +1,9 @@
+-# An item is either text or { text:, list: } with a nested bullet list.
+= content_tag(ordered ? :ol : :ul, class: ['gh-guide-list', ('gh-guide-list--steps' if ordered)]) do
+  - items.each do |item|
+    %li
+      - if item.is_a?(Hash)
+        = gh_guide_text(item[:text])
+        = render 'instructions/list', items: item[:list], ordered: false
+      - else
+        = gh_guide_text(item)

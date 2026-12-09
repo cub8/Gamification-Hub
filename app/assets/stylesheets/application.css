@@ -26,6 +26,7 @@
 @import "./components/card.css";
 @import "./components/form.css";
 @import "./components/auth.css";
+@import "./components/instructions.css";
 @import "./components/dashboard.css";
 @import "./components/notifications.css";
 @import "./components/groups.css";

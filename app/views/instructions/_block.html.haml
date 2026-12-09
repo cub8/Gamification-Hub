@@ -1,0 +1,24 @@
+-# One entry of a section's body in instructions.*.yml: a single-key hash whose key says how to show it.
+- type, content = block.first
+
+- case type
+- when :p
+  %p= gh_guide_text(content)
+- when :h
+  %h3.gh-h3= content
+- when :note
+  %p.gh-explainer-note.gh-guide-note= gh_guide_text(content)
+- when :steps, :list
+  = render 'instructions/list', items: content, ordered: type == :steps
+- when :table
+  .gh-guide-table-wrap
+    %table.gh-guide-table
+      %thead
+        %tr
+          - content[:head].each do |cell|
+            %th{ scope: 'col' }= cell
+      %tbody
+        - content[:rows].each do |row|
+          %tr
+            - row.each do |cell|
+              %td= gh_guide_text(cell.to_s)
