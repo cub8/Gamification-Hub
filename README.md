@@ -34,16 +34,26 @@ Pełny przykład z tabelą rang, sklepem i przebiegiem semestru: **[docs/use-cas
 
 ## Kim jesteś?
 
-| Jeśli… | Przeczytaj |
-| :-- | :-- |
-| chcesz zobaczyć **praktyczny przykład** użycia na zajęciach | [docs/use-case.md](docs/use-case.md) |
-| chcesz uruchomić aplikację **lokalnie** (rozwój, testy, wypróbowanie) | [docs/development.md](docs/development.md) |
-| chcesz **wdrożyć** ją u siebie (np. na własnej uczelni) | [docs/configuration.md](docs/configuration.md), a potem [docs/deployment.md](docs/deployment.md) |
-| **utrzymujesz** działającą instancję | [docs/maintenance.md](docs/maintenance.md) |
-| chcesz zrozumieć, **jak aplikacja jest zbudowana** | [docs/architecture.md](docs/architecture.md) |
-| administrujesz **instancją UAM** | [docs/uam.md](docs/uam.md) |
+| Jeśli…                                                                | Przeczytaj                                                                                       |
+| :-------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| chcesz zobaczyć **praktyczny przykład** użycia na zajęciach           | [docs/use-case.md](docs/use-case.md)                                                             |
+| chcesz uruchomić aplikację **lokalnie** (rozwój, testy, wypróbowanie) | [docs/development.md](docs/development.md)                                                       |
+| chcesz **wdrożyć** ją u siebie (np. na własnej uczelni)               | [docs/configuration.md](docs/configuration.md), a potem [docs/deployment.md](docs/deployment.md) |
+| **utrzymujesz** działającą instancję                                  | [docs/maintenance.md](docs/maintenance.md)                                                       |
+| chcesz zrozumieć, **jak aplikacja jest zbudowana**                    | [docs/architecture.md](docs/architecture.md)                                                     |
+| administrujesz **instancją UAM**                                      | [docs/uam.md](docs/uam.md)                                                                       |
 
 Dokumentacja techniczna jest po polsku.
+
+## Pomysłodawca i autorzy
+
+Autorami projektu są studenci z Uniwersytetu im. Adama Mickiewicza w Poznaniu:
+- [Jeremi Olejniczak](https://github.com/cub8)
+- [Dawid Ząbek](https://github.com/DawidZabek)
+- [Ewa Piórek](https://github.com/ewez43)
+- [Tomasz Brauza](https://github.com/brauzik123)
+
+Pomysłodawcą projektu jest [dr inż. Marcin Szczepański](mailto:marcin.szczepanski@amu.edu.pl) z Uniwersytetu im. Adama Mickiewicza w Poznaniu. ORCID: [0000000261856115](https://orcid.org/0000-0002-6185-6115). Podstawowy szablon grupy powstał na bazie jego arkusza grywalizacyjnego.
 
 ## Licencja
 
@@ -83,16 +93,27 @@ The full example with the rank table, shop and semester flow (in Polish): **[doc
 
 ### Who are you?
 
-| If you want to… | Read |
-| :-- | :-- |
-| see a **practical example** of use in a course | [docs/use-case.md](docs/use-case.md) |
-| run the app **locally** | [docs/development.md](docs/development.md) |
-| **deploy** it at your institution | [docs/configuration.md](docs/configuration.md), then [docs/deployment.md](docs/deployment.md) |
-| **operate** a running instance | [docs/maintenance.md](docs/maintenance.md) |
-| understand **how it is built** | [docs/architecture.md](docs/architecture.md) |
-| administer the **UAM instance** | [docs/uam.md](docs/uam.md) |
+| If you want to…                                | Read                                                                                          |
+| :--------------------------------------------- | :-------------------------------------------------------------------------------------------- |
+| see a **practical example** of use in a course | [docs/use-case.md](docs/use-case.md)                                                          |
+| run the app **locally**                        | [docs/development.md](docs/development.md)                                                    |
+| **deploy** it at your institution              | [docs/configuration.md](docs/configuration.md), then [docs/deployment.md](docs/deployment.md) |
+| **operate** a running instance                 | [docs/maintenance.md](docs/maintenance.md)                                                    |
+| understand **how it is built**                 | [docs/architecture.md](docs/architecture.md)                                                  |
+| administer the **UAM instance**                | [docs/uam.md](docs/uam.md)                                                                    |
 
 The technical documentation is written in Polish.
+
+### Concept and authors
+
+The authors of the project are students of Adam Mickiewicz University in Poznań:
+
+- [Jeremi Olejniczak](https://github.com/cub8)
+- [Dawid Ząbek](https://github.com/DawidZabek)
+- [Ewa Piórek](https://github.com/ewez43)
+- [Tomasz Brauza](https://github.com/brauzik123)
+
+The concept of the project comes from [dr inż. Marcin Szczepański](mailto:marcin.szczepanski@amu.edu.pl) of Adam Mickiewicz University in Poznań. ORCID: [0000-0002-6185-6115](https://orcid.org/0000-0002-6185-6115). The basic group template was built on his gamification grade sheet.
 
 ### License
 
