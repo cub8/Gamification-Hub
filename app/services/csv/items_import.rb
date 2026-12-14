@@ -54,8 +54,6 @@ module Csv
       )
     end
 
-    # The column must be there (an export always has it); a blank cell in it still means "no limit". A file with
-    # no header row at all is left to the caller's "empty file" message.
     def require_purchase_limit_column!(table)
       return if table.headers.empty?
       return if table.headers.intersect?(Localized.aliases("#{CSV_SCOPE}.csv_columns.purchase_limit"))
@@ -63,7 +61,6 @@ module Csv
       raise Csv::MissingColumn, Localized.current("#{CSV_SCOPE}.csv_columns.purchase_limit")
     end
 
-    # A value that is not a usable limit is skipped with a warning rather than failing the whole import.
     def resolve_purchase_limit(value, item_name)
       return if value.blank?
 

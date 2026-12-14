@@ -57,7 +57,8 @@
     font: 680 16px/1.2 var(--gh-f-ui);
   }
 
-  .gh-sheet-row-name .gh-tag {
+  .gh-sheet-row-name .gh-tag,
+  .gh-template-panel-header .gh-h2 .gh-tag {
     margin-left: 8px;
     vertical-align: 1px;
   }

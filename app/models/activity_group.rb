@@ -2,6 +2,7 @@
 
 class ActivityGroup < ApplicationRecord
   include SoftDeletable
+  include SheetTaggable
 
   belongs_to :story_group
   belongs_to :activity_group_template

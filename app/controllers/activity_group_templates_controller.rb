@@ -83,6 +83,7 @@ class ActivityGroupTemplatesController < ApplicationController
     params.expect(
       activity_group_template: [
         :base_name,
+        :tag,
         {
           categories_attributes: [%i[
             id story_description didactic_description reward position _destroy

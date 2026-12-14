@@ -72,6 +72,21 @@
               %span.gh-field-hint
                 = t('.template_name_hint', example: record.base_name.presence || t('.name_example'))
 
+          .gh-form-field
+            = f.label :tag, t('.tag')
+            .gh-text-input{ class: ('gh-text-input--invalid' if error.call(:tag)) }
+              = f.text_field :tag, maxlength: SheetTaggable::MAX_TAG_LENGTH, autocomplete: 'off', list: 'gh-sheet-tags',
+                placeholder: t('.tag_placeholder'), data: { action: 'sheet-form#refresh' },
+                'aria-invalid': (error.call(:tag) ? 'true' : nil)
+            %datalist#gh-sheet-tags
+              - @story_group.sheet_tags.each do |existing_tag|
+                %option{ value: existing_tag }
+            - if error.call(:tag)
+              %p.gh-field-error{ role: 'alert' }
+                %i.fa-solid.fa-triangle-exclamation{ 'aria-hidden': 'true' }
+                %span= error.call(:tag)
+            %span.gh-field-hint= sheet ? t('.tag_hint_sheet') : t('.tag_hint_template')
+
         .gh-form-section
           %h2.gh-h3= sheet ? t('.sheet_columns') : t('.template_categories')
           %p.gh-field-hint= t('.columns_hint')

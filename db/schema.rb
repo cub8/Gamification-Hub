@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -46,12 +46,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
     t.bigint "activity_group_id", null: false
     t.datetime "created_at", null: false
     t.text "didactic_description"
-    t.boolean "hidden", default: false, null: false
     t.integer "position"
     t.integer "reward"
-    t.bigint "source_category_id"
     t.text "story_description"
     t.datetime "updated_at", null: false
+    t.boolean "hidden", default: false, null: false
+    t.bigint "source_category_id"
     t.index ["activity_group_id"], name: "index_activity_group_categories_on_activity_group_id"
     t.index ["source_category_id"], name: "index_activity_group_categories_on_source_category_id"
   end
@@ -70,21 +70,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
   create_table "activity_group_templates", force: :cascade do |t|
     t.string "base_name"
     t.datetime "created_at", null: false
-    t.datetime "deleted_at"
     t.bigint "story_group_id", null: false
     t.datetime "updated_at", null: false
+    t.datetime "deleted_at"
+    t.string "tag"
     t.index ["story_group_id", "deleted_at"], name: "idx_on_story_group_id_deleted_at_ddc03b0ff7"
     t.index ["story_group_id"], name: "index_activity_group_templates_on_story_group_id"
   end
 
   create_table "activity_groups", force: :cascade do |t|
     t.bigint "activity_group_template_id"
-    t.datetime "columns_modified_at"
     t.datetime "created_at", null: false
-    t.datetime "deleted_at"
     t.string "name"
     t.bigint "story_group_id", null: false
     t.datetime "updated_at", null: false
+    t.datetime "deleted_at"
+    t.datetime "columns_modified_at"
+    t.string "tag"
     t.index ["activity_group_template_id"], name: "index_activity_groups_on_activity_group_template_id"
     t.index ["story_group_id", "deleted_at"], name: "index_activity_groups_on_story_group_id_and_deleted_at"
     t.index ["story_group_id"], name: "index_activity_groups_on_story_group_id"
@@ -92,14 +94,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
 
   create_table "badges", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.datetime "deleted_at"
     t.text "didactic_description"
     t.integer "discount", default: 0
-    t.string "icon_glyph"
     t.string "name"
     t.text "story_description"
     t.bigint "story_group_id", null: false
     t.datetime "updated_at", null: false
+    t.string "icon_glyph"
+    t.datetime "deleted_at"
     t.index ["story_group_id", "deleted_at"], name: "index_badges_on_story_group_id_and_deleted_at"
     t.index ["story_group_id"], name: "index_badges_on_story_group_id"
   end
@@ -122,17 +124,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
   create_table "items", force: :cascade do |t|
     t.boolean "can_buy_at_0_lives"
     t.datetime "created_at", null: false
-    t.datetime "deleted_at"
     t.text "didactic_description"
-    t.string "icon_glyph"
     t.bigint "min_rank_for_discount_id"
     t.string "name"
     t.integer "price"
-    t.integer "purchase_limit"
     t.text "story_description"
     t.bigint "story_group_id", null: false
     t.bigint "unlock_rank_id"
     t.datetime "updated_at", null: false
+    t.string "icon_glyph"
+    t.datetime "deleted_at"
+    t.integer "purchase_limit"
     t.index ["min_rank_for_discount_id"], name: "index_items_on_min_rank_for_discount_id"
     t.index ["story_group_id", "deleted_at"], name: "index_items_on_story_group_id_and_deleted_at"
     t.index ["story_group_id"], name: "index_items_on_story_group_id"
@@ -169,13 +171,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
   end
 
   create_table "notifications", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.bigint "item_id", null: false
-    t.datetime "read_at"
+    t.bigint "user_id", null: false
     t.bigint "story_group_id", null: false
     t.bigint "story_group_student_id", null: false
+    t.bigint "item_id", null: false
+    t.datetime "read_at"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "user_id", null: false
     t.index ["item_id"], name: "index_notifications_on_item_id"
     t.index ["story_group_id"], name: "index_notifications_on_story_group_id"
     t.index ["story_group_student_id"], name: "index_notifications_on_story_group_student_id"
@@ -183,9 +185,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
   end
 
   create_table "organizations", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.integer "max_members"
     t.string "name"
+    t.integer "max_members"
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "usos", default: false, null: false
     t.index ["name"], name: "index_organizations_on_name", unique: true
@@ -195,23 +197,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
   create_table "ranks", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.integer "discount"
-    t.string "icon_glyph"
     t.string "name"
     t.integer "required_currency_value"
     t.bigint "story_group_id", null: false
     t.datetime "updated_at", null: false
+    t.string "icon_glyph"
     t.index ["story_group_id", "required_currency_value"], name: "index_ranks_on_group_and_threshold", unique: true
     t.index ["story_group_id"], name: "index_ranks_on_story_group_id"
   end
 
   create_table "story_group_invites", force: :cascade do |t|
+    t.bigint "story_group_id", null: false
     t.string "code"
-    t.datetime "created_at", null: false
     t.datetime "expires_at"
     t.integer "max_uses"
-    t.bigint "story_group_id", null: false
-    t.datetime "updated_at", null: false
     t.integer "uses", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["story_group_id"], name: "index_story_group_invites_on_story_group_id"
   end
 
@@ -219,11 +221,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
     t.datetime "created_at", null: false
     t.integer "current_currency", default: 0
     t.integer "lives"
-    t.string "nickname"
     t.integer "story_group_id"
     t.integer "total_currency", default: 0
     t.datetime "updated_at", null: false
     t.integer "user_id"
+    t.string "nickname"
     t.index "story_group_id, lower((nickname)::text)", name: "index_story_group_students_on_group_and_lower_nickname", unique: true, where: "(nickname IS NOT NULL)"
     t.index ["user_id", "story_group_id"], name: "index_story_group_students_on_user_id_and_story_group_id", unique: true
   end
@@ -238,16 +240,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
 
   create_table "story_groups", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "currency_icon_glyph"
     t.string "currency_name"
     t.integer "default_lives", default: 3
     t.text "description"
-    t.string "icon_glyph"
     t.string "name"
     t.integer "owner_id"
+    t.datetime "updated_at", null: false
     t.boolean "ranking_enabled", default: false, null: false
     t.integer "ranking_mode", default: 0, null: false
-    t.datetime "updated_at", null: false
+    t.string "icon_glyph"
+    t.string "currency_icon_glyph"
   end
 
   create_table "students_activity_group_categories", force: :cascade do |t|
@@ -284,10 +286,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
   end
 
   create_table "teacher_invitations", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.string "email", null: false
-    t.bigint "invited_by_id", null: false
     t.bigint "story_group_id", null: false
+    t.bigint "invited_by_id", null: false
+    t.string "email", null: false
+    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_teacher_invitations_on_email"
     t.index ["invited_by_id"], name: "index_teacher_invitations_on_invited_by_id"
@@ -299,12 +301,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
     t.string "email"
     t.boolean "first_login", default: true
     t.string "full_name"
-    t.bigint "organization_id"
     t.integer "role", default: 1
     t.string "university_name"
     t.string "university_number"
     t.datetime "updated_at", null: false
     t.string "usos_id"
+    t.bigint "organization_id"
     t.boolean "instructions_hidden", default: false, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["organization_id"], name: "index_users_on_organization_id"

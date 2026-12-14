@@ -28,6 +28,11 @@
     overflow-wrap: anywhere;
   }
 
+  .gh-student-sheet-heading .gh-tag {
+    align-self: flex-start;
+    margin-block: 2px;
+  }
+
   .gh-student-sheet-chevron {
     font-size: 13px;
     color: var(--gh-ink-2);

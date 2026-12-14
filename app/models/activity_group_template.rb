@@ -2,6 +2,7 @@
 
 class ActivityGroupTemplate < ApplicationRecord
   include SoftDeletable
+  include SheetTaggable
 
   belongs_to :story_group
   has_many :categories, class_name: 'ActivityGroupTemplateCategory', dependent: :destroy

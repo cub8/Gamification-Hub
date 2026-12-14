@@ -3,7 +3,10 @@
 %section.gh-panel.gh-template-panel{ 'aria-labelledby': "gh-tpl-#{record.id}" }
   .gh-template-panel-header
     %div
-      %h2.gh-h2{ id: "gh-tpl-#{record.id}" }= record.base_name
+      %h2.gh-h2{ id: "gh-tpl-#{record.id}" }
+        = record.base_name
+        - if record.tag.present?
+          %span.gh-tag= record.tag
       %p.gh-template-panel-meta
         - if template.deleted?
           = t('.deleted')

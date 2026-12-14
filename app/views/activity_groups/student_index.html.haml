@@ -13,6 +13,8 @@
       %summary.gh-student-sheet-summary
         %span.gh-student-sheet-heading
           %h2.gh-h3= sheet.name
+          - if sheet.record.tag.present?
+            %span.gh-tag= sheet.record.tag
           %span.gh-small
             = t('.earned', earned: sheet.earned, max: sheet.max_reward, currency: currency)
         - if sheet.complete?

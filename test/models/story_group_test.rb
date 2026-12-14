@@ -24,4 +24,15 @@ class StoryGroupTest < ActiveSupport::TestCase
 
     assert_not Notification.exists?(notification.id)
   end
+
+  test 'sheet_tags lists distinct tags of templates and sheets, ignoring case and deleted records' do
+    group = FactoryBot.create(:story_group)
+    FactoryBot.create(:activity_group_template, story_group: group, tag: 'Tests')
+    FactoryBot.create(:activity_group, story_group: group, tag: 'Labs')
+    FactoryBot.create(:activity_group, story_group: group, tag: 'tests')
+    FactoryBot.create(:activity_group, story_group: group, tag: 'Gone').soft_delete!
+    FactoryBot.create(:activity_group, story_group: group)
+
+    assert_equal %w[Labs Tests], group.sheet_tags
+  end
 end

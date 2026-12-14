@@ -46,6 +46,8 @@ en:
       models:
         activity_group_template:
           attributes:
+            tag:
+              too_long: "The tag can be at most %{count} characters long."
             base_name:
               blank: "Enter the template name."
             base:

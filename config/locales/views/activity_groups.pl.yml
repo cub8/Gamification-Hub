@@ -93,6 +93,8 @@ pl:
       models:
         activity_group:
           attributes:
+            tag:
+              too_long: "Tag może mieć maksymalnie %{count} znaków."
             name:
               blank: "Podaj nazwę arkusza."
             base:

@@ -170,4 +170,17 @@ class ActivityGroupTemplatesControllerTest < ActionDispatch::IntegrationTest
     assert_turbo_redirected_to story_group_activity_groups_url(@story_group)
     assert_equal 2, ActivityGroupTemplate.order(:id).last.categories.count
   end
+
+  test 'should save the tag of a new template' do
+    post story_group_activity_group_templates_url(@story_group),
+         params: {
+           activity_group_template: {
+             base_name:             'Homework',
+             tag:                   ' Homework  tasks ',
+             categories_attributes: [{ didactic_description: 'Task 1', reward: 10, position: 0 }],
+           },
+         }
+
+    assert_equal 'Homework tasks', ActivityGroupTemplate.find_by!(base_name: 'Homework').tag
+  end
 end
