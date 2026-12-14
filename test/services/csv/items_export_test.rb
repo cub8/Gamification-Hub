@@ -33,6 +33,7 @@ module Csv
         ranga_minimalna_dla_zniżki
         odznaki_odblokowujące
         odznaki_dla_zniżki
+        limit_zakupów
       ], rows.headers
       assert_equal 'Tarcza', row['nazwa']
       assert_equal '42', row['cena']
@@ -59,6 +60,7 @@ module Csv
         min_rank_for_discount
         unlock_badges
         discount_badges
+        purchase_limit
       ], rows.headers
       assert_equal 'yes', rows.first['can_buy_at_0_lives']
       assert_equal item.name, rows.first['name']
@@ -74,6 +76,16 @@ module Csv
       assert_nil row['ranga_minimalna_dla_zniżki']
       assert_nil row['odznaki_odblokowujące']
       assert_nil row['odznaki_dla_zniżki']
+    end
+
+    test 'exports the purchase limit, and leaves it blank for an item without one' do
+      FactoryBot.create(:item, story_group: @story_group, name: 'Z limitem', price: 10, purchase_limit: 3)
+      FactoryBot.create(:item, story_group: @story_group, name: 'Bez limitu', price: 20, purchase_limit: nil)
+
+      rows = CSV.parse(ItemsExport.new(story_group: @story_group).call, headers: true)
+
+      assert_equal '3', rows.find { |row| row['nazwa'] == 'Z limitem' }['limit_zakupów']
+      assert_nil rows.find { |row| row['nazwa'] == 'Bez limitu' }['limit_zakupów']
     end
 
     test 'blank ikona when a custom icon is attached instead of a glyph' do

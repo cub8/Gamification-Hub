@@ -11,6 +11,7 @@ pl:
       min_rank_for_discount: "ranga_minimalna_dla_zniżki"
       unlock_badges: "odznaki_odblokowujące"
       discount_badges: "odznaki_dla_zniżki"
+      purchase_limit: "limit_zakupów"
     csv_values:
       "yes": "tak"
       "no": "nie"
@@ -110,6 +111,7 @@ pl:
       rank_format_unrecognized: "Nie rozpoznano formatu rangi „%{label}” dla przedmiotu „%{item}” - pominięto to ograniczenie."
       rank_not_found: "Nie znaleziono rangi „%{label}” dla przedmiotu „%{item}” - pominięto to ograniczenie."
       badge_not_found: "Nie znaleziono odznaki „%{name}” dla przedmiotu „%{item}” - pominięto to ograniczenie."
+      purchase_limit_invalid: "Nieprawidłowy limit zakupów „%{value}” dla przedmiotu „%{item}” - pominięto limit (dozwolona liczba całkowita od 1 do %{max})."
 
     edit:
       page_title: "Edytuj przedmiot - %{name}"
@@ -203,6 +205,7 @@ pl:
             price:
               too_low: "Cena musi wynosić co najmniej 1."
             purchase_limit:
-              too_low: "Limit musi wynosić co najmniej 1."
-              not_a_number: "Limit musi wynosić co najmniej 1."
-              not_an_integer: "Limit musi wynosić co najmniej 1."
+              greater_than_or_equal_to: "Limit musi wynosić co najmniej 1."
+              less_than_or_equal_to: "Limit nie może przekraczać 1000."
+              not_a_number: "Limit musi być liczbą całkowitą."
+              not_an_integer: "Limit musi być liczbą całkowitą."

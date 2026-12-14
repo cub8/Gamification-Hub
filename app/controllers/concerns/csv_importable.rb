@@ -14,6 +14,8 @@ module CsvImportable
 
     dry_run_build(@preset)
     render :import_preview
+  rescue Csv::MissingColumn => e
+    render_upload_error(t('shared.csv_import.missing_column', column: e.column))
   rescue Csv::MalformedFile
     render_upload_error(t('shared.csv_import.malformed_file'))
   rescue StarterPackBuilder::InvalidSelection => e

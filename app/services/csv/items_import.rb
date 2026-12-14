@@ -8,7 +8,7 @@ module Csv
 
     Row = Data.define(:index, :name, :price, :didactic_description, :story_description, :icon_glyph,
                       :unlock_rank, :min_rank_for_discount, :unlock_badges, :discount_badges,
-                      :can_buy_at_0_lives,)
+                      :can_buy_at_0_lives, :purchase_limit,)
 
     RANK_LABEL = /\A(.+) \((-?\d+)\)\z/
 
@@ -23,7 +23,10 @@ module Csv
     end
 
     def call
-      rows.each_with_index.map { |row, index| row_for(row, index) }
+      table = rows
+      require_purchase_limit_column!(table)
+
+      table.each_with_index.map { |row, index| row_for(row, index) }
     rescue ::CSV::MalformedCSVError
       raise Csv::MalformedFile
     end
@@ -47,7 +50,29 @@ module Csv
         min_rank_for_discount: resolve_rank(column(row, :min_rank_for_discount), name),
         unlock_badges:         resolve_badges(column(row, :unlock_badges), name),
         discount_badges:       resolve_badges(column(row, :discount_badges), name),
+        purchase_limit:        resolve_purchase_limit(column(row, :purchase_limit), name),
       )
+    end
+
+    # The column must be there (an export always has it); a blank cell in it still means "no limit". A file with
+    # no header row at all is left to the caller's "empty file" message.
+    def require_purchase_limit_column!(table)
+      return if table.headers.empty?
+      return if table.headers.intersect?(Localized.aliases("#{CSV_SCOPE}.csv_columns.purchase_limit"))
+
+      raise Csv::MissingColumn, Localized.current("#{CSV_SCOPE}.csv_columns.purchase_limit")
+    end
+
+    # A value that is not a usable limit is skipped with a warning rather than failing the whole import.
+    def resolve_purchase_limit(value, item_name)
+      return if value.blank?
+
+      limit = Item.purchase_limit_from(value)
+      return limit if limit
+
+      warnings << I18n.t('items.csv_import.purchase_limit_invalid',
+                         value: value, item: item_name, max: Item::MAX_PURCHASE_LIMIT,)
+      nil
     end
 
     def boolean(value)
