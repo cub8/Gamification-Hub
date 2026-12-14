@@ -64,8 +64,8 @@ class StoryGroupsControllerTest < ActionDispatch::IntegrationTest
 
   test 'creates the group when an item references a rank that was never uploaded, matching the preview' do
     file = StringIO.new(<<~CSV)
-      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-      Tarcza,Opis,,42,nie,shield,Widmo (999),,,
+      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki,limit_zakupów
+      Tarcza,Opis,,42,nie,shield,Widmo (999),,,,
     CSV
     upload = Rack::Test::UploadedFile.new(file, 'text/csv', original_filename: 'items.csv')
 
@@ -81,6 +81,32 @@ class StoryGroupsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to created_story_group_url(StoryGroup.last)
     assert_nil Item.last.unlock_rank
+  end
+
+  test 'the wizard names the missing limit column and creates nothing for an items file without it' do
+    file = StringIO.new("nazwa,opis_dydaktyczny,cena\nTarcza,Opis,42\n")
+    upload = Rack::Test::UploadedFile.new(file, 'text/csv', original_filename: 'items.csv')
+
+    assert_no_difference(['StoryGroup.count', 'Item.count']) do
+      post story_groups_url,
+           params: {
+             story_group: { currency_name: 'Grosze', description: '', name: 'Zakon bez limitu' },
+             setup:       { path: 'csv', csv: { items: upload } },
+           }
+    end
+
+    assert_response :unprocessable_content
+    assert_select '[data-group-wizard-target="baseError"]', text: /brakuje kolumny „limit_zakupów”/
+  end
+
+  test 'csv_preset_preview names the missing limit column in the modal' do
+    file = StringIO.new("nazwa,opis_dydaktyczny,cena\nTarcza,Opis,42\n")
+    upload = Rack::Test::UploadedFile.new(file, 'text/csv', original_filename: 'items.csv')
+
+    post csv_preset_preview_story_groups_url, params: { resource: 'items', setup: { csv: { items: upload } } }
+
+    assert_response :success
+    assert_select 'turbo-frame#modal .gh-field-error', text: /brakuje kolumny „limit_zakupów”/
   end
 
   test 'rerenders new with an alert when a CSV file in the wizard is unparseable' do
@@ -161,8 +187,8 @@ class StoryGroupsControllerTest < ActionDispatch::IntegrationTest
 
   test 'csv_preset_preview shows an unresolved item reference as a warning, not an error' do
     file = StringIO.new(<<~CSV)
-      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-      Tarcza,Opis,,42,nie,shield,Widmo (999),,,
+      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki,limit_zakupów
+      Tarcza,Opis,,42,nie,shield,Widmo (999),,,,
     CSV
     upload = Rack::Test::UploadedFile.new(file, 'text/csv', original_filename: 'items.csv')
 
@@ -184,8 +210,8 @@ class StoryGroupsControllerTest < ActionDispatch::IntegrationTest
       Złoto,500,15,chev2
     CSV
     items_file = StringIO.new(<<~CSV)
-      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-      Tarcza,Opis,,42,nie,shield,Złoto (500),,,
+      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki,limit_zakupów
+      Tarcza,Opis,,42,nie,shield,Złoto (500),,,,
     CSV
 
     assert_no_difference('StoryGroup.count') do

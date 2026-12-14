@@ -19,8 +19,8 @@ class StarterPack
                          :icon_glyph,)
   Item     = Data.define(:index, :name, :price, :didactic_description, :story_description, :icon_glyph,
                          :unlock_rank, :min_rank_for_discount, :unlock_badges, :discount_badges,
-                         :can_buy_at_0_lives,) do
-    def initialize(unlock_badges: [], **rest)
+                         :can_buy_at_0_lives, :purchase_limit,) do
+    def initialize(unlock_badges: [], purchase_limit: nil, **rest)
       super
     end
   end

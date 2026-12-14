@@ -11,6 +11,7 @@ en:
       min_rank_for_discount: "min_rank_for_discount"
       unlock_badges: "unlock_badges"
       discount_badges: "discount_badges"
+      purchase_limit: "purchase_limit"
     csv_values:
       "yes": "yes"
       "no": "no"
@@ -104,6 +105,7 @@ en:
       rank_format_unrecognized: "Couldn't recognize the rank format “%{label}” for the item “%{item}” - this requirement was skipped."
       rank_not_found: "Couldn't find the rank “%{label}” for the item “%{item}” - this requirement was skipped."
       badge_not_found: "Couldn't find the badge “%{name}” for the item “%{item}” - this requirement was skipped."
+      purchase_limit_invalid: "Invalid purchase limit “%{value}” for the item “%{item}” - the limit was skipped (a whole number from 1 to %{max} is allowed)."
 
     edit:
       page_title: "Edit item - %{name}"
@@ -193,6 +195,7 @@ en:
             price:
               too_low: "The price must be at least 1."
             purchase_limit:
-              too_low: "The limit must be at least 1."
-              not_a_number: "The limit must be at least 1."
-              not_an_integer: "The limit must be at least 1."
+              greater_than_or_equal_to: "The limit must be at least 1."
+              less_than_or_equal_to: "The limit cannot exceed 1000."
+              not_a_number: "The limit must be a whole number."
+              not_an_integer: "The limit must be a whole number."

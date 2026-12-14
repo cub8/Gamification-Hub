@@ -149,6 +149,9 @@ class StoryGroupsController < ApplicationController
   rescue StarterPackBuilder::InvalidSelection => e
     @story_group.errors.add(:base, e.message)
     false
+  rescue Csv::MissingColumn => e
+    @story_group.errors.add(:base, t('shared.csv_import.missing_column', column: e.column))
+    false
   rescue Csv::MalformedFile
     @story_group.errors.add(:base, t('shared.csv_import.malformed_files'))
     false
@@ -191,6 +194,8 @@ class StoryGroupsController < ApplicationController
     html = render_to_string(partial: "shared/#{resource}_preview_rows", locals: preview_locals(resource, preset),
                             layout: false,)
     { html: html, ok: true }
+  rescue Csv::MissingColumn => e
+    preview_error(t('shared.csv_import.missing_column', column: e.column))
   rescue Csv::MalformedFile
     preview_error(t('shared.csv_import.malformed_file'))
   rescue StarterPackBuilder::InvalidSelection => e

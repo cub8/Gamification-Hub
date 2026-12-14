@@ -33,11 +33,23 @@ class Item < ApplicationRecord
     message:                  :too_low,
   }
 
+  MAX_PURCHASE_LIMIT = 1000
+
   validates :purchase_limit, numericality: {
     only_integer:             true,
     greater_than_or_equal_to: 1,
-    message:                  :too_low,
+    less_than_or_equal_to:    MAX_PURCHASE_LIMIT,
   }, allow_nil: true
+
+  class << self
+    def purchase_limit_from(value)
+      text = value.to_s.strip
+      return unless text.match?(/\A\d+\z/)
+
+      number = text.to_i
+      number if number.between?(1, MAX_PURCHASE_LIMIT)
+    end
+  end
 
   scope :by_price, -> { order(:price, :name, :id) }
 

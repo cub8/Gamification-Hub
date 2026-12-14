@@ -44,6 +44,27 @@ class ItemTest < ActiveSupport::TestCase
     assert_equal 'Limit musi wynosić co najmniej 1.', item.errors[:purchase_limit].first
   end
 
+  test 'purchase limit has an upper bound and must be a whole number' do
+    too_big = FactoryBot.build(:item, story_group: @story_group, purchase_limit: Item::MAX_PURCHASE_LIMIT + 1)
+    huge    = FactoryBot.build(:item, story_group: @story_group, purchase_limit: 99_999_999_999)
+    decimal = FactoryBot.build(:item, story_group: @story_group, purchase_limit: 2.5)
+
+    assert FactoryBot.build(:item, story_group: @story_group, purchase_limit: Item::MAX_PURCHASE_LIMIT).valid?
+    refute too_big.valid?
+    refute huge.valid?
+    refute decimal.valid?
+    assert_equal 'Limit nie może przekraczać 1000.', too_big.errors[:purchase_limit].first
+  end
+
+  test 'purchase_limit_from keeps only whole numbers in range' do
+    assert_equal 5, Item.purchase_limit_from('5')
+    assert_equal 5, Item.purchase_limit_from(' 5 ')
+    assert_equal 1000, Item.purchase_limit_from('1000')
+    [nil, '', ' ', '0', '-3', '1.5', 'abc', '1001', '99999999999999', '1e3'].each do |bad|
+      assert_nil Item.purchase_limit_from(bad), bad.inspect
+    end
+  end
+
   test 'the price floor is 1' do
     item = FactoryBot.build(:item, story_group: @story_group, price: 0)
 

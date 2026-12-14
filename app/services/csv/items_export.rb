@@ -13,6 +13,7 @@ module Csv
       min_rank_for_discount
       unlock_badges
       discount_badges
+      purchase_limit
     ].freeze
 
     def initialize(story_group:)
@@ -49,6 +50,7 @@ module Csv
         rank_label(item.min_rank_for_discount),
         badge_labels(item.unlock_badges),
         badge_labels(item.discount_badges),
+        item.purchase_limit,
       ]
     end
 

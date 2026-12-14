@@ -16,3 +16,4 @@
       %span.gh-preset-row-value
         = item.price
         = t('.also_at_zero_lives') if item.can_buy_at_0_lives
+        = t('.purchase_limit', limit: item.purchase_limit) if item.purchase_limit
