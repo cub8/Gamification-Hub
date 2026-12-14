@@ -2,7 +2,7 @@
 
 module Csv
   class TemplatesExport
-    COLUMN_KEYS = %i[number name position didactic_description story_description reward].freeze
+    COLUMN_KEYS = %i[number name position didactic_description story_description reward tag].freeze
 
     def initialize(story_group:)
       @story_group = story_group
@@ -23,7 +23,7 @@ module Csv
 
     def append_template(csv, template, number)
       if template.categories.empty?
-        csv << FormulaGuard.row([number, template.base_name, nil, nil, nil, nil])
+        csv << FormulaGuard.row([number, template.base_name, nil, nil, nil, nil, template.tag])
       else
         template.categories.sort_by(&:position).each { |category| csv << row_for(template, number, category) }
       end
@@ -38,6 +38,7 @@ module Csv
           category.didactic_description,
           category.story_description,
           category.reward,
+          template.tag,
         ],
       )
     end

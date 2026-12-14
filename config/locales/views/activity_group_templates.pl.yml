@@ -7,6 +7,7 @@ pl:
       didactic_description: "opis_dydaktyczny"
       story_description: "opis_fabularny"
       reward: "nagroda"
+      tag: "tag"
 
     flash:
       created: "Utworzono szablon „%{name}”."

@@ -128,6 +128,7 @@ en:
       duplicate_badge: "A badge named “%{name}” already exists in this group - importing will add another one."
       duplicate_item: "An item named “%{name}” already exists in this group - importing will add another one."
       duplicate_template: "A template named “%{name}” already exists in this group - importing will add another one."
+      template_tag_too_long: "The tag “%{tag}” of the template “%{name}” is too long (at most %{max} characters) - the tag was skipped."
       template_without_categories: "The template “%{name}” has no categories - it was skipped."
 
     csv_dropzone_field:

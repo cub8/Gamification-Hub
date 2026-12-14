@@ -124,5 +124,15 @@ module Csv
       assert_equal 'Zuch', row.name
       assert_equal 'Raz, dwa', row.didactic_description
     end
+
+    test 'the tag of a template survives an export and import' do
+      template = FactoryBot.create(:activity_group_template, story_group: @story_group, base_name: 'Lab',
+                                                             tag: '=Labs, "big"',)
+      FactoryBot.create(:activity_group_template_category, activity_group_template: template)
+
+      csv = TemplatesExport.new(story_group: @story_group).call
+
+      assert_equal '=Labs, "big"', TemplatesImport.new(file: StringIO.new(csv)).call.first.tag
+    end
   end
 end

@@ -122,5 +122,18 @@ module Csv
       assert_equal ['Pełny'], preset.templates.map(&:name)
       assert_equal 1, preset.warnings.size
     end
+
+    test 'collects the warning about a too long template tag' do
+      file = StringIO.new(<<~CSV)
+        nr_szablonu,szablon,pozycja,opis_dydaktyczny,opis_fabularny,nagroda,tag
+        1,Lab,0,Quiz,,3,#{'a' * 41}
+      CSV
+
+      preset = GroupPresetParser.new({ templates: file }).call
+
+      assert_equal 1, preset.templates.size
+      assert_nil preset.templates.first.tag
+      assert_equal 1, preset.warnings.size
+    end
   end
 end

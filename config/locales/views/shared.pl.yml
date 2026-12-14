@@ -134,6 +134,7 @@ pl:
       duplicate_badge: "Odznaka o nazwie „%{name}” już istnieje w tej grupie - import doda kolejną."
       duplicate_item: "Przedmiot o nazwie „%{name}” już istnieje w tej grupie - import doda kolejny."
       duplicate_template: "Szablon o nazwie „%{name}” już istnieje w tej grupie - import doda kolejny."
+      template_tag_too_long: "Tag „%{tag}” szablonu „%{name}” jest za długi (maksymalnie %{max} znaków) - pominięto tag."
       template_without_categories: "Szablon „%{name}” nie ma żadnych kategorii - został pominięty."
 
     csv_dropzone_field:

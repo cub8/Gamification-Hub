@@ -80,7 +80,7 @@ class StarterPackBuilder
   end
 
   def create_template(group)
-    template = story_group.activity_group_templates.new(base_name: group.name)
+    template = story_group.activity_group_templates.new(base_name: group.name, tag: group.tag)
 
     kept(:cats, group.categories).each_with_index do |category, position|
       template.categories.new(didactic_description: category.didactic_description,

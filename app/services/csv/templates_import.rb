@@ -6,11 +6,18 @@ module Csv
 
     CSV_SCOPE = 'activity_group_templates'
 
-    Template = Data.define(:index, :name, :categories)
+    Template = Data.define(:index, :name, :categories, :tag) do
+      def initialize(tag: nil, **rest)
+        super
+      end
+    end
     Category = Data.define(:index, :didactic_description, :story_description, :reward)
+
+    attr_reader :warnings
 
     def initialize(file:)
       @file = file
+      @warnings = []
     end
 
     def call
@@ -29,7 +36,19 @@ module Csv
     def template_for(rows, index)
       sorted = rows.sort_by { |row| column(row, :position).to_i }
 
-      Template.new(index: index, name: column(sorted.first, :name), categories: categories_for(sorted))
+      name = column(sorted.first, :name)
+
+      Template.new(index: index, name: name, categories: categories_for(sorted), tag: tag_for(sorted, name))
+    end
+
+    def tag_for(rows, template_name)
+      tags = rows.filter_map { |row| column(row, :tag).to_s.squish.presence }
+      tag = tags.first
+      return tag if tag.nil? || tag.length <= SheetTaggable::MAX_TAG_LENGTH
+
+      warnings << I18n.t('shared.csv_import.template_tag_too_long',
+                         tag: tag, name: template_name, max: SheetTaggable::MAX_TAG_LENGTH,)
+      nil
     end
 
     def categories_for(rows)

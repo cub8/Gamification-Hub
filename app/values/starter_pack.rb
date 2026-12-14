@@ -25,7 +25,11 @@ class StarterPack
     end
   end
   Category = Data.define(:index, :didactic_description, :story_description, :reward)
-  TemplateGroup = Data.define(:index, :name, :categories)
+  TemplateGroup = Data.define(:index, :name, :categories, :tag) do
+    def initialize(tag: nil, **rest)
+      super
+    end
+  end
 
   # Reward per category, in the order of starter_pack.categories.
   CATEGORY_REWARDS = [1, 1, 1, 2, 2, 1, 2, 1].freeze
