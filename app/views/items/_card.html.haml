@@ -36,6 +36,9 @@
         %span.gh-tag.gh-tag--no-lives{ hidden: !offer.zero_lives?, data: targets[:tag_life] }
           %i.fa-solid.fa-heart{ 'aria-hidden': 'true' }
           = t('.zero_lives')
+        %span.gh-tag.gh-tag--limit{ hidden: offer.limit_label.nil?, data: targets[:tag_limit] }
+          %i.fa-solid.fa-cart-shopping{ 'aria-hidden': 'true' }
+          %span{ data: targets[:tag_limit_label] }= offer.limit_label
 
       %p.gh-rule-text{ class: ('gh-placeholder-text' if item.didactic_description.blank?), data: targets[:rules] }
         = item_rules(item)

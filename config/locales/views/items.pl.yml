@@ -74,6 +74,10 @@ pl:
       requires_rank: "Wymaga rangi"
       requires_badge: "Wymaga odznaki"
       requires_life: "Masz 0 żyć. Najpierw odzyskaj życie."
+      seal_limit: "Limit zakupów wyczerpany"
+      requires_limit: "Kupiono już maksymalną liczbę sztuk tego przedmiotu."
+      limit: "Limit: %{limit}"
+      bought_of_limit: "Kupiono %{bought}/%{limit}"
 
     index:
       title: "Przedmioty"
@@ -156,6 +160,9 @@ pl:
       price: "Cena"
       zero_lives: "Można kupić przy 0 życiach"
       zero_lives_hint: "Przydaje się dla przedmiotów, które przywracają życie."
+      purchase_limit: "Limit zakupów na studenta"
+      purchase_limit_placeholder: "∞"
+      purchase_limit_hint: "Ile razy jeden student może kupić ten przedmiot. Puste pole oznacza brak limitu."
       who_section: "Kto może kupić"
       who_hint: "Bez wymagań przedmiot jest dostępny dla wszystkich."
       who: "Kupić może"
@@ -195,3 +202,7 @@ pl:
               blank: "Napisz, co przedmiot daje studentowi."
             price:
               too_low: "Cena musi wynosić co najmniej 1."
+            purchase_limit:
+              too_low: "Limit musi wynosić co najmniej 1."
+              not_a_number: "Limit musi wynosić co najmniej 1."
+              not_an_integer: "Limit musi wynosić co najmniej 1."

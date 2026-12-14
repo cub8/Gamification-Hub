@@ -128,6 +128,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
     t.bigint "min_rank_for_discount_id"
     t.string "name"
     t.integer "price"
+    t.integer "purchase_limit"
     t.text "story_description"
     t.bigint "story_group_id", null: false
     t.bigint "unlock_rank_id"
@@ -162,6 +163,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
     t.string "token_digest"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+
     t.index ["token_digest"], name: "index_login_tokens_on_token_digest", unique: true
     t.index ["user_id"], name: "index_login_tokens_on_user_id"
   end

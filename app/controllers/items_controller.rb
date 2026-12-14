@@ -86,6 +86,7 @@ class ItemsController < ApplicationController
         :story_description,
         :didactic_description,
         :price,
+        :purchase_limit,
         :icon,
         :icon_glyph,
         :can_buy_at_0_lives,

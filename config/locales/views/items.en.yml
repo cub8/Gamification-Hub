@@ -72,6 +72,10 @@ en:
       requires_rank: "Requires the rank"
       requires_badge: "Requires the badge"
       requires_life: "You have 0 lives. Get a life back first."
+      seal_limit: "Purchase limit reached"
+      requires_limit: "You have already bought the maximum number of this item."
+      limit: "Limit: %{limit}"
+      bought_of_limit: "Bought %{bought}/%{limit}"
 
     index:
       title: "Items"
@@ -148,6 +152,9 @@ en:
       price: "Price"
       zero_lives: "Can be bought at 0 lives"
       zero_lives_hint: "Useful for items that restore a life."
+      purchase_limit: "Purchase limit per student"
+      purchase_limit_placeholder: "∞"
+      purchase_limit_hint: "How many times one student can buy this item. Leave empty for no limit."
       who_section: "Who can buy it"
       who_hint: "Without requirements the item is available to everyone."
       who: "Can be bought by"
@@ -185,3 +192,7 @@ en:
               blank: "Describe what the item gives the student."
             price:
               too_low: "The price must be at least 1."
+            purchase_limit:
+              too_low: "The limit must be at least 1."
+              not_a_number: "The limit must be at least 1."
+              not_an_integer: "The limit must be at least 1."

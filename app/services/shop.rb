@@ -3,7 +3,7 @@
 class Shop
   ZONES = %i[afford save sealed].freeze
 
-  KIND_ORDER = { rank: 0, badge: 1, lives: 2 }.freeze
+  KIND_ORDER = { rank: 0, badge: 1, lives: 2, limit: 3 }.freeze
 
   Zone = Data.define(:key, :label, :offers)
 
@@ -59,7 +59,8 @@ class Shop
                   price:    price,
                   discount: discount,
                   unmet:    unmet_for(item),
-                  student:  student,)
+                  student:  student,
+                  bought:   bought_by_item_id.fetch(item.id, 0),)
   end
 
   def state_of(item)
@@ -77,6 +78,7 @@ class Shop
 
   def requirement_for(reason)
     return RequirementPhrasing::LIVES if reason.kind == :lives
+    return RequirementPhrasing::LIMIT if reason.kind == :limit
 
     RequirementPhrasing::Requirement.new(reason.kind, reason.record.name)
   end
@@ -84,6 +86,10 @@ class Shop
   def eligibility_for(item)
     @eligibility_for ||= {}
     @eligibility_for[item.id] ||= PurchaseEligibilityService.new(student: student, item: item).call
+  end
+
+  def bought_by_item_id
+    @bought_by_item_id ||= student.students_items.group(:item_id).count
   end
 
   def ranks
