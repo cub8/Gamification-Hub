@@ -159,4 +159,20 @@ class StarterPackBuilderTest < ActiveSupport::TestCase
     assert_equal %w[Laboratoria Wykłady], @story_group.activity_group_templates.order(:id).map(&:base_name)
     assert_equal 2, result.categories.size
   end
+
+  test 'creates templates with their tags, reusing the spelling of an existing tag' do
+    category = StarterPack::Category.new(index: 0, didactic_description: 'Obecność', story_description: nil, reward: 1)
+    preset = Struct.new(:ranks, :badges, :items, :templates).new(
+      [], [], [],
+      [
+        StarterPack::TemplateGroup.new(index: 0, name: 'Laboratoria', categories: [category], tag: 'Labs'),
+        StarterPack::TemplateGroup.new(index: 1, name: 'Ćwiczenia', categories: [category], tag: 'labs'),
+        StarterPack::TemplateGroup.new(index: 2, name: 'Wykłady', categories: [category]),
+      ],
+    )
+
+    StarterPackBuilder.new(story_group: @story_group, preset: preset).call
+
+    assert_equal ['Labs', 'Labs', nil], @story_group.activity_group_templates.order(:id).map(&:tag)
+  end
 end

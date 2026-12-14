@@ -7,6 +7,7 @@ en:
       didactic_description: "didactic_description"
       story_description: "story_description"
       reward: "reward"
+      tag: "tag"
 
     flash:
       created: "Created the template “%{name}”."

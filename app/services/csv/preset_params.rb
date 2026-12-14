@@ -61,7 +61,8 @@ module Csv
 
     def templates
       rows_for(:templates).map do |index, template|
-        TemplatesImport::Template.new(index: index.to_i, name: template[:name], categories: categories_for(template))
+        TemplatesImport::Template.new(index: index.to_i, name: template[:name], categories: categories_for(template),
+                                      tag: template[:tag].presence,)
       end
     end
 

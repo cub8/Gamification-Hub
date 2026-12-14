@@ -11,6 +11,7 @@
       = hidden_field_tag 'setup[warnings][]', warning, id: nil
     - @preset.templates.each do |template|
       = hidden_field_tag "setup[templates][#{template.index}][name]", template.name, id: nil
+      = hidden_field_tag "setup[templates][#{template.index}][tag]", template.tag, id: nil
       - template.categories.each do |category|
         - cat_key = "setup[templates][#{template.index}][categories][#{category.index}]"
         = hidden_field_tag "#{cat_key}[didactic_description]", category.didactic_description, id: nil
