@@ -15,6 +15,7 @@ pl:
       no_lives: "Wymagane jest posiadanie przynajmniej jednego życia."
       rank_required: "Wymagana ranga: %{rank}."
       badges_missing: "Brakujące odznaki: %{badges}."
+      limit_reached: "Osiągnięto limit zakupów tego przedmiotu (%{limit})."
       not_enough: "Masz za mało waluty, aby kupić ten przedmiot."
       failed: "Wystąpił błąd podczas zakupu: %{message}"
 

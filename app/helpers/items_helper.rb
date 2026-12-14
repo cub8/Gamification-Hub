@@ -132,7 +132,7 @@ module ItemsHelper
   # the same sentences while the teacher types.
   def item_form_wording
     t('items.sentences').merge(
-      t('items.labels').slice(:discount_up_to, :seal_rank, :seal_badge),
+      t('items.labels').slice(:discount_up_to, :seal_rank, :seal_badge, :limit),
       t('items.helpers').slice(:name_placeholder, :rules_placeholder),
       buy: t('items.card.buy'),
     )

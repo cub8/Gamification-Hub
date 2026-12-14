@@ -34,6 +34,16 @@ class ItemTest < ActiveSupport::TestCase
     assert_equal 'Napisz, co przedmiot daje studentowi.', item.errors[:didactic_description].first
   end
 
+  test 'purchase limit is optional but must be at least 1' do
+    assert FactoryBot.build(:item, story_group: @story_group, purchase_limit: nil).valid?
+    assert FactoryBot.build(:item, story_group: @story_group, purchase_limit: 3).valid?
+
+    item = FactoryBot.build(:item, story_group: @story_group, purchase_limit: 0)
+
+    refute item.valid?
+    assert_equal 'Limit musi wynosić co najmniej 1.', item.errors[:purchase_limit].first
+  end
+
   test 'the price floor is 1' do
     item = FactoryBot.build(:item, story_group: @story_group, price: 0)
 

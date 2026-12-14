@@ -33,6 +33,12 @@ class Item < ApplicationRecord
     message:                  :too_low,
   }
 
+  validates :purchase_limit, numericality: {
+    only_integer:             true,
+    greater_than_or_equal_to: 1,
+    message:                  :too_low,
+  }, allow_nil: true
+
   scope :by_price, -> { order(:price, :name, :id) }
 
   def soft_delete!
