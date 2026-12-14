@@ -50,6 +50,8 @@ pl:
       models:
         activity_group_template:
           attributes:
+            tag:
+              too_long: "Tag może mieć maksymalnie %{count} znaków."
             base_name:
               blank: "Podaj nazwę szablonu."
             base:

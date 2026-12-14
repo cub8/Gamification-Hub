@@ -97,4 +97,25 @@ class ActivityGroupBuilderTest < ActiveSupport::TestCase
       assert_raises(ActiveRecord::RecordInvalid) { @builder.build_many(count: 3) }
     end
   end
+
+  test 'sheets inherit the tag of their template' do
+    @template.update!(tag: 'Labs')
+
+    sheets = @builder.build_many(count: 2)
+
+    assert_equal %w[Labs Labs], sheets.map(&:tag)
+  end
+
+  test 'sheets of an untagged template stay untagged' do
+    assert_nil @builder.build(name: 'Lab 1').tag
+  end
+
+  test 'retagging a template leaves existing sheets alone' do
+    @template.update!(tag: 'Labs')
+    sheet = @builder.build(name: 'Lab 1')
+
+    @template.update!(tag: 'Tests')
+
+    assert_equal 'Labs', sheet.reload.tag
+  end
 end

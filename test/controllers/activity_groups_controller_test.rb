@@ -222,4 +222,62 @@ class ActivityGroupsControllerTest < ActionDispatch::IntegrationTest
            params: { activity_group: { activity_group_template_id: @template.id } }
     end
   end
+
+  test 'should set and clear the tag of a sheet' do
+    patch story_group_activity_group_url(@story_group, @activity_group),
+          params: { activity_group: { name: 'Lab 1', tag: 'Labs' } }
+
+    assert_equal 'Labs', @activity_group.reload.tag
+
+    patch story_group_activity_group_url(@story_group, @activity_group),
+          params: { activity_group: { name: 'Lab 1', tag: '' } }
+
+    assert_nil @activity_group.reload.tag
+  end
+
+  test 'should refuse a too long tag' do
+    patch story_group_activity_group_url(@story_group, @activity_group),
+          params: { activity_group: { name: 'Lab 1', tag: 'a' * 41 } }
+
+    assert_response :unprocessable_content
+    assert_nil @activity_group.reload.tag
+  end
+
+  test 'should create sheets tagged like their template' do
+    @template.update!(tag: 'Labs')
+
+    post story_group_activity_groups_url(@story_group),
+         params: { activity_group: { activity_group_template_id: @template.id, name: 'Lab 2' } }
+
+    assert_equal 'Labs', @story_group.activity_groups.find_by!(name: 'Lab 2').tag
+  end
+
+  test 'should show the tag and offer existing tags in the edit form' do
+    @activity_group.update!(tag: 'Labs')
+
+    get edit_story_group_activity_group_url(@story_group, @activity_group)
+
+    assert_select 'input[name="activity_group[tag]"][value="Labs"]'
+    assert_select 'datalist#gh-sheet-tags option[value="Labs"]'
+  end
+
+  test 'should show the tag on the sheet list' do
+    @activity_group.update!(tag: 'Labs')
+
+    get story_group_activity_groups_url(@story_group)
+
+    assert_select '.gh-sheet-row .gh-tag', text: 'Labs'
+  end
+
+  test 'should show the tag to a student' do
+    student = FactoryBot.create(:user)
+    FactoryBot.create(:story_group_student, story_group: @story_group, user: student)
+    @activity_group.update!(tag: 'Labs')
+    sign_out
+    sign_in student
+
+    get story_group_activity_groups_url(@story_group)
+
+    assert_select '.gh-student-sheet-heading .gh-tag', text: 'Labs'
+  end
 end

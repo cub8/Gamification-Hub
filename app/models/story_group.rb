@@ -33,6 +33,13 @@ class StoryGroup < ApplicationRecord
 
   delegate :organization, to: :owner
 
+  def sheet_tags
+    tags = activity_group_templates.kept.where.not(tag: nil).pluck(:tag) +
+           activity_groups.kept.where.not(tag: nil).pluck(:tag)
+
+    tags.uniq(&:downcase).sort_by(&:downcase)
+  end
+
   def ranking_summary
     return I18n.t('story_groups.ranking_off') unless ranking_enabled?
 

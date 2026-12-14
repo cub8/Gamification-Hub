@@ -23,7 +23,7 @@ class ActivityGroupBuilder
   end
 
   def create_sheet(name)
-    sheet = @story_group.activity_groups.new(name: name, activity_group_template: @template)
+    sheet = @story_group.activity_groups.new(name: name, activity_group_template: @template, tag: @template.tag)
 
     @template.categories.order(:position).each_with_index do |category, index|
       sheet.activity_group_categories.new(

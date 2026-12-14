@@ -82,6 +82,8 @@ en:
       models:
         activity_group:
           attributes:
+            tag:
+              too_long: "The tag can be at most %{count} characters long."
             name:
               blank: "Enter the sheet name."
             base:
