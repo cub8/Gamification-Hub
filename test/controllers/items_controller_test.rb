@@ -60,14 +60,15 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_content
   end
 
-  test 'import of a file without the limit column explains what is missing' do
+  test 'import of a file exported before the limit column existed shows the preview' do
     csv = "nazwa,opis_dydaktyczny,cena\nTarcza,Opis,15\n"
     file = Rack::Test::UploadedFile.new(StringIO.new(csv), 'text/csv', original_filename: 'items.csv')
 
     assert_no_difference('Item.count') { post import_story_group_items_url(@story_group), params: { file: file } }
 
-    assert_response :unprocessable_content
-    assert_select '.gh-field-error', text: /brakuje kolumny „limit_zakupów”/
+    assert_response :success
+    assert_select '.gh-field-error', count: 0
+    assert_select 'input[type=hidden][value=Tarcza]'
   end
 
   test 'the teacher list shows the purchase limit of an item and only of that item' do

@@ -127,7 +127,6 @@ pl:
       empty_file: "Plik nie zawierał żadnych danych."
       malformed_file: "Nie udało się odczytać pliku - sprawdź, czy to poprawny plik CSV."
       malformed_files: "Nie udało się odczytać jednego z wgranych plików - sprawdź, czy to poprawne pliki CSV."
-      missing_column: "W pliku brakuje kolumny „%{column}”. Wyeksportuj dane z aplikacji jeszcze raz albo dodaj tę kolumnę (puste pole oznacza brak limitu)."
       invalid_data: "Plik zawiera nieprawidłowe dane: %{errors}"
       imported: "Zaimportowano dane z pliku CSV."
       duplicate_rank: "Ranga o nazwie „%{name}” już istnieje w tej grupie - import doda kolejną."

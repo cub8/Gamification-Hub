@@ -23,10 +23,7 @@ module Csv
     end
 
     def call
-      table = rows
-      require_purchase_limit_column!(table)
-
-      table.each_with_index.map { |row, index| row_for(row, index) }
+      rows.each_with_index.map { |row, index| row_for(row, index) }
     rescue ::CSV::MalformedCSVError
       raise Csv::MalformedFile
     end
@@ -52,13 +49,6 @@ module Csv
         discount_badges:       resolve_badges(column(row, :discount_badges), name),
         purchase_limit:        resolve_purchase_limit(column(row, :purchase_limit), name),
       )
-    end
-
-    def require_purchase_limit_column!(table)
-      return if table.headers.empty?
-      return if table.headers.intersect?(Localized.aliases("#{CSV_SCOPE}.csv_columns.purchase_limit"))
-
-      raise Csv::MissingColumn, Localized.current("#{CSV_SCOPE}.csv_columns.purchase_limit")
     end
 
     def resolve_purchase_limit(value, item_name)

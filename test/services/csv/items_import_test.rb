@@ -49,22 +49,16 @@ module Csv
       assert_equal 2, ItemsImport.new(file: file).call.first.purchase_limit
     end
 
-    test 'a file without the limit column is rejected, naming the missing column' do
+    test 'a file without the limit column imports with no limit' do
       file = StringIO.new("#{HEADER}\nTarcza,Opis,,42,nie,shield,,,,\n")
 
-      error = assert_raises(Csv::MissingColumn) { ItemsImport.new(file: file, ranks: @ranks, badges: @badges).call }
+      row = ItemsImport.new(file: file, ranks: @ranks, badges: @badges).call.first
 
-      assert_equal 'limit_zakupów', error.column
-      assert_kind_of Csv::MalformedFile, error
+      assert_equal 'Tarcza', row.name
+      assert_nil row.purchase_limit
     end
 
-    test 'an English file without the limit column is rejected too' do
-      file = StringIO.new("name,didactic_description,price\nShield,Desc,42\n")
-
-      assert_raises(Csv::MissingColumn) { ItemsImport.new(file: file).call }
-    end
-
-    test 'an empty file is not reported as a missing column' do
+    test 'an empty file imports no rows' do
       assert_empty ItemsImport.new(file: StringIO.new('')).call
     end
 
