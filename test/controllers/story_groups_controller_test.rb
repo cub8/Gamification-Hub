@@ -99,32 +99,6 @@ class StoryGroupsControllerTest < ActionDispatch::IntegrationTest
     assert_nil Item.last.unlock_rank
   end
 
-  test 'the wizard names the missing limit column and creates nothing for an items file without it' do
-    file = StringIO.new("nazwa,opis_dydaktyczny,cena\nTarcza,Opis,42\n")
-    upload = Rack::Test::UploadedFile.new(file, 'text/csv', original_filename: 'items.csv')
-
-    assert_no_difference(['StoryGroup.count', 'Item.count']) do
-      post story_groups_url,
-           params: {
-             story_group: { currency_name: 'Grosze', description: '', name: 'Zakon bez limitu' },
-             setup:       { path: 'csv', csv: { items: upload } },
-           }
-    end
-
-    assert_response :unprocessable_content
-    assert_select '[data-group-wizard-target="baseError"]', text: /brakuje kolumny „limit_zakupów”/
-  end
-
-  test 'csv_preset_preview names the missing limit column in the modal' do
-    file = StringIO.new("nazwa,opis_dydaktyczny,cena\nTarcza,Opis,42\n")
-    upload = Rack::Test::UploadedFile.new(file, 'text/csv', original_filename: 'items.csv')
-
-    post csv_preset_preview_story_groups_url, params: { resource: 'items', setup: { csv: { items: upload } } }
-
-    assert_response :success
-    assert_select 'turbo-frame#modal .gh-field-error', text: /brakuje kolumny „limit_zakupów”/
-  end
-
   test 'rerenders new with an alert when a CSV file in the wizard is unparseable' do
     assert_no_difference('StoryGroup.count') do
       post story_groups_url,

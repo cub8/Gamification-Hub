@@ -121,7 +121,6 @@ en:
       empty_file: "The file didn't contain any data."
       malformed_file: "Couldn't read the file - check that it's a valid CSV file."
       malformed_files: "Couldn't read one of the uploaded files - check that they're valid CSV files."
-      missing_column: "The file has no “%{column}” column. Export the data from the app again or add that column (an empty cell means no limit)."
       invalid_data: "The file contains invalid data: %{errors}"
       imported: "Imported data from the CSV file."
       duplicate_rank: "A rank named “%{name}” already exists in this group - importing will add another one."
