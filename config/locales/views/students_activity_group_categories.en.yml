@@ -53,15 +53,6 @@ en:
       no_students_title: "There are no students in this group yet"
       no_students_body: "Invite students to the group — the sheet is ready and nothing in it gets lost."
       invites: "Invites"
-      mobile_body: "Grading in the table works on a computer. This table has %{categories} and %{students}, so it would be unreadable on a phone."
-      mobile_categories:
-        one: "%{count} category"
-        other: "%{count} categories"
-      mobile_students:
-        one: "%{count} student"
-        other: "%{count} students"
-      mobile_hint: "On your phone you can check recent purchases and notifications."
-      back_home: "Back to home"
       # grading_controller.ts
       js:
         cells:

@@ -63,19 +63,6 @@ pl:
       no_students_title: "W tej grupie nie ma jeszcze studentów"
       no_students_body: "Zaproś studentów do grupy — arkusz czeka gotowy i nic w nim nie przepada."
       invites: "Zaproszenia"
-      mobile_body: "Ocenianie w tabeli działa na komputerze. Ta tabela ma %{categories} i %{students}, więc na telefonie byłaby nieczytelna."
-      mobile_categories:
-        one: "%{count} kategorię"
-        few: "%{count} kategorie"
-        many: "%{count} kategorii"
-        other: "%{count} kategorii"
-      mobile_students:
-        one: "%{count} studenta"
-        few: "%{count} studentów"
-        many: "%{count} studentów"
-        other: "%{count} studenta"
-      mobile_hint: "Na telefonie sprawdzisz ostatnie zakupy i powiadomienia."
-      back_home: "Wróć na start"
       # grading_controller.ts
       js:
         cells:
