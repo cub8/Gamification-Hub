@@ -695,7 +695,6 @@
     }
 
     .gh-grading-td-student>span {
-      gap: 6px;
       font-size: 12.5px;
       line-height: 1.2;
     }
@@ -753,7 +752,6 @@
     .gh-grading-table .gh-grading-td-total {
       min-width: 50px;
       padding-right: 8px;
-      font-size: 14px;
     }
 
     .gh-grading-total-pending {
