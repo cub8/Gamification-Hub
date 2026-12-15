@@ -63,10 +63,4 @@
     font: 650 16px/1.3 var(--gh-f-ui);
     overflow-wrap: anywhere;
   }
-
-  @media (width <= theme(--breakpoint-mobile)) {
-    .gh-material-row {
-      gap: 8px;
-    }
-  }
 }
