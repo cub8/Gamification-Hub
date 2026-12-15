@@ -1,0 +1,56 @@
+pl:
+  group_sections:
+    default_heading: "Materiały"
+
+  group_materials:
+    flash:
+      created: "Dodano plik „%{name}”."
+      destroyed: "Usunięto plik „%{name}”."
+
+    errors:
+      too_big: "Plik jest za duży. Maksymalny rozmiar to %{max} MB."
+
+    panel:
+      title: "Materiały"
+      add: "Dodaj plik"
+      empty: "Nie ma tu jeszcze żadnych plików. Dodaj instrukcję albo inne materiały dla grupy."
+      all: "Wszystkie materiały (%{count})"
+
+    row:
+      download: "Pobierz"
+      download_label: "Pobierz plik: %{name}"
+      remove: "Usuń"
+      remove_label: "Usuń plik: %{name}"
+
+    index:
+      title: "Materiały"
+      lead_teacher: "Pliki dla grupy, np. instrukcje. Najnowsze są na górze."
+      lead_student: "Pliki udostępnione przez prowadzącego. Najnowsze są na górze."
+      empty_title: "Nie ma jeszcze materiałów"
+      empty_body: "Gdy prowadzący doda pliki, pojawią się tutaj."
+
+    new:
+      page_title: "Dodaj plik"
+
+    confirm_destroy:
+      page_title: "Usuwanie pliku %{name}"
+      title: "Usunąć plik „%{name}”?"
+      body: "Plik zniknie z grupy i nie będzie można go już pobrać. Tej operacji nie da się cofnąć."
+      remove: "Usuń plik"
+
+    form:
+      title: "Dodaj plik"
+      hint: "Plik zobaczą wszyscy członkowie grupy. Maksymalny rozmiar: %{max} MB."
+      file_label: "Wybierz plik"
+      file_hint: "PDF, dokumenty Office i OpenDocument, TXT, CSV, ZIP lub obraz, do %{max} MB."
+      add: "Dodaj plik"
+
+  activerecord:
+    errors:
+      models:
+        group_material:
+          attributes:
+            file:
+              blank: "Wybierz plik."
+              too_big: "Plik jest za duży. Maksymalny rozmiar to %{max} MB."
+              type: "Ten typ pliku nie jest obsługiwany. Dodaj PDF, dokument Office lub OpenDocument, TXT, CSV, ZIP albo obraz."

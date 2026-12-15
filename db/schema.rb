@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -118,6 +118,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.index ["granted_by_user_id"], name: "index_currency_transactions_on_granted_by_user_id"
     t.index ["student_id"], name: "index_currency_transactions_on_student_id"
     t.index ["transactionable_type", "transactionable_id"], name: "index_currency_transactions_on_transactionable"
+  end
+
+  create_table "group_materials", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "group_section_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["group_section_id"], name: "index_group_materials_on_group_section_id"
+  end
+
+  create_table "group_sections", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "heading"
+    t.integer "position", default: 0, null: false
+    t.bigint "story_group_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["story_group_id"], name: "index_group_sections_on_story_group_id"
   end
 
   create_table "items", force: :cascade do |t|
@@ -319,6 +335,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
   add_foreign_key "badges", "story_groups"
   add_foreign_key "currency_transactions", "story_group_students", column: "student_id"
   add_foreign_key "currency_transactions", "users", column: "granted_by_user_id"
+  add_foreign_key "group_materials", "group_sections"
+  add_foreign_key "group_sections", "story_groups"
   add_foreign_key "items", "ranks", column: "min_rank_for_discount_id"
   add_foreign_key "items", "ranks", column: "unlock_rank_id"
   add_foreign_key "items", "story_groups"

@@ -1,0 +1,31 @@
+- content_for :title, t('.title')
+
+%section.gh-panel.gh-page-header
+  .gh-page-header-text
+    %h1.gh-h1= t('.title')
+    %p.gh-lead= @manage ? t('.lead_teacher') : t('.lead_student')
+
+- sections = @sections.presence || (@manage ? [GroupSection.new] : [])
+
+- sections.each do |section|
+  %section.gh-panel.gh-materials-panel{ 'aria-labelledby': "gh-section-#{section.id || 'default'}" }
+    .gh-materials-header
+      %h2.gh-h2{ id: "gh-section-#{section.id || 'default'}" }= section.display_heading
+      - if @manage
+        - add_path = new_story_group_group_material_path(@story_group, group_section_id: section.id, return_to: 'index')
+        = link_to add_path, class: 'gh-btn gh-btn--secondary gh-btn--small', data: { turbo_frame: 'modal' } do
+          %i.fa-solid.fa-plus{ 'aria-hidden': 'true' }
+          = t('group_materials.panel.add')
+
+    - if section.materials.any?
+      %ul.gh-material-list
+        - section.materials.each do |material|
+          = render 'group_materials/row', material: material, story_group: @story_group, manage: @manage,
+                   return_to: 'index'
+    - else
+      %p.gh-explainer-note= t('group_materials.panel.empty')
+
+- if sections.empty?
+  %section.gh-panel.gh-empty-state
+    %h2.gh-h2= t('.empty_title')
+    %p.gh-lead= t('.empty_body')

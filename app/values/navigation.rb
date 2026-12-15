@@ -94,8 +94,9 @@ class Navigation
 
   def shared_items(group)
     [
-      section(:ranks,  story_group_ranks_path(group),  'fa-angles-up'),
-      section(:badges, story_group_badges_path(group), 'fa-award'),
+      section(:ranks,     story_group_ranks_path(group),           'fa-angles-up'),
+      section(:badges,    story_group_badges_path(group),          'fa-award'),
+      section(:materials, story_group_group_materials_path(group), 'fa-folder-open'),
     ]
   end
 
