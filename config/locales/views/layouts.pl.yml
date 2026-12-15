@@ -11,6 +11,7 @@ pl:
       items: "Przedmioty"
       ranks: "Rangi"
       badges: "Odznaki"
+      materials: "Materiały"
       ranking: "Ranking"
       invites: "Zaproszenia"
       teachers: "Nauczyciele"

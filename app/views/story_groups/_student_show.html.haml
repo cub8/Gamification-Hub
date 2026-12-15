@@ -71,6 +71,8 @@
             %i.fa-solid.fa-ranking-star{ 'aria-hidden': 'true' }
             = link_to overview_place_line(overview.ranking_place), story_group_ranking_path(story_group)
 
+  = render 'group_materials/panel', story_group: story_group
+
   - if shelf.any?
     %section.gh-showcase-zone.gh-showcase-zone--badges
       %h2.gh-showcase-zone-label

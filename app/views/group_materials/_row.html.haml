@@ -1,0 +1,17 @@
+- return_to    = local_assigns[:return_to]
+- download_path = story_group_group_material_download_path(story_group, material)
+
+%li.gh-material-row
+  %i.fa-solid.gh-material-icon{ class: material.icon, 'aria-hidden': 'true' }
+  %span.gh-material-main
+    = link_to material.name, download_path, class: 'gh-material-link'
+    %small.gh-small= number_to_human_size(material.file.blob.byte_size)
+  = link_to download_path, class: 'gh-icon-button', title: t('group_materials.row.download'),
+            'aria-label': t('group_materials.row.download_label', name: material.name) do
+    %i.fa-solid.fa-download{ 'aria-hidden': 'true' }
+  - if manage
+    - remove_path  = confirm_destroy_story_group_group_material_path(story_group, material, return_to: return_to)
+    - remove_label = t('group_materials.row.remove_label', name: material.name)
+    = link_to remove_path, class: 'gh-icon-button', title: t('group_materials.row.remove'),
+              data: { turbo_frame: 'modal' }, 'aria-label': remove_label do
+      %i.fa-solid.fa-trash{ 'aria-hidden': 'true' }

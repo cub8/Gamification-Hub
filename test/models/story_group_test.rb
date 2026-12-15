@@ -35,4 +35,15 @@ class StoryGroupTest < ActiveSupport::TestCase
 
     assert_equal %w[Labs Tests], group.sheet_tags
   end
+
+  test 'default_material_section creates one section without a stored heading and reuses it' do
+    group = FactoryBot.create(:story_group)
+
+    section = group.default_material_section
+
+    assert_nil section.heading
+    assert_equal I18n.t('group_sections.default_heading'), section.display_heading
+    assert_equal section, group.default_material_section
+    assert_equal 1, group.group_sections.count
+  end
 end

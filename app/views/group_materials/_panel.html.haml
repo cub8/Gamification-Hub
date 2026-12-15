@@ -1,0 +1,24 @@
+- manage = local_assigns.fetch(:manage, false)
+- total  = story_group.group_materials.count
+- latest = story_group.group_materials.newest_first.limit(GroupMaterial::LATEST_COUNT)
+- latest = latest.includes(file_attachment: :blob)
+
+- if manage || total.positive?
+  %section.gh-panel.gh-materials-panel{ 'aria-labelledby': 'gh-materials-title' }
+    .gh-materials-header
+      %h2#gh-materials-title.gh-h2= t('group_materials.panel.title')
+      - if manage
+        = link_to new_story_group_group_material_path(story_group), class: 'gh-btn gh-btn--secondary gh-btn--small',
+                  data: { turbo_frame: 'modal' } do
+          %i.fa-solid.fa-plus{ 'aria-hidden': 'true' }
+          = t('group_materials.panel.add')
+
+    - if total.positive?
+      %ul.gh-material-list
+        - latest.each do |material|
+          = render 'group_materials/row', material: material, story_group: story_group, manage: manage
+      - if total > GroupMaterial::LATEST_COUNT
+        = link_to t('group_materials.panel.all', count: total), story_group_group_materials_path(story_group),
+                  class: 'gh-link-button'
+    - else
+      %p.gh-explainer-note= t('group_materials.panel.empty')
