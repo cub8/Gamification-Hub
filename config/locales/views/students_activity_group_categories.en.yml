@@ -6,6 +6,15 @@ en:
       awarded:
         one: "Awarded %{total} %{currency} to %{count} student."
         other: "Awarded %{total} %{currency} to %{count} students."
+      with_multiplier:
+        one: "%{count} cell with a multiplier."
+        other: "%{count} cells with a multiplier."
+      skipped:
+        one: "%{count} cell was already awarded and was left as it was."
+        other: "%{count} cells were already awarded and were left as they were."
+      only_skipped: "Nothing was awarded: every marked cell was already awarded."
+      invalid_multiplier: "Nothing was awarded: one of the multipliers is not allowed."
+      blocked_multiplier: "Nothing was awarded: a multiplier of 0.5× changes nothing for a reward of +1, so it can't be used there."
 
     leave_dialog:
       title: "Leave grading?"
@@ -32,6 +41,8 @@ en:
       total: "Total"
       locked_title: "Awarded, can't be undone"
       cell_awarded: "%{label}: awarded"
+      cell_awarded_multiplied: "%{label}: awarded, multiplier %{multiplier}"
+      multiplier_label: "Multiplier for new marks"
       cell_empty: "%{label}: empty"
       nothing_marked: "Nothing is marked. Click the cells of students who earned rewards."
       clear: "Clear marks"
@@ -64,9 +75,32 @@ en:
           other: "to %{count} students"
         cell_empty: "%{label}: empty"
         cell_marked: "%{label}: marked"
+        cell_marked_multiplied: "%{label}: marked, multiplier %{multiplier}"
+        cell_blocked: "%{label}: empty, unavailable. %{reason}"
         locked: "This cell is already awarded and can't be undone."
+        everyone: "Everyone"
+        everyone_multiplied: "Everyone ×%{multiplier}"
+        with_multiplier: "· %{count} with a multiplier"
+        blocked: "A multiplier of %{multiplier} changes nothing for a reward of +%{reward}, the result is still +%{points}."
+        rounded_up_note: "rounded up"
+        hint_default: "Multiplier %{multiplier}. Keys 1–9 set the multiplier, 0 sets %{half}."
+        hint_active: "×%{multiplier} is active: it applies to new marks and the \"Everyone\" buttons. Cells already marked stay as they are."
+        hint_rounding: "The result is rounded up."
+        hint_rounding_blocked: "The result is rounded up, and cells with a reward of %{rewards} are locked."
+        multiplier_reset: "The multiplier is back to %{multiplier}."
 
     review_dialog:
       awarding: "You're awarding"
       warning: "Once confirmed, this can't be undone. Check the list before awarding rewards."
       confirm: "Award"
+      rounded_up: "rounded up"
+      high_multiplier: "High multiplier, double-check"
+
+  activerecord:
+    errors:
+      models:
+        students_activity_group_category:
+          attributes:
+            reward_multiplier:
+              inclusion: "This multiplier is not allowed."
+              blocked: "This multiplier changes nothing for this reward."

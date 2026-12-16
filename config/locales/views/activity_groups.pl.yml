@@ -19,6 +19,7 @@ pl:
       earned: "Zdobyto %{earned} z %{max} %{currency}"
       complete: "Wszystko zdobyte"
       earned_category: "Zdobyte"
+      multiplied_title: "Nagroda +%{base} z mnożnikiem %{multiplier}: +%{points}"
       progress_label: "Postęp w arkuszu %{name}"
       empty_title: "Brak arkuszy"
       empty_body: "Prowadzący nie dodał jeszcze arkuszy ocen. Gdy to zrobi, zobaczysz tu, za co możesz zdobyć %{currency}."

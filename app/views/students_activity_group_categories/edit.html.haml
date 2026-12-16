@@ -4,7 +4,9 @@
   students   = @sheet.students
   template   = @activity_group.activity_group_template
   grid_data = {
-    controller: 'grading leave-guard', grading_i18n_value: t('.js').to_json,
+    controller:         'grading leave-guard',
+    grading_i18n_value: t('.js').to_json,
+    action:             'keydown@window->grading#hotkey',
   }
 
 .gh-grading-screen{ data: grid_data }
@@ -51,7 +53,21 @@
                 id:     'gh-grade-form',
                 class:  'gh-grading-form',
                 data:   { leave_guard_target: 'form',
-                          action:             'submit->leave-guard#submitting', } do
+                          action:             'submit->grading#submit submit->leave-guard#submitting', } do
+      %section.gh-panel.gh-multiplier-bar{ 'aria-labelledby': 'gh-multiplier-label' }
+        .gh-multiplier-row
+          %span.gh-multiplier-label#gh-multiplier-label= t('.multiplier_label')
+          .gh-multiplier-buttons{ role: 'group', 'aria-labelledby': 'gh-multiplier-label' }
+            - GradeSheet::MULTIPLIERS.each do |value|
+              %button.gh-multiplier-btn{type:           'button',
+                                        'aria-pressed': (value == 1).to_s,
+                                        data:           { grading_target:      'multiplierButton',
+                                                          gh_multiplier:       value,
+                                                          action:              'grading#setMultiplier',
+                                                          grading_value_param: value, },}
+                = gh_multiplier(value)
+          %p.gh-multiplier-hint{ 'aria-live': 'polite', data: { grading_target: 'hint' } }
+
       %section.gh-panel.gh-grading-board
         .gh-grading-board-scroll
           %table.gh-grading-table
@@ -68,9 +84,11 @@
                         = render 'layouts/currency_token', story_group: @story_group, size: 16
                       %button.gh-grading-column-select-all{type: 'button', title: t('.select_column'),
                                                            data: { action:               'grading#toggleColumn',
-                                                                   grading_column_param: category.id, },}
+                                                                   grading_target:       'columnButton',
+                                                                   grading_column_param: category.id,
+                                                                   gh_reward:            category.reward.to_i, },}
                         %i.fa-solid.fa-check-double{ 'aria-hidden': 'true' }
-                        = t('.everyone')
+                        %span{ data: { grading_target: 'columnLabel' } }= t('.everyone')
                 %th.gh-grading-th-total{ scope: 'col' }= t('.total')
 
             %tbody
@@ -93,15 +111,22 @@
                     %td
                       - if @sheet.awarded?(student, category)
                         - fresh = @awarded_pairs.include?([category.id, student.id])
+                        :ruby
+                          awarded_multiplier = @sheet.awarded_multiplier(student, category)
+                          multiplied = awarded_multiplier != 1
+                          awarded_key = multiplied ? '.cell_awarded_multiplied' : '.cell_awarded'
+                          awarded_label = t(awarded_key, label: label, multiplier: gh_multiplier(awarded_multiplier))
                         %span.gh-grading-cell.gh-grading-cell--awarded{
                           class:        ('gh-grading-cell--stamp' if fresh),
                           title:        t('.locked_title'),
                           role:         'img',
-                          'aria-label': t('.cell_awarded', label: label),
+                          'aria-label': awarded_label,
                           data:         { action: 'click->grading#locked' },
                         }
                           %i.fa-solid.fa-check{ 'aria-hidden': 'true' }
                           %i.fa-solid.fa-lock.gh-grading-cell-lock-icon{ 'aria-hidden': 'true' }
+                          - if multiplied
+                            %span.gh-grading-cell-mult{ 'aria-hidden': 'true' }= gh_multiplier_badge(awarded_multiplier)
                       - else
                         %label.gh-grading-cell{data: { grading_target: 'cell',
                                                        grading_reward: category.reward.to_i,
@@ -112,6 +137,8 @@
                                           data:         { action:   'grading#toggle',
                                                           gh_label: label, }
                           %i.fa-solid.fa-check{ 'aria-hidden': 'true' }
+                          %span.gh-grading-cell-mult{ hidden: true, 'aria-hidden': 'true' }
+                          %span.gh-grading-cell-preview{ 'aria-hidden': 'true' }
 
                   %td.gh-grading-td-total
                     %span.gh-grading-total-awarded= awarded_total
@@ -126,6 +153,7 @@
             %span.gh-price-badge
               %b{ data: { grading_target: 'barSum' } }
               = render 'layouts/currency_token', story_group: @story_group, size: 16
+            %span.gh-action-bar-multiplied{ hidden: true, data: { grading_target: 'barMultiplied' } }
 
         .gh-action-bar-buttons
           %button.gh-btn.gh-btn--secondary{type: 'button', hidden: true,

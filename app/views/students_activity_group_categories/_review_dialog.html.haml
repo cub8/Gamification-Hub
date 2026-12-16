@@ -31,16 +31,23 @@
               %span.gh-review-chip.gh-octagon-clip{hidden: true,
                                                    data:   { grading_target: 'reviewChip',
                                                              gh_student:     student.id,
-                                                             gh_column:      category.id, },}
-                = category.didactic_description
+                                                             gh_column:      category.id,
+                                                             gh_reward:      category.reward.to_i, },}
+                %span.gh-review-chip-name= category.didactic_description
+                %span.gh-review-chip-eq{ hidden: true }
                 %b= "+#{category.reward.to_i}"
+                %span.gh-review-chip-up{ hidden: true }= t('.rounded_up')
+                %i.fa-solid.fa-triangle-exclamation.gh-review-chip-warn{hidden:       true,
+                                                                        role:         'img',
+                                                                        title:        t('.high_multiplier'),
+                                                                        'aria-label': t('.high_multiplier'),}
           %span.gh-review-row-sum{ data: { grading_target: 'reviewRowSum' } }
 
     .gh-dialog-button-row
       %button.gh-btn.gh-btn--secondary{type: 'button', autofocus: true,
                                        data: { action: 'grading#closeReview' },}
         = t('shared.actions.back_to_editing')
-      %button.gh-btn.gh-btn--gold{ type: 'submit', form: 'gh-grade-form' }
+      %button.gh-btn.gh-btn--gold{ type: 'submit', form: 'gh-grade-form', data: { grading_target: 'reviewConfirm' } }
         = t('.confirm')
         %span{ data: { grading_target: 'reviewConfirmSum' } }
         = story_group.currency_name

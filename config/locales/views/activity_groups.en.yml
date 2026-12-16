@@ -19,6 +19,7 @@ en:
       earned: "Earned %{earned} of %{max} %{currency}"
       complete: "All earned"
       earned_category: "Earned"
+      multiplied_title: "Reward +%{base} with a multiplier of %{multiplier}: +%{points}"
       progress_label: "Progress in %{name}"
       empty_title: "No sheets yet"
       empty_body: "Your teacher hasn't added any grade sheets yet. Once they do, you'll see here what you can earn %{currency} for."

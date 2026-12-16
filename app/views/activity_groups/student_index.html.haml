@@ -41,7 +41,16 @@
               - if category.earned?
                 %i.fa-solid.fa-check{ 'aria-hidden': 'true' }
                 %span.sr-only= t('.earned_category')
-              %span= "+#{category.reward}"
+              - if category.multiplied?
+                :ruby
+                  multiplied_title = t('.multiplied_title',
+                                       base:       category.base_reward,
+                                       multiplier: gh_multiplier(category.multiplier),
+                                       points:     category.points,)
+                %span.gh-tag{ title: multiplied_title }
+                  %span{ 'aria-hidden': 'true' }= gh_multiplier_badge(category.multiplier)
+                  %span.sr-only= multiplied_title
+              %span= "+#{category.points}"
               = render 'layouts/currency_token', story_group: @story_group, size: 20
 - else
   %section.gh-panel.gh-empty-state

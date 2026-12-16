@@ -29,6 +29,7 @@ pl:
         when: "Kiedy"
         balance_after: "Saldo po"
       withdrawn: "Usunięty z oferty"
+      multiplier: "mnożnik %{value}"
 
     index:
       title: "Historia waluty"

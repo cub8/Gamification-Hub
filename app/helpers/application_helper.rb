@@ -166,4 +166,12 @@ module ApplicationHelper
   def modal_turbo_frame(in_modal, frame_name = 'modal')
     frame_name if in_modal
   end
+
+  def gh_multiplier(value) = "#{gh_multiplier_number(value)}×"
+
+  def gh_multiplier_badge(value) = "×#{gh_multiplier_number(value)}"
+
+  def gh_multiplier_number(value)
+    number_with_precision(value, precision: 1, strip_insignificant_zeros: true)
+  end
 end
