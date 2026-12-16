@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 # One-off: gives every award made before reward multipliers existed its snapshot (base_reward, points,
-# reward_multiplier = 1). Step 2 of the rollout in docs/sheet-multipliers.md, between the
-# AddRewardMultiplierColumns and FinalizeRewardMultiplierColumns migrations.
+# reward_multiplier = 1). Step 2 of the rollout, between the AddRewardMultiplierColumns
+# and FinalizeRewardMultiplierColumns migrations.
 #
 #   bin/rails runner script/backfill_reward_multipliers.rb              # dry run: report only, nothing written
 #   APPLY=1 bin/rails runner script/backfill_reward_multipliers.rb      # writes

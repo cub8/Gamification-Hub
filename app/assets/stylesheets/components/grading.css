@@ -350,7 +350,7 @@
     }
   }
 
-  /* Reward multipliers: docs/sheet-multipliers.md. Everything below is only rendered with the flag on. */
+  /* Reward multipliers. Everything below is only rendered with the flag on. */
 
   .gh-grading-cell-mult {
     position: absolute;

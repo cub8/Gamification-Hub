@@ -1,5 +1,5 @@
 // The one place that knows how a reward multiplier turns into points. The grading table asks this module
-// and nothing else; the server will need the same rules (docs/sheet-multipliers.md, section 3).
+// and nothing else; the server will need the same rules.
 //
 // points = ceil(reward × multiplier)
 // A multiplier below 1× is *blocked* for a reward when it would pay the same as 1× does

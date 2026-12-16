@@ -38,7 +38,7 @@ interface Wording {
 // The page reloads after an award; this is how the new page learns the multiplier was reset.
 const RESET_KEY = "gh:grading:multiplier-reset"
 
-// Every marked field carries a multiplier (docs/sheet-multipliers.md); an unmarked 1× field is the plain case.
+// Every marked field carries a multiplier; an unmarked 1× field is the plain case.
 class GradingController extends Controller<HTMLElement> {
   static targets = [
     "search", "row", "cell", "rowPending",

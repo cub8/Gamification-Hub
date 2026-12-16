@@ -88,7 +88,7 @@ flowchart TD
 ```
 
 - **Grupa** ma właściciela (nauczyciela), nauczycieli wspomagających i studentów. Ma własną walutę (nazwę i ikonę) oraz domyślną liczbę „żyć" studentów.
-- **Arkusze ocen** powstają z **szablonów** i zawierają kategorie z nagrodami w walucie. Każde przyznanie zapisuje migawkę: nagrodę bazową, mnożnik i wypłacone punkty, więc późniejsza edycja nagrody kolumny nie zmienia tego, co już przyznano ([mnożniki](sheet-multipliers.md)).
+- **Arkusze ocen** powstają z **szablonów** i zawierają kategorie z nagrodami w walucie. Każde przyznanie zapisuje migawkę: nagrodę bazową, mnożnik i wypłacone punkty, więc późniejsza edycja nagrody kolumny nie zmienia tego, co już przyznano.
 - **Ranga** zależy od zebranej waluty i daje zniżkę w sklepie. **Odznaki** przyznają nauczyciele. Mogą dawać zniżki i odblokowywać przedmioty.
 - **Sklep**: przedmiot ma cenę oraz warunki odblokowania (ranga, odznaki). Zakup, historia waluty (rejestr transakcji) i ranking grupy są wyliczane z zapisanych transakcji.
 - Konfigurację grupy (rangi, odznaki, przedmioty, szablony) można importować i eksportować w CSV.
