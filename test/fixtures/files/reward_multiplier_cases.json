@@ -1,0 +1,12 @@
+[
+  { "reward": 1, "multiplier": "0.5", "points": 1, "blocked": true },
+  { "reward": 3, "multiplier": "0.5", "points": 2, "blocked": false },
+  { "reward": 7, "multiplier": "0.5", "points": 4, "blocked": false },
+  { "reward": 2, "multiplier": "0.5", "points": 1, "blocked": false },
+  { "reward": 5, "multiplier": "0.5", "points": 3, "blocked": false },
+  { "reward": 7, "multiplier": "9", "points": 63, "blocked": false },
+  { "reward": 1, "multiplier": "9", "points": 9, "blocked": false },
+  { "reward": 1, "multiplier": "1", "points": 1, "blocked": false },
+  { "reward": 50, "multiplier": "0.5", "points": 25, "blocked": false },
+  { "reward": 9, "multiplier": "0.5", "points": 5, "blocked": false }
+]

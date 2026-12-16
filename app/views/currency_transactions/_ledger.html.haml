@@ -21,6 +21,10 @@
       %span.gh-pill.gh-octagon-clip{ class: "gh-pill--#{entry.tone}", role: 'cell' }= entry.label
       %span.gh-ledger-source{ role: 'cell' }
         = entry.title
+        - if entry.multiplied?
+          %span.gh-tag{ title: t('.multiplier', value: gh_multiplier(entry.multiplier)) }
+            %span{ 'aria-hidden': 'true' }= gh_multiplier_badge(entry.multiplier)
+            %span.sr-only= t('.multiplier', value: gh_multiplier(entry.multiplier))
         - if entry.withdrawn?
           %span.gh-tag.gh-tag--removed= t('.withdrawn')
         - if entry.context.present?

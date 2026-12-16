@@ -199,6 +199,23 @@ class ActivityGroupsControllerTest < ActionDispatch::IntegrationTest
     assert_select '.gh-template-panel', false
   end
 
+  test 'a student sees the multiplier an award was paid with and the base reward' do
+    student_user = FactoryBot.create(:user)
+    student = FactoryBot.create(:story_group_student, story_group: @story_group, user: student_user)
+    @category.update!(didactic_description: 'Report', reward: 7)
+    StudentsActivityGroupCategory.create!(student: student, activity_group_category: @category,
+                                          reward_multiplier: BigDecimal(3),)
+    @category.update!(reward: 1)
+    sign_out
+    sign_in student_user
+
+    get story_group_activity_groups_url(@story_group)
+
+    assert_select '.gh-student-sheet-reward', /\+21/
+    assert_select '.gh-student-sheet-reward .gh-tag[title*="+7"][title*="3×"][title*="+21"]', 1
+    assert_select '.gh-student-sheet-reward .gh-tag', text: /×3/
+  end
+
   test 'a student can not open sheet management' do
     student_user = FactoryBot.create(:user)
     FactoryBot.create(:story_group_student, story_group: @story_group, user: student_user)

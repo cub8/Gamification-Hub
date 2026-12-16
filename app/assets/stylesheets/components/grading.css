@@ -350,6 +350,206 @@
     }
   }
 
+  /* Reward multipliers: docs/sheet-multipliers.md. Everything below is only rendered with the flag on. */
+
+  .gh-grading-cell-mult {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    z-index: 1;
+    font: 780 9.5px/1 var(--gh-f-ui);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  .gh-grading-cell-preview {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    font: 780 13px/1 var(--gh-f-ui);
+    font-variant-numeric: tabular-nums;
+    color: var(--gh-spend);
+    pointer-events: none;
+  }
+
+  .gh-grading-cell:is(:hover, :has(input:focus-visible)):not(:has(input:checked))>.gh-grading-cell-preview:not(:empty) {
+    display: grid;
+  }
+
+  .gh-grading-cell--blocked {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* A dashed rim: the stripes show only in the 2px between the outer and the inner octagon. */
+  .gh-grading-cell--blocked::before {
+    background: repeating-linear-gradient(135deg, var(--gh-ink-3) 0 3px, transparent 3px 6px);
+  }
+
+  .gh-grading-cell--blocked:hover::after {
+    background: var(--gh-card);
+  }
+
+  .gh-grading-column-select-all[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .gh-grading-column-select-all[aria-disabled="true"]:hover {
+    background: none;
+    color: var(--gh-ink-3);
+  }
+
+  .gh-grading-column-select-all:focus-visible {
+    outline: 3px solid var(--gh-focus);
+  }
+
+  /* One row, so the bar costs the table as little height as possible. */
+  .gh-multiplier-bar {
+    flex: 0 0 auto;
+    padding: 8px 18px 8px 22px;
+  }
+
+  .gh-multiplier-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+  }
+
+  .gh-multiplier-label {
+    font: 680 13px/1.2 var(--gh-f-ui);
+    color: var(--gh-ink-2);
+    white-space: nowrap;
+  }
+
+  .gh-multiplier-buttons {
+    display: flex;
+    flex: 0 1 400px;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .gh-multiplier-btn {
+    --gh-c: 5px;
+    position: relative;
+    isolation: isolate;
+    flex: 1 1 0;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 4px 2px;
+    border: 0;
+    background: none;
+    font: 680 14px/1 var(--gh-f-ui);
+    font-variant-numeric: tabular-nums;
+    color: var(--gh-ink-2);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .gh-multiplier-btn::before,
+  .gh-multiplier-btn::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    clip-path: polygon(var(--gh-c) 0,
+        calc(100% - var(--gh-c)) 0,
+        100% var(--gh-c),
+        100% calc(100% - var(--gh-c)),
+        calc(100% - var(--gh-c)) 100%,
+        var(--gh-c) 100%,
+        0 calc(100% - var(--gh-c)),
+        0 var(--gh-c));
+  }
+
+  .gh-multiplier-btn::before {
+    inset: 0;
+    background: var(--gh-line-2);
+  }
+
+  .gh-multiplier-btn::after {
+    --gh-c: 4px;
+    inset: 2px;
+    background: var(--gh-card);
+  }
+
+  .gh-multiplier-btn:hover::after {
+    background: var(--gh-card-2);
+  }
+
+  .gh-multiplier-btn:focus-visible {
+    outline: 3px solid var(--gh-focus);
+    outline-offset: 2px;
+  }
+
+  .gh-multiplier-btn[aria-pressed="true"] {
+    color: var(--gh-ink);
+  }
+
+  .gh-multiplier-btn[aria-pressed="true"]::before {
+    background: var(--gh-ink-3);
+  }
+
+  .gh-multiplier-btn[aria-pressed="true"]::after {
+    background: var(--gh-card-3);
+  }
+
+  /* Anything but 1× borrows the orange of "marked now", so an active multiplier is hard to forget. */
+  .gh-multiplier-btn--accent[aria-pressed="true"] {
+    color: var(--gh-on-item);
+  }
+
+  .gh-multiplier-btn--accent[aria-pressed="true"]::before {
+    background: var(--gh-item-edge);
+  }
+
+  .gh-multiplier-btn--accent[aria-pressed="true"]::after {
+    background: var(--gh-item);
+  }
+
+  .gh-multiplier-hint {
+    flex: 1 1 260px;
+    min-width: 0;
+    margin: 0;
+    font: 560 13px/1.3 var(--gh-f-ui);
+    color: var(--gh-ink-2);
+  }
+
+  .gh-multiplier-hint--active {
+    font-weight: 660;
+    color: var(--gh-spend);
+  }
+
+  .gh-action-bar-multiplied {
+    font-weight: 660;
+    color: var(--gh-spend);
+  }
+
+  .gh-review-chip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 5px;
+  }
+
+  .gh-review-chip-eq {
+    color: var(--gh-ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gh-review-chip-up {
+    padding: 1px 5px;
+    background: var(--gh-card-3);
+    font: 700 11px/1.3 var(--gh-f-ui);
+    color: var(--gh-ink-2);
+  }
+
+  .gh-review-chip-warn {
+    color: var(--gh-spend);
+    cursor: help;
+  }
+
   .gh-action-bar {
     display: flex;
     flex: 0 0 auto;
@@ -418,7 +618,6 @@
   }
 
   .gh-review-chip b {
-    margin-left: 3px;
     font-weight: 760;
   }
 

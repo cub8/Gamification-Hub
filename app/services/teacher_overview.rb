@@ -139,10 +139,9 @@ class TeacherOverview
     return [] if category_ids.blank?
 
     totals = StudentsActivityGroupCategory
-             .joins(:activity_group_category)
              .where(activity_group_category_id: category_ids, student_id: membership_ids)
              .group(:student_id)
-             .sum('activity_group_categories.reward')
+             .sum(:points)
 
     totals.sort_by { |_, points| -points }
           .first(3)

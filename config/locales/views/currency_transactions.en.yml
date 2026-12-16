@@ -29,6 +29,7 @@ en:
         when: "When"
         balance_after: "Balance after"
       withdrawn: "Removed from the shop"
+      multiplier: "multiplier %{value}"
 
     index:
       title: "Currency history"

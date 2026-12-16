@@ -21,13 +21,18 @@ class StudentsActivityGroupCategoriesController < ApplicationController
 
   # PATCH .../activity_groups/:activity_group_id/students_activity_group_categories
   def update
-    result = ActivityGroupRewardGranter.new(activity_group: @activity_group, story_group: @story_group)
-                                       .save(parsed_reward_params)
+    result = ActivityGroupRewardGranter.new(activity_group: @activity_group, story_group: @story_group,
+                                            granted_by: current_user,)
+                                       .save(parsed_reward_params, parsed_multiplier_params)
 
     flash[:awarded_pairs] = result.pairs
-    redirect_to edit_story_group_activity_group_students_activity_group_categories_path(@story_group,
-                                                                                        @activity_group,),
-                notice: award_notice(result), status: :see_other
+    redirect_to grading_path, notice: award_notice(result), status: :see_other
+  rescue ActivityGroupRewardGranter::InvalidMultiplier
+    redirect_to grading_path, status: :see_other,
+                              alert:  t('students_activity_group_categories.flash.invalid_multiplier')
+  rescue ActivityGroupRewardGranter::BlockedMultiplier
+    redirect_to grading_path, status: :see_other,
+                              alert:  t('students_activity_group_categories.flash.blocked_multiplier')
   end
 
   private
@@ -40,12 +45,26 @@ class StudentsActivityGroupCategoriesController < ApplicationController
     @activity_group = @story_group.activity_groups.kept.find(params.expect(:activity_group_id))
   end
 
-  def award_notice(result)
-    return t('students_activity_group_categories.flash.nothing') if result.pairs.none?
+  def grading_path
+    edit_story_group_activity_group_students_activity_group_categories_path(@story_group, @activity_group)
+  end
 
-    t('students_activity_group_categories.flash.awarded', total:    result.total,
-                                                          currency: @story_group.currency_name,
-                                                          count:    result.students,)
+  def award_notice(result)
+    return nothing_notice(result) if result.pairs.none?
+
+    scope = 'students_activity_group_categories.flash'
+
+    [
+      t("#{scope}.awarded", total: result.total, currency: @story_group.currency_name, count: result.students),
+      (t("#{scope}.with_multiplier", count: result.multiplied) if result.multiplied.positive?),
+      (t("#{scope}.skipped", count: result.skipped) if result.skipped.positive?),
+    ].compact.join(' ')
+  end
+
+  def nothing_notice(result)
+    return t('students_activity_group_categories.flash.only_skipped') if result.skipped.positive?
+
+    t('students_activity_group_categories.flash.nothing')
   end
 
   # `completions[student_id][category_id]`. A missing key is not a revocation —
@@ -59,5 +78,20 @@ class StudentsActivityGroupCategoriesController < ApplicationController
     set
   rescue ActionController::ParameterMissing
     set
+  end
+
+  # `multipliers[student_id][category_id]`, as the grading table sends it for fields marked with a multiplier
+  # other than 1×. A missing pair means 1×; a value off the list becomes nil, which the granter rejects.
+  def parsed_multiplier_params
+    raw = params[:multipliers]
+    return {} unless raw.respond_to?(:to_unsafe_h)
+
+    raw.to_unsafe_h.each_with_object({}) do |(student_id, category_hash), parsed|
+      next unless category_hash.is_a?(Hash)
+
+      category_hash.each do |category_id, value|
+        parsed[[category_id.to_i, student_id.to_i]] = RewardMultiplier.parse(value)
+      end
+    end
   end
 end

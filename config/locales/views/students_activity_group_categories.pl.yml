@@ -8,6 +8,19 @@ pl:
         few: "Przyznano %{total} %{currency} %{count} studentom."
         many: "Przyznano %{total} %{currency} %{count} studentom."
         other: "Przyznano %{total} %{currency} %{count} studenta."
+      with_multiplier:
+        one: "%{count} pole z mnożnikiem."
+        few: "%{count} pola z mnożnikiem."
+        many: "%{count} pól z mnożnikiem."
+        other: "%{count} pola z mnożnikiem."
+      skipped:
+        one: "%{count} pole było już przyznane i zostało bez zmian."
+        few: "%{count} pola były już przyznane i zostały bez zmian."
+        many: "%{count} pól było już przyznanych i zostało bez zmian."
+        other: "%{count} pola było już przyznanych i zostało bez zmian."
+      only_skipped: "Nic nie przyznano: wszystkie zaznaczone pola były już przyznane."
+      invalid_multiplier: "Nie przyznano niczego: jeden z mnożników jest niedozwolony."
+      blocked_multiplier: "Nie przyznano niczego: mnożnik 0,5× nic nie zmienia przy nagrodzie +1, więc nie można go tam użyć."
 
     leave_dialog:
       title: "Opuścić ocenianie?"
@@ -38,6 +51,8 @@ pl:
       total: "Razem"
       locked_title: "Przyznane, nie można cofnąć"
       cell_awarded: "%{label}: przyznane"
+      cell_awarded_multiplied: "%{label}: przyznane, mnożnik %{multiplier}"
+      multiplier_label: "Mnożnik nowych zaznaczeń"
       cell_empty: "%{label}: puste"
       nothing_marked: "Nic nie jest zaznaczone. Kliknij pola studentów, którzy zdobyli nagrody."
       clear: "Wyczyść zaznaczenia"
@@ -67,9 +82,32 @@ pl:
           other: "%{count} studenta"
         cell_empty: "%{label}: puste"
         cell_marked: "%{label}: zaznaczone"
+        cell_marked_multiplied: "%{label}: zaznaczone, mnożnik %{multiplier}"
+        cell_blocked: "%{label}: puste, niedostępne. %{reason}"
         locked: "To pole jest już przyznane i nie można go cofnąć."
+        everyone: "Wszyscy"
+        everyone_multiplied: "Wszyscy ×%{multiplier}"
+        with_multiplier: "· %{count} z mnożnikiem"
+        blocked: "Mnożnik %{multiplier} nic nie zmienia przy nagrodzie +%{reward}, wynik nadal wynosi +%{points}."
+        rounded_up_note: "zaokrąglenie w górę"
+        hint_default: "Mnożnik %{multiplier}. Klawisze 1–9 ustawiają mnożnik, 0 ustawia %{half}."
+        hint_active: "Aktywne ×%{multiplier}: dotyczy nowych zaznaczeń i przycisków „Wszyscy”. Pola już zaznaczone zostają bez zmian."
+        hint_rounding: "Wynik jest zaokrąglany w górę."
+        hint_rounding_blocked: "Wynik jest zaokrąglany w górę, a pola z nagrodą %{rewards} są zablokowane."
+        multiplier_reset: "Mnożnik wrócił do %{multiplier}."
 
     review_dialog:
       awarding: "Przyznajesz"
       warning: "Po zatwierdzeniu nie da się tego cofnąć. Sprawdź listę, zanim przyznasz nagrody."
       confirm: "Przyznaj"
+      rounded_up: "w górę"
+      high_multiplier: "Wysoki mnożnik, sprawdź jeszcze raz"
+
+  activerecord:
+    errors:
+      models:
+        students_activity_group_category:
+          attributes:
+            reward_multiplier:
+              inclusion: "Ten mnożnik jest niedozwolony."
+              blocked: "Ten mnożnik nic nie zmienia przy tej nagrodzie."

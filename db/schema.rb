@@ -115,6 +115,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
     t.bigint "transactionable_id"
     t.string "transactionable_type"
     t.datetime "updated_at", null: false
+    t.decimal "reward_multiplier", precision: 3, scale: 1, default: "1.0", null: false
     t.index ["granted_by_user_id"], name: "index_currency_transactions_on_granted_by_user_id"
     t.index ["student_id"], name: "index_currency_transactions_on_student_id"
     t.index ["transactionable_type", "transactionable_id"], name: "index_currency_transactions_on_transactionable"
@@ -180,6 +181,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
     t.string "token_digest"
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+
     t.index ["token_digest"], name: "index_login_tokens_on_token_digest", unique: true
     t.index ["user_id"], name: "index_login_tokens_on_user_id"
   end
@@ -271,6 +273,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
     t.datetime "created_at", null: false
     t.bigint "student_id", null: false
     t.datetime "updated_at", null: false
+    t.integer "base_reward", null: false
+    t.integer "points", null: false
+    t.decimal "reward_multiplier", precision: 3, scale: 1, default: "1.0", null: false
     t.index ["activity_group_category_id"], name: "idx_on_activity_group_category_id_f3aa56fe63"
     t.index ["student_id", "activity_group_category_id"], name: "index_student_activity_group_categories_unique", unique: true
     t.index ["student_id"], name: "index_students_activity_group_categories_on_student_id"

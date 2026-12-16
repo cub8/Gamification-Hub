@@ -25,6 +25,9 @@ class LedgerEntry
   def label = I18n.t("currency_transactions.kinds.#{kind}", default: kind)
   def tone  = KIND_TONES.fetch(kind, 'corr')
 
+  def multiplier  = transaction.reward_multiplier
+  def multiplied? = reward? && multiplier != 1
+
   def reward?     = kind == 'reward'
   def purchase?   = kind == 'purchase'
   def correction? = kind == 'adjustment'
