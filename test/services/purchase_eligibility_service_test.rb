@@ -101,6 +101,36 @@ total_currency: 10,)
     assert_empty result.errors
   end
 
+  test 'eligible while the purchase limit is not reached' do
+    @item.update!(purchase_limit: 2)
+    FactoryBot.create(:students_item, story_group_student: @student, item: @item)
+
+    result = PurchaseEligibilityService.new(student: @student, item: @item).call
+
+    assert result.eligible?
+  end
+
+  test 'NOT eligible once the student bought the item up to the limit' do
+    @item.update!(purchase_limit: 2)
+    2.times { FactoryBot.create(:students_item, story_group_student: @student, item: @item) }
+
+    result = PurchaseEligibilityService.new(student: @student, item: @item).call
+
+    refute result.eligible?
+    assert_equal [:limit], result.reasons.map(&:kind)
+    assert_includes result.errors, 'Osiągnięto limit zakupów tego przedmiotu (2).'
+  end
+
+  test 'the limit counts only the purchases of this student' do
+    @item.update!(purchase_limit: 1)
+    other = FactoryBot.create(:story_group_student, story_group: @story_group)
+    FactoryBot.create(:students_item, story_group_student: other, item: @item)
+
+    result = PurchaseEligibilityService.new(student: @student, item: @item).call
+
+    assert result.eligible?
+  end
+
   test 'accumulates multiple errors when multiple requirements are not met' do
     @student.update!(lives: 0)
 

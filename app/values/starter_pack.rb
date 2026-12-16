@@ -19,13 +19,17 @@ class StarterPack
                          :icon_glyph,)
   Item     = Data.define(:index, :name, :price, :didactic_description, :story_description, :icon_glyph,
                          :unlock_rank, :min_rank_for_discount, :unlock_badges, :discount_badges,
-                         :can_buy_at_0_lives,) do
-    def initialize(unlock_badges: [], **rest)
+                         :can_buy_at_0_lives, :purchase_limit,) do
+    def initialize(unlock_badges: [], purchase_limit: nil, **rest)
       super
     end
   end
   Category = Data.define(:index, :didactic_description, :story_description, :reward)
-  TemplateGroup = Data.define(:index, :name, :categories)
+  TemplateGroup = Data.define(:index, :name, :categories, :tag) do
+    def initialize(tag: nil, **rest)
+      super
+    end
+  end
 
   # Reward per category, in the order of starter_pack.categories.
   CATEGORY_REWARDS = [1, 1, 1, 2, 2, 1, 2, 1].freeze

@@ -30,6 +30,7 @@ interface Wording {
   discount_up_to: string
   seal_rank: string
   seal_badge: string
+  limit: string
   name_placeholder: string
   rules_placeholder: string
   buy: string
@@ -37,10 +38,10 @@ interface Wording {
 
 class ItemFormController extends Controller<HTMLFormElement> {
   static targets = [
-    "name", "rules", "story", "price", "zero", "unlockRank", "discountRank",
+    "name", "rules", "story", "price", "zero", "limit", "unlockRank", "discountRank",
     "unlockBadge", "discountBadge",
     "card", "frontName", "frontCost", "frontArt", "seal", "sealLabel",
-    "tagDisc", "tagLife", "frontRules", "frontFlavor",
+    "tagDisc", "tagLife", "tagLimit", "tagLimitLabel", "frontRules", "frontFlavor",
     "footAfford", "footSave", "footSealed", "buyLabel", "need", "bar", "reqList",
     "state", "sealHint",
     "reqRank", "reqBadge", "warnTemplate",
@@ -71,6 +72,7 @@ class ItemFormController extends Controller<HTMLFormElement> {
   declare readonly storyTarget: HTMLTextAreaElement
   declare readonly priceTarget: HTMLInputElement
   declare readonly zeroTarget: HTMLInputElement
+  declare readonly limitTarget: HTMLInputElement
   declare readonly unlockRankTarget: HTMLSelectElement
   declare readonly discountRankTarget: HTMLSelectElement
   declare readonly unlockBadgeTargets: HTMLElement[]
@@ -83,6 +85,8 @@ class ItemFormController extends Controller<HTMLFormElement> {
   declare readonly sealLabelTarget: HTMLElement
   declare readonly tagDiscTarget: HTMLElement
   declare readonly tagLifeTarget: HTMLElement
+  declare readonly tagLimitTarget: HTMLElement
+  declare readonly tagLimitLabelTarget: HTMLElement
   declare readonly frontRulesTarget: HTMLElement
   declare readonly frontFlavorTarget: HTMLElement
   declare readonly footAffordTarget: HTMLElement
@@ -152,6 +156,10 @@ class ItemFormController extends Controller<HTMLFormElement> {
     this.tagDiscTarget.hidden = discount === 0
     this.tagLifeTarget.hidden = !this.zeroTarget.checked
 
+    const limit = this.limit
+    this.tagLimitTarget.hidden = limit === null
+    this.tagLimitLabelTarget.textContent = limit === null ? "" : interpolate(this.t.limit, { limit })
+
     this.thumbNameTarget.textContent = name || this.t.name_placeholder
   }
 
@@ -209,6 +217,11 @@ class ItemFormController extends Controller<HTMLFormElement> {
 
     this.frontArtTarget.replaceChildren(art.cloneNode(true))
     this.thumbArtTarget.replaceChildren(art.cloneNode(true))
+  }
+
+  private get limit(): number | null {
+    const limit = parseInt(this.limitTarget.value, 10)
+    return limit >= 1 ? limit : null
   }
 
   private get price(): number {

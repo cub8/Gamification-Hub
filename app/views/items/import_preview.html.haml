@@ -16,6 +16,7 @@
       = hidden_field_tag "#{key}[story_description]", item.story_description, id: nil
       = hidden_field_tag "#{key}[icon_glyph]", item.icon_glyph, id: nil
       = hidden_field_tag "#{key}[can_buy_at_0_lives]", (item.can_buy_at_0_lives ? '1' : '0'), id: nil
+      = hidden_field_tag "#{key}[purchase_limit]", item.purchase_limit, id: nil
       = hidden_field_tag "#{key}[unlock_rank]", csv_ref_param(item.unlock_rank), id: nil
       = hidden_field_tag "#{key}[min_rank_for_discount]", csv_ref_param(item.min_rank_for_discount), id: nil
       - item.unlock_badges.each do |ref|

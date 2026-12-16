@@ -62,6 +62,7 @@ class StarterPackBuilder
         story_description:     item.story_description,
         icon_glyph:            item.icon_glyph,
         can_buy_at_0_lives:    item.can_buy_at_0_lives,
+        purchase_limit:        item.purchase_limit,
         unlock_rank:           resolve(item.unlock_rank, ranks),
         min_rank_for_discount: resolve(item.min_rank_for_discount, ranks),
         unlock_badges:         item.unlock_badges.filter_map { |ref| resolve(ref, badges) },
@@ -79,7 +80,7 @@ class StarterPackBuilder
   end
 
   def create_template(group)
-    template = story_group.activity_group_templates.new(base_name: group.name)
+    template = story_group.activity_group_templates.new(base_name: group.name, tag: group.tag)
 
     kept(:cats, group.categories).each_with_index do |category, position|
       template.categories.new(didactic_description: category.didactic_description,

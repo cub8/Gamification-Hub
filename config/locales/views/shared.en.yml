@@ -41,6 +41,10 @@ en:
       sheet_name: "Sheet name"
       template_name: "Template name"
       sheet_name_placeholder: "e.g. Lab 5 (14.10)"
+      tag: "Tag"
+      tag_placeholder: "e.g. Labs"
+      tag_hint_template: "Optional. Pick an existing tag from the list or type a new one. Sheets created from this template get this tag."
+      tag_hint_sheet: "Optional. Changing the tag affects only this sheet, not its template."
       template_name_placeholder: "e.g. Lab"
       name_example: "Lab"
       template_name_hint: "New sheets get the template name with the next number, e.g. %{example} 6."
@@ -123,6 +127,7 @@ en:
       duplicate_badge: "A badge named “%{name}” already exists in this group - importing will add another one."
       duplicate_item: "An item named “%{name}” already exists in this group - importing will add another one."
       duplicate_template: "A template named “%{name}” already exists in this group - importing will add another one."
+      template_tag_too_long: "The tag “%{tag}” of the template “%{name}” is too long (at most %{max} characters) - the tag was skipped."
       template_without_categories: "The template “%{name}” has no categories - it was skipped."
 
     csv_dropzone_field:
@@ -139,6 +144,7 @@ en:
     items_preview_rows:
       requirement: "Requires: %{requirement}"
       also_at_zero_lives: "(also at 0 lives)"
+      purchase_limit: "(purchase limit: %{limit})"
 
     templates_preview_rows:
       no_categories: "No categories."

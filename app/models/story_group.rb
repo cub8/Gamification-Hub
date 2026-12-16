@@ -21,6 +21,8 @@ class StoryGroup < ApplicationRecord
   has_many :teacher_invitations, dependent: :destroy
   has_many :activity_group_templates, dependent: :destroy
   has_many :activity_groups, dependent: :destroy
+  has_many :group_sections, -> { in_order }, dependent: :destroy
+  has_many :group_materials, through: :group_sections, source: :materials
   has_many :invites, class_name: 'StoryGroupInvite', foreign_key: 'story_group_id', dependent: :destroy
 
   has_icon_art :icon, glyphs: GroupArt::KEYS, required: false
@@ -32,6 +34,19 @@ class StoryGroup < ApplicationRecord
   validates :default_lives, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
   delegate :organization, to: :owner
+
+  def default_material_section
+    with_lock do
+      group_sections.first || group_sections.create!
+    end
+  end
+
+  def sheet_tags
+    tags = activity_group_templates.kept.where.not(tag: nil).pluck(:tag) +
+           activity_groups.kept.where.not(tag: nil).pluck(:tag)
+
+    tags.uniq(&:downcase).sort_by(&:downcase)
+  end
 
   def ranking_summary
     return I18n.t('story_groups.ranking_off') unless ranking_enabled?

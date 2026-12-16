@@ -32,25 +32,28 @@
             %small= tile.note
 
 .gh-overview-grid
-  %section.gh-panel.gh-overview-side-panel{ 'aria-labelledby': 'gh-purchases-title' }
-    %h2#gh-purchases-title.gh-h2= t('.purchases')
+  .gh-overview-column
+    %section.gh-panel.gh-overview-side-panel{ 'aria-labelledby': 'gh-purchases-title' }
+      %h2#gh-purchases-title.gh-h2= t('.purchases')
 
-    - if overview.purchases.any?
-      %ul.gh-purchase-list
-        - overview.purchases.each do |purchase|
-          %li.gh-purchase-row.gh-purchase-row--group-variant
-            = render 'layouts/item_thumb', item: purchase.item
-            %span.gh-purchase-row-main
-              %b= purchase.item&.name || t('.removed_item')
-              %span= purchase.student_name
-            %span.gh-price-badge
-              %b= purchase.price
-              = render 'layouts/currency_token', story_group: story_group, size: 16
-            %span.gh-purchase-row-time= gh_when(purchase.time)
+      - if overview.purchases.any?
+        %ul.gh-purchase-list
+          - overview.purchases.each do |purchase|
+            %li.gh-purchase-row.gh-purchase-row--group-variant
+              = render 'layouts/item_thumb', item: purchase.item
+              %span.gh-purchase-row-main
+                %b= purchase.item&.name || t('.removed_item')
+                %span= purchase.student_name
+              %span.gh-price-badge
+                %b= purchase.price
+                = render 'layouts/currency_token', story_group: story_group, size: 16
+              %span.gh-purchase-row-time= gh_when(purchase.time)
 
-      = link_to t('.all_purchases'), home_path(group: story_group.id), class: 'gh-link-button'
-    - else
-      %p.gh-explainer-note= t('.no_purchases')
+        = link_to t('.all_purchases'), home_path(group: story_group.id), class: 'gh-link-button'
+      - else
+        %p.gh-explainer-note= t('.no_purchases')
+
+    = render 'group_materials/panel', story_group: story_group, manage: policy(story_group).update?
 
   .gh-overview-column
     - if overview.attention.any?

@@ -8,7 +8,7 @@ module Csv
 
     Row = Data.define(:index, :name, :price, :didactic_description, :story_description, :icon_glyph,
                       :unlock_rank, :min_rank_for_discount, :unlock_badges, :discount_badges,
-                      :can_buy_at_0_lives,)
+                      :can_buy_at_0_lives, :purchase_limit,)
 
     RANK_LABEL = /\A(.+) \((-?\d+)\)\z/
 
@@ -47,7 +47,19 @@ module Csv
         min_rank_for_discount: resolve_rank(column(row, :min_rank_for_discount), name),
         unlock_badges:         resolve_badges(column(row, :unlock_badges), name),
         discount_badges:       resolve_badges(column(row, :discount_badges), name),
+        purchase_limit:        resolve_purchase_limit(column(row, :purchase_limit), name),
       )
+    end
+
+    def resolve_purchase_limit(value, item_name)
+      return if value.blank?
+
+      limit = Item.purchase_limit_from(value)
+      return limit if limit
+
+      warnings << I18n.t('items.csv_import.purchase_limit_invalid',
+                         value: value, item: item_name, max: Item::MAX_PURCHASE_LIMIT,)
+      nil
     end
 
     def boolean(value)

@@ -11,7 +11,7 @@ module Csv
       ranks = parse(RanksImport, :ranks)
       badges = parse(BadgesImport, :badges)
       items, warnings = items_file ? parse_items(ranks, badges) : [[], []]
-      templates, template_warnings = split_empty_templates(parse(TemplatesImport, :templates))
+      templates, template_warnings = parse_templates
 
       preset = GroupPreset.new(ranks: ranks, badges: badges, items: items, templates: templates,
                                warnings: warnings + template_warnings,)
@@ -27,6 +27,15 @@ module Csv
       rows = importer.call
 
       [rows, importer.warnings]
+    end
+
+    def parse_templates
+      return [[], []] unless @files[:templates]
+
+      importer = TemplatesImport.new(file: @files[:templates])
+      usable, skipped_warnings = split_empty_templates(importer.call)
+
+      [usable, importer.warnings + skipped_warnings]
     end
 
     def parse(klass, key)

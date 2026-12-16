@@ -113,6 +113,22 @@
             %b#gh-item-zero-label= t('.zero_lives')
             %span.gh-field-hint= t('.zero_lives_hint')
 
+        .gh-form-field
+          = f.label :purchase_limit, t('.purchase_limit')
+          .gh-price-field-row
+            .gh-text-input.gh-text-input--numeric{ class: ('gh-text-input--invalid' if error.call(:purchase_limit)) }
+              = f.number_field :purchase_limit, min: 1, step: 1,
+                placeholder: t('.purchase_limit_placeholder'),
+                data: { item_form_target: 'limit', action: 'input->item-form#refresh' },
+                'aria-invalid': (error.call(:purchase_limit) ? 'true' : nil),
+                'aria-describedby': 'gh-item-limit-hint'
+          %p.gh-field-hint#gh-item-limit-hint= t('.purchase_limit_hint')
+
+        - if error.call(:purchase_limit)
+          %p.gh-field-error#gh-item-limit-error{ role: 'alert' }
+            %i.fa-solid.fa-triangle-exclamation{ 'aria-hidden': 'true' }
+            %span= error.call(:purchase_limit)
+
       .gh-form-section
         %h2.gh-h3= t('.who_section')
         %p.gh-field-hint= t('.who_hint')

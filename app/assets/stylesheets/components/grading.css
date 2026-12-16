@@ -1,11 +1,9 @@
 @layer components {
 
-  @media (width > theme(--breakpoint-mobile)) {
-    .gh-main-content:has(.gh-grading-screen) {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
+  .gh-main-content:has(.gh-grading-screen) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
 
   .gh-grading-screen {
@@ -430,43 +428,176 @@
     color: var(--gh-spend);
   }
 
-  .gh-grading-mobile-fallback {
-    display: none;
-  }
-
-  .gh-grading-mobile-panel {
-    padding: 24px 20px;
-  }
-
-  .gh-grading-mobile-icon {
-    --gh-c: 12px;
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    margin-bottom: 14px;
-    background: var(--gh-card-2);
-  }
-
-  .gh-grading-mobile-icon i {
-    font-size: 26px;
-  }
-
-  .gh-grading-mobile-panel p {
-    margin-top: 10px;
-  }
-
-  .gh-grading-mobile-panel .gh-btn {
-    margin-top: 18px;
-  }
-
   @media (width <= theme(--breakpoint-mobile)) {
-    .gh-grading-screen {
+    .gh-main-content:has(.gh-grading-screen) {
+      padding: 8px 6px 8px;
+    }
+
+    .gh-grading-screen,
+    .gh-grading-form {
+      gap: 8px;
+    }
+
+    .gh-grading-screen .gh-back-link {
       display: none;
     }
 
-    .gh-grading-mobile-fallback {
+    .gh-grading-head {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      padding: 8px 12px 10px;
+    }
+
+    .gh-grading-head .gh-h1 {
+      overflow: hidden;
+      font-size: 18px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .gh-grading-head .gh-search-input {
+      min-height: 40px;
+    }
+
+    .gh-grading-head .gh-lead,
+    .gh-grading-head .gh-breadcrumbs,
+    .gh-cell-legend {
+      display: none;
+    }
+
+    .gh-grading-head-actions {
+      align-items: stretch;
+    }
+
+    .gh-grading-board-scroll {
+      margin: 0;
+      overscroll-behavior: contain;
+    }
+
+    .gh-grading-table th,
+    .gh-grading-table td {
+      padding: 4px 2px;
+    }
+
+    .gh-grading-table thead th {
+      padding: 8px 2px 6px;
+    }
+
+    .gh-grading-table .gh-grading-th-student,
+    .gh-grading-table .gh-grading-td-student {
+      min-width: 96px;
+      max-width: 96px;
+      padding-left: 8px;
+    }
+
+    .gh-grading-td-student {
+      white-space: normal;
+    }
+
+    .gh-grading-td-student>span {
+      font-size: 12.5px;
+      line-height: 1.2;
+    }
+
+    .gh-grading-td-student .gh-avatar {
+      display: none;
+    }
+
+    .gh-grading-column-head {
+      width: 64px;
+      gap: 4px;
+    }
+
+    .gh-grading-column-head .gh-price-badge {
+      padding: 2px 6px;
+    }
+
+    .gh-grading-column-name {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      min-height: 0;
+      font-size: 11px;
+      text-align: center;
+      overflow-wrap: anywhere;
+      cursor: default;
+    }
+
+    .gh-grading-column-select-all {
+      min-width: 44px;
+      min-height: 30px;
+      justify-content: center;
+      padding: 4px 8px;
+    }
+
+    .gh-grading-column-select-all-label {
+      display: none;
+    }
+
+    .gh-grading-column-select-all i {
+      font-size: 15px;
+    }
+
+    .gh-grading-cell {
+      width: 46px;
+      height: 40px;
+    }
+
+    .gh-grading-cell i {
+      font-size: 17px;
+    }
+
+    .gh-grading-table .gh-grading-th-total,
+    .gh-grading-table .gh-grading-td-total {
+      min-width: 50px;
+      padding-right: 8px;
+    }
+
+    .gh-grading-total-pending {
       display: block;
+      margin-left: 0;
+      font-size: 12px;
+    }
+
+    .gh-action-bar {
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 12px;
+    }
+
+    .gh-action-bar-text {
+      flex: 1 1 100%;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    .gh-action-bar-text [data-grading-target="barEmpty"] {
+      display: none;
+    }
+
+    .gh-action-bar-buttons {
+      flex: 1 1 100%;
+      min-width: 0;
+      gap: 8px;
+    }
+
+    .gh-action-bar-buttons .gh-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 44px;
+      padding-inline: 8px;
+      font-size: 14px;
+    }
+
+    .gh-review-list li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .gh-review-row-chips {
+      grid-column: 1 / -1;
+      grid-row: 2;
     }
   }
 }

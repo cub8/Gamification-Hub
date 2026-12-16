@@ -1,0 +1,56 @@
+en:
+  group_sections:
+    default_heading: "Materials"
+
+  group_materials:
+    flash:
+      created: "Added the file “%{name}”."
+      destroyed: "Removed the file “%{name}”."
+
+    errors:
+      too_big: "The file is too large. The maximum size is %{max} MB."
+
+    panel:
+      title: "Materials"
+      add: "Add file"
+      empty: "There are no files here yet. Add an instruction sheet or other materials for the group."
+      all: "All materials (%{count})"
+
+    row:
+      download: "Download"
+      download_label: "Download file: %{name}"
+      remove: "Remove"
+      remove_label: "Remove file: %{name}"
+
+    index:
+      title: "Materials"
+      lead_teacher: "Files for the group, e.g. instructions. The newest are on top."
+      lead_student: "Files shared by your teacher. The newest are on top."
+      empty_title: "No materials yet"
+      empty_body: "Files will show up here once your teacher adds them."
+
+    new:
+      page_title: "Add file"
+
+    confirm_destroy:
+      page_title: "Removing file %{name}"
+      title: "Remove the file “%{name}”?"
+      body: "The file will disappear from the group and can no longer be downloaded. This cannot be undone."
+      remove: "Remove file"
+
+    form:
+      title: "Add file"
+      hint: "Everyone in the group will see the file. Maximum size: %{max} MB."
+      file_label: "Choose a file"
+      file_hint: "PDF, Office and OpenDocument files, TXT, CSV, ZIP or an image, up to %{max} MB."
+      add: "Add file"
+
+  activerecord:
+    errors:
+      models:
+        group_material:
+          attributes:
+            file:
+              blank: "Choose a file."
+              too_big: "The file is too large. The maximum size is %{max} MB."
+              type: "This file type is not supported. Add a PDF, an Office or OpenDocument file, TXT, CSV, ZIP or an image."

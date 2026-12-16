@@ -42,6 +42,10 @@ Rails.application.routes.draw do
         post :confirm_import
       end
     end
+    resources :group_materials, only: %i[index new create destroy] do
+      get :confirm_destroy, on: :member
+      resource :download, only: :show, controller: 'group_material_downloads'
+    end
     resources :activity_groups, except: :show do
       get :confirm_destroy, on: :member
       resource :students_activity_group_categories, only: %i[edit update]

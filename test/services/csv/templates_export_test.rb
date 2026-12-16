@@ -21,7 +21,7 @@ module Csv
 
       rows = CSV.parse(TemplatesExport.new(story_group: @story_group).call, headers: true)
 
-      assert_equal %w[nr_szablonu szablon pozycja opis_dydaktyczny opis_fabularny nagroda], rows.headers
+      assert_equal %w[nr_szablonu szablon pozycja opis_dydaktyczny opis_fabularny nagroda tag], rows.headers
       assert_equal 3, rows.size
       assert_equal(%w[1 1 2], rows.map { |row| row['nr_szablonu'] })
       assert_equal(%w[Laboratoria Laboratoria Wykłady], rows.map { |row| row['szablon'] })
@@ -45,6 +45,26 @@ module Csv
       rows = CSV.parse(TemplatesExport.new(story_group: @story_group).call, headers: true)
 
       assert_empty rows
+    end
+
+    test 'writes the tag of a template on each of its rows, empty when there is none' do
+      tagged = FactoryBot.create(:activity_group_template, story_group: @story_group, base_name: 'Lab', tag: 'Labs')
+      FactoryBot.create(:activity_group_template_category, activity_group_template: tagged, position: 0)
+      FactoryBot.create(:activity_group_template_category, activity_group_template: tagged, position: 1)
+      untagged = FactoryBot.create(:activity_group_template, story_group: @story_group, base_name: 'Wyk')
+      FactoryBot.create(:activity_group_template_category, activity_group_template: untagged, position: 0)
+
+      rows = CSV.parse(TemplatesExport.new(story_group: @story_group).call, headers: true)
+
+      assert_equal(['Labs', 'Labs', nil], rows.map { |row| row['tag'] })
+    end
+
+    test 'writes the tag for a template without categories too' do
+      FactoryBot.create(:activity_group_template, story_group: @story_group, base_name: 'Pusty', tag: 'Labs')
+
+      rows = CSV.parse(TemplatesExport.new(story_group: @story_group).call, headers: true)
+
+      assert_equal 'Labs', rows.first['tag']
     end
   end
 end

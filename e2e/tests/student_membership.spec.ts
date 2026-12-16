@@ -10,7 +10,7 @@ test("a student sees the group from their side", async({ page }) => {
   await expect(page.getByRole("region", { name: "Grupa Klasa 3B" })).toContainText("Jesteś uczestnikiem")
   const sections = page.getByRole("navigation", { name: "Sekcje grupy" }).getByRole("link")
   await expect(sections).toHaveText(["Przegląd", "Sklep", "Moje przedmioty", "Arkusze ocen", "Rangi", "Odznaki",
-    "Historia waluty", "Ranking", "Ustawienia w grupie"])
+    "Materiały", "Historia waluty", "Ranking", "Ustawienia w grupie"])
   await expect(page.getByRole("link", { name: "Masz 50 do wydania, pokaż historię waluty" })).toBeVisible()
 })
 

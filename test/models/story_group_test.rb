@@ -24,4 +24,26 @@ class StoryGroupTest < ActiveSupport::TestCase
 
     assert_not Notification.exists?(notification.id)
   end
+
+  test 'sheet_tags lists distinct tags of templates and sheets, ignoring case and deleted records' do
+    group = FactoryBot.create(:story_group)
+    FactoryBot.create(:activity_group_template, story_group: group, tag: 'Tests')
+    FactoryBot.create(:activity_group, story_group: group, tag: 'Labs')
+    FactoryBot.create(:activity_group, story_group: group, tag: 'tests')
+    FactoryBot.create(:activity_group, story_group: group, tag: 'Gone').soft_delete!
+    FactoryBot.create(:activity_group, story_group: group)
+
+    assert_equal %w[Labs Tests], group.sheet_tags
+  end
+
+  test 'default_material_section creates one section without a stored heading and reuses it' do
+    group = FactoryBot.create(:story_group)
+
+    section = group.default_material_section
+
+    assert_nil section.heading
+    assert_equal I18n.t('group_sections.default_heading'), section.display_heading
+    assert_equal section, group.default_material_section
+    assert_equal 1, group.group_sections.count
+  end
 end

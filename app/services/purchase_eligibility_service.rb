@@ -27,11 +27,21 @@ class PurchaseEligibilityService
     check_lives!
     check_rank!
     check_badges!
+    check_limit!
 
     Result.new(@errors, @reasons)
   end
 
   private
+
+  def check_limit!
+    limit = @item.purchase_limit
+    return if limit.nil?
+    return if @student.students_items.where(item_id: @item.id).count < limit
+
+    @errors << I18n.t('shop.errors.limit_reached', limit: limit)
+    @reasons << Reason.new(:limit, nil)
+  end
 
   def check_lives!
     return unless @student.lives == 0 && !@item.can_buy_at_0_lives

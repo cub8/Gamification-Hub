@@ -50,6 +50,7 @@ module Csv
           story_description:     row[:story_description].presence,
           icon_glyph:            row[:icon_glyph],
           can_buy_at_0_lives:    row[:can_buy_at_0_lives] == '1',
+          purchase_limit:        Item.purchase_limit_from(row[:purchase_limit]),
           unlock_rank:           resolve_rank(row[:unlock_rank]),
           min_rank_for_discount: resolve_rank(row[:min_rank_for_discount]),
           unlock_badges:         resolve_badges(row[:unlock_badges]),
@@ -60,7 +61,8 @@ module Csv
 
     def templates
       rows_for(:templates).map do |index, template|
-        TemplatesImport::Template.new(index: index.to_i, name: template[:name], categories: categories_for(template))
+        TemplatesImport::Template.new(index: index.to_i, name: template[:name], categories: categories_for(template),
+                                      tag: template[:tag].presence,)
       end
     end
 

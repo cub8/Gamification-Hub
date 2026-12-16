@@ -35,6 +35,18 @@ module Csv
       assert_equal AWKWARD, row.story_description
     end
 
+    test 'the purchase limit survives an export and import round trip' do
+      FactoryBot.create(:item, story_group: @story_group, name: 'Z limitem', purchase_limit: 4)
+      FactoryBot.create(:item, story_group: @story_group, name: 'Bez limitu', purchase_limit: nil)
+
+      rows = ItemsImport.new(file: StringIO.new(ItemsExport.new(story_group: @story_group).call)).call
+
+      limited, unlimited = rows.partition { |row| row.name == 'Z limitem' }
+
+      assert_equal 4, limited.first.purchase_limit
+      assert_nil unlimited.first.purchase_limit
+    end
+
     test 'every badge on an item is recovered, including names with commas, quotes and spaces around them' do
       names  = ['Zuch', 'Zuch, Wielki', 'Asceta "Pro"', 'Poziom: 2', "Rycerz's", 'A / B']
       badges = names.map { |name| FactoryBot.create(:badge, story_group: @story_group, name: name) }
@@ -64,8 +76,8 @@ module Csv
       zuch = FactoryBot.create(:badge, story_group: @story_group, name: 'Zuch')
       asceta = FactoryBot.create(:badge, story_group: @story_group, name: 'Asceta')
       file = StringIO.new(<<~CSV)
-        nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-        Tarcza,Opis,,42,nie,shield,,,"Zuch ; ;Asceta;",
+        nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki,limit_zakupów
+        Tarcza,Opis,,42,nie,shield,,,"Zuch ; ;Asceta;",,
       CSV
 
       row = ItemsImport.new(file: file, story_group: @story_group).call.first
@@ -80,8 +92,8 @@ module Csv
       removed.soft_delete!
 
       file = StringIO.new(<<~CSV)
-        nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-        Tarcza,Opis,,42,nie,shield,,,Zuch;Asceta,
+        nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki,limit_zakupów
+        Tarcza,Opis,,42,nie,shield,,,Zuch;Asceta,,
       CSV
       importer = ItemsImport.new(file: file, story_group: @story_group)
       row = importer.call.first
@@ -111,6 +123,16 @@ module Csv
 
       assert_equal 'Zuch', row.name
       assert_equal 'Raz, dwa', row.didactic_description
+    end
+
+    test 'the tag of a template survives an export and import' do
+      template = FactoryBot.create(:activity_group_template, story_group: @story_group, base_name: 'Lab',
+                                                             tag: '=Labs, "big"',)
+      FactoryBot.create(:activity_group_template_category, activity_group_template: template)
+
+      csv = TemplatesExport.new(story_group: @story_group).call
+
+      assert_equal '=Labs, "big"', TemplatesImport.new(file: StringIO.new(csv)).call.first.tag
     end
   end
 end

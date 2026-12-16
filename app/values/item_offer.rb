@@ -9,8 +9,9 @@ class ItemOffer
     def preview(card) = new(card: card, unmet: card.requirements)
   end
 
-  def initialize(card:, price: nil, discount: nil, unmet: [], student: nil)
+  def initialize(card:, price: nil, discount: nil, unmet: [], student: nil, bought: nil)
     @card     = card
+    @bought   = bought
     @price    = price
     @discount = discount
     @unmet    = unmet
@@ -28,6 +29,14 @@ class ItemOffer
   def discounted? = price < list_price
 
   def zero_lives? = card.zero_lives?
+
+  def limit_label
+    limit = item.purchase_limit
+    return if limit.nil?
+    return I18n.t('items.labels.limit', limit: limit) if @bought.nil?
+
+    I18n.t('items.labels.bought_of_limit', bought: @bought, limit: limit)
+  end
 
   def seal_label = seal_label_for(unmet.first)
 

@@ -120,6 +120,7 @@ class ActivityGroupsController < ApplicationController
     permitted = params.expect(
       activity_group: [
         :name,
+        :tag,
         {
           activity_group_categories_attributes: [%i[
             id story_description didactic_description reward position hidden _destroy

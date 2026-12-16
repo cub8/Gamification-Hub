@@ -20,8 +20,8 @@ module Csv
 
     def items_file
       StringIO.new(<<~CSV)
-        nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-        Tarcza,Opis,,42,nie,shield,Złoto (500),,Zuch,
+        nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki,limit_zakupów
+        Tarcza,Opis,,42,nie,shield,Złoto (500),,Zuch,,
       CSV
     end
 
@@ -50,8 +50,8 @@ module Csv
 
     test 'collects unresolved item rank/badge references as preset warnings instead of raising' do
       file = StringIO.new(<<~CSV)
-        nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-        Tarcza,Opis,,42,nie,shield,Widmo (999),,,
+        nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki,limit_zakupów
+        Tarcza,Opis,,42,nie,shield,Widmo (999),,,,
       CSV
 
       preset = GroupPresetParser.new({ items: file }).call
@@ -120,6 +120,19 @@ module Csv
       preset = GroupPresetParser.new({ templates: file }).call
 
       assert_equal ['Pełny'], preset.templates.map(&:name)
+      assert_equal 1, preset.warnings.size
+    end
+
+    test 'collects the warning about a too long template tag' do
+      file = StringIO.new(<<~CSV)
+        nr_szablonu,szablon,pozycja,opis_dydaktyczny,opis_fabularny,nagroda,tag
+        1,Lab,0,Quiz,,3,#{'a' * 41}
+      CSV
+
+      preset = GroupPresetParser.new({ templates: file }).call
+
+      assert_equal 1, preset.templates.size
+      assert_nil preset.templates.first.tag
       assert_equal 1, preset.warnings.size
     end
   end

@@ -70,7 +70,7 @@
                                                            data: { action:               'grading#toggleColumn',
                                                                    grading_column_param: category.id, },}
                         %i.fa-solid.fa-check-double{ 'aria-hidden': 'true' }
-                        = t('.everyone')
+                        %span.gh-grading-column-select-all-label= t('.everyone')
                 %th.gh-grading-th-total{ scope: 'col' }= t('.total')
 
             %tbody
@@ -155,13 +155,3 @@
       %p.gh-lead= t('.no_students_body')
       .gh-button-row
         = link_to t('.invites'), story_group_invites_path(@story_group), class: 'gh-btn'
-
-.gh-grading-mobile-fallback
-  %section.gh-panel.gh-grading-mobile-panel
-    .gh-grading-mobile-icon.gh-octagon-clip
-      %i.fa-solid.fa-desktop{ 'aria-hidden': 'true' }
-    %h1.gh-h2= @activity_group.name
-    %p.gh-lead= t('.mobile_body', categories: t('.mobile_categories', count: categories.size),
-                                  students:   t('.mobile_students', count: students.size),)
-    %p.gh-small= t('.mobile_hint')
-    = link_to t('.back_home'), root_path, class: 'gh-btn gh-btn--secondary'

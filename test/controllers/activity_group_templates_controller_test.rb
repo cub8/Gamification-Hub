@@ -137,6 +137,7 @@ class ActivityGroupTemplatesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select 'input[name="setup[templates][0][name]"][value="Laboratoria"]'
+    assert_select 'input[name="setup[templates][0][tag]"]'
   end
 
   test 'import shows an inline error for an unparseable file instead of redirecting' do
@@ -157,6 +158,7 @@ class ActivityGroupTemplatesControllerTest < ActionDispatch::IntegrationTest
                templates: {
                  '0' => {
                    name:       'Laboratoria',
+                   tag:        'Labs',
                    categories: {
                      '0' => { didactic_description: 'Obecność', reward: '5' },
                      '1' => { didactic_description: 'Zadanie', reward: '10' },
@@ -169,5 +171,19 @@ class ActivityGroupTemplatesControllerTest < ActionDispatch::IntegrationTest
 
     assert_turbo_redirected_to story_group_activity_groups_url(@story_group)
     assert_equal 2, ActivityGroupTemplate.order(:id).last.categories.count
+    assert_equal 'Labs', ActivityGroupTemplate.order(:id).last.tag
+  end
+
+  test 'should save the tag of a new template' do
+    post story_group_activity_group_templates_url(@story_group),
+         params: {
+           activity_group_template: {
+             base_name:             'Homework',
+             tag:                   ' Homework  tasks ',
+             categories_attributes: [{ didactic_description: 'Task 1', reward: 10, position: 0 }],
+           },
+         }
+
+    assert_equal 'Homework tasks', ActivityGroupTemplate.find_by!(base_name: 'Homework').tag
   end
 end

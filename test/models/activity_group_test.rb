@@ -99,4 +99,38 @@ class ActivityGroupTest < ActiveSupport::TestCase
     assert_empty ActivityGroup.kept.where(id: sheet.id)
     assert_includes ActivityGroup.deleted, sheet
   end
+
+  test 'tag is squished and blank becomes nil' do
+    sheet = FactoryBot.create(:activity_group, tag: '  Big   labs ')
+
+    assert_equal 'Big labs', sheet.tag
+
+    sheet.update!(tag: '   ')
+
+    assert_nil sheet.tag
+  end
+
+  test 'tag reuses the spelling of an existing tag in the same group' do
+    group = FactoryBot.create(:story_group)
+    FactoryBot.create(:activity_group, story_group: group, tag: 'Labs')
+
+    other = FactoryBot.create(:activity_group, story_group: group, tag: 'lABS')
+
+    assert_equal 'Labs', other.tag
+  end
+
+  test 'tag does not borrow spelling from another group' do
+    FactoryBot.create(:activity_group, tag: 'Labs')
+
+    other = FactoryBot.create(:activity_group, tag: 'labs')
+
+    assert_equal 'labs', other.tag
+  end
+
+  test 'tag longer than the limit is invalid' do
+    sheet = FactoryBot.build(:activity_group, tag: 'a' * (SheetTaggable::MAX_TAG_LENGTH + 1))
+
+    assert_not sheet.valid?
+    assert_predicate sheet.errors[:tag], :any?
+  end
 end

@@ -7,6 +7,7 @@ en:
       didactic_description: "didactic_description"
       story_description: "story_description"
       reward: "reward"
+      tag: "tag"
 
     flash:
       created: "Created the template “%{name}”."
@@ -46,6 +47,8 @@ en:
       models:
         activity_group_template:
           attributes:
+            tag:
+              too_long: "The tag can be at most %{count} characters long."
             base_name:
               blank: "Enter the template name."
             base:

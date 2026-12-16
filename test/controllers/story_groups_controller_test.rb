@@ -62,10 +62,26 @@ class StoryGroupsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to created_story_group_url(StoryGroup.last)
   end
 
+  test 'creates the group with a template tagged from the uploaded CSV' do
+    file = StringIO.new(<<~CSV)
+      nr_szablonu,szablon,pozycja,opis_dydaktyczny,opis_fabularny,nagroda,tag
+      1,Laboratoria,0,Obecność,,5,Labs
+    CSV
+    upload = Rack::Test::UploadedFile.new(file, 'text/csv', original_filename: 'templates.csv')
+
+    post story_groups_url,
+         params: {
+           story_group: { currency_name: 'Grosze', description: '', name: 'Zakon tagów' },
+           setup:       { path: 'csv', csv: { templates: upload } },
+         }
+
+    assert_equal ['Labs'], StoryGroup.last.activity_group_templates.map(&:tag)
+  end
+
   test 'creates the group when an item references a rank that was never uploaded, matching the preview' do
     file = StringIO.new(<<~CSV)
-      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-      Tarcza,Opis,,42,nie,shield,Widmo (999),,,
+      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki,limit_zakupów
+      Tarcza,Opis,,42,nie,shield,Widmo (999),,,,
     CSV
     upload = Rack::Test::UploadedFile.new(file, 'text/csv', original_filename: 'items.csv')
 
@@ -161,8 +177,8 @@ class StoryGroupsControllerTest < ActionDispatch::IntegrationTest
 
   test 'csv_preset_preview shows an unresolved item reference as a warning, not an error' do
     file = StringIO.new(<<~CSV)
-      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-      Tarcza,Opis,,42,nie,shield,Widmo (999),,,
+      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki,limit_zakupów
+      Tarcza,Opis,,42,nie,shield,Widmo (999),,,,
     CSV
     upload = Rack::Test::UploadedFile.new(file, 'text/csv', original_filename: 'items.csv')
 
@@ -184,8 +200,8 @@ class StoryGroupsControllerTest < ActionDispatch::IntegrationTest
       Złoto,500,15,chev2
     CSV
     items_file = StringIO.new(<<~CSV)
-      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki
-      Tarcza,Opis,,42,nie,shield,Złoto (500),,,
+      nazwa,opis_dydaktyczny,opis_fabularny,cena,można_kupić_przy_0_życiach,ikona,ranga_odblokowująca,ranga_minimalna_dla_zniżki,odznaki_odblokowujące,odznaki_dla_zniżki,limit_zakupów
+      Tarcza,Opis,,42,nie,shield,Złoto (500),,,,
     CSV
 
     assert_no_difference('StoryGroup.count') do

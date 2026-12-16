@@ -9,7 +9,7 @@
       .gh-card-art
         = render 'items/art', item: item
 
-      - if card.requires? || card.discounts? || card.zero_lives?
+      - if card.requires? || card.discounts? || card.zero_lives? || item.purchase_limit
         .gh-card-tags
           - card.lock_labels.each do |label|
             %span.gh-tag.gh-tag--locked
@@ -21,6 +21,10 @@
             %span.gh-tag.gh-tag--no-lives
               %i.fa-solid.fa-heart{ 'aria-hidden': 'true' }
               = t('.zero_lives')
+          - if item.purchase_limit
+            %span.gh-tag.gh-tag--limit
+              %i.fa-solid.fa-cart-shopping{ 'aria-hidden': 'true' }
+              = t('items.labels.limit', limit: item.purchase_limit)
 
       %p.gh-rule-text= item.didactic_description
       - if item.story_description.present?

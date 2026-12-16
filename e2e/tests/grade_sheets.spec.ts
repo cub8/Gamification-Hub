@@ -209,3 +209,33 @@ test.describe("grading", () => {
     await expect(page.getByRole("rowheader", { name: "Jan Nowak" })).toBeHidden()
   })
 })
+
+test.describe("grading on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  test.beforeEach(async({ page }) => {
+    await createSheet(page)
+    await sheetRow(page, "Zajęcia 1").getByRole("link", { name: "Oceń" }).click()
+    await expect(page.getByRole("heading", { name: "Zajęcia 1", level: 1 })).toBeVisible()
+  })
+
+  test("awards marked categories without leaving the viewport", async({ page }) => {
+    const review = page.getByRole("button", { name: "Przejrzyj i przyznaj" })
+
+    await expect(page.getByRole("table")).toBeVisible()
+    await cell(page, "Jan Nowak", "Obecność").getByRole("checkbox").click({ force: true })
+    await expect(review).toBeInViewport()
+    await review.click()
+
+    await page.getByRole("dialog").getByRole("button", { name: /^Przyznaj/ }).click()
+
+    await expect(cell(page, "Jan Nowak", "Obecność").getByRole("img", { name: "Jan Nowak, Obecność: przyznane" }))
+      .toBeVisible()
+  })
+
+  test("filters students by name", async({ page }) => {
+    await page.getByRole("searchbox", { name: "Szukaj studenta" }).fill("Ola")
+    await expect(page.getByRole("rowheader", { name: "Ola Zielińska" })).toBeVisible()
+    await expect(page.getByRole("rowheader", { name: "Jan Nowak" })).toBeHidden()
+  })
+})

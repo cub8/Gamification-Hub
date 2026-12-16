@@ -1,0 +1,31 @@
+- file_error = @material.errors[:file].first
+- max_mb     = GroupMaterial::MAX_FILE_SIZE / 1.megabyte
+- accept     = GroupMaterial::ACCEPTED_EXTENSIONS.map { |extension| ".#{extension}" }.join(',')
+- form_data  = { controller: 'material-form', turbo_frame: (@in_modal ? 'modal' : nil),
+                 material_form_max_value: GroupMaterial::MAX_FILE_SIZE,
+                 material_form_message_value: t('group_materials.errors.too_big', max: max_mb) }
+- drop_data  = { material_form_target: 'input', action: 'change->file-dropzone#show change->material-form#check' }
+
+= form_with model: @material, url: story_group_group_materials_path(@story_group), scope: :group_material,
+            multipart: true, data: form_data do |f|
+  %h2#gh-material-title.gh-h2= t('.title')
+  %p= t('.hint', max: max_mb)
+
+  = f.hidden_field :group_section_id
+  = hidden_field_tag :return_to, @return_to, id: nil if @return_to
+
+  .gh-form-field
+    = render 'shared/csv_dropzone_field', name: 'group_material[file]', label: t('.file_label'),
+             hint: t('.file_hint', max: max_mb), accept: accept, field_data: drop_data
+    %p.gh-field-error{ role: 'alert', hidden: file_error.blank?, data: { material_form_target: 'error' } }
+      %i.fa-solid.fa-triangle-exclamation{ 'aria-hidden': 'true' }
+      %span{ data: { material_form_target: 'message' } }= file_error
+
+  .gh-dialog-button-row
+    - if @in_modal
+      %button.gh-btn.gh-btn--secondary{ type: 'button', data: { action: 'dialog#close' } }= t('shared.actions.cancel')
+    - else
+      = link_to t('shared.actions.cancel'), story_group_path(@story_group), class: 'gh-btn gh-btn--secondary'
+    %button.gh-btn{ type: 'submit', data: { material_form_target: 'submit' } }
+      %i.fa-solid.fa-upload{ 'aria-hidden': 'true' }
+      = t('.add')

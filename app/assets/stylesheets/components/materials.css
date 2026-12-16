@@ -1,0 +1,66 @@
+@layer components {
+  .gh-materials-panel {
+    margin-top: 22px;
+    padding: 20px 22px 14px;
+  }
+
+  .gh-materials-panel .gh-explainer-note {
+    margin: 12px 0 0;
+  }
+
+  .gh-overview-column>.gh-materials-panel {
+    margin-top: 0;
+  }
+
+  .gh-group-overview-grid>.gh-materials-panel {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+
+  .gh-materials-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .gh-material-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+  }
+
+  .gh-material-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 4px;
+    border-top: 1px solid var(--gh-line);
+  }
+
+  .gh-material-row:last-child {
+    padding-bottom: 8px;
+  }
+
+  .gh-material-icon {
+    flex: none;
+    width: 28px;
+    text-align: center;
+    font-size: 22px;
+    color: var(--gh-ink-2);
+  }
+
+  .gh-material-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gh-material-link {
+    font: 650 16px/1.3 var(--gh-f-ui);
+    overflow-wrap: anywhere;
+  }
+}

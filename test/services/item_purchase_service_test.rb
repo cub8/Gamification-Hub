@@ -37,6 +37,18 @@ class ItemPurchaseServiceTest < ActiveSupport::TestCase
     assert_equal 0, @student.students_items.last.discount_applied
   end
 
+  test 'failed purchase - purchase limit reached' do
+    @item.update!(purchase_limit: 1)
+    assert ItemPurchaseService.new(student: @student, item: @item).call.success?
+
+    assert_no_difference ['StudentsItem.count', 'CurrencyTransaction.count'] do
+      result = ItemPurchaseService.new(student: @student, item: @item).call
+
+      refute result.success?
+      assert_includes result.errors, 'Osiągnięto limit zakupów tego przedmiotu (1).'
+    end
+  end
+
   test 'failed purchase - not enough currency' do
     @student.update!(current_currency: 10)
     assert_operator @student.current_currency, :<, @item.price

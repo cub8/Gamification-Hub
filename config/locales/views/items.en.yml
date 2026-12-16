@@ -11,6 +11,7 @@ en:
       min_rank_for_discount: "min_rank_for_discount"
       unlock_badges: "unlock_badges"
       discount_badges: "discount_badges"
+      purchase_limit: "purchase_limit"
     csv_values:
       "yes": "yes"
       "no": "no"
@@ -72,6 +73,10 @@ en:
       requires_rank: "Requires the rank"
       requires_badge: "Requires the badge"
       requires_life: "You have 0 lives. Get a life back first."
+      seal_limit: "Purchase limit reached"
+      requires_limit: "You have already bought the maximum number of this item."
+      limit: "Limit: %{limit}"
+      bought_of_limit: "Bought %{bought}/%{limit}"
 
     index:
       title: "Items"
@@ -100,6 +105,7 @@ en:
       rank_format_unrecognized: "Couldn't recognize the rank format “%{label}” for the item “%{item}” - this requirement was skipped."
       rank_not_found: "Couldn't find the rank “%{label}” for the item “%{item}” - this requirement was skipped."
       badge_not_found: "Couldn't find the badge “%{name}” for the item “%{item}” - this requirement was skipped."
+      purchase_limit_invalid: "Invalid purchase limit “%{value}” for the item “%{item}” - the limit was skipped (a whole number from 1 to %{max} is allowed)."
 
     edit:
       page_title: "Edit item - %{name}"
@@ -148,6 +154,9 @@ en:
       price: "Price"
       zero_lives: "Can be bought at 0 lives"
       zero_lives_hint: "Useful for items that restore a life."
+      purchase_limit: "Purchase limit per student"
+      purchase_limit_placeholder: "∞"
+      purchase_limit_hint: "How many times one student can buy this item. Leave empty for no limit."
       who_section: "Who can buy it"
       who_hint: "Without requirements the item is available to everyone."
       who: "Can be bought by"
@@ -185,3 +194,8 @@ en:
               blank: "Describe what the item gives the student."
             price:
               too_low: "The price must be at least 1."
+            purchase_limit:
+              greater_than_or_equal_to: "The limit must be at least 1."
+              less_than_or_equal_to: "The limit cannot exceed 1000."
+              not_a_number: "The limit must be a whole number."
+              not_an_integer: "The limit must be a whole number."

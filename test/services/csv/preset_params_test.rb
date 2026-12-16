@@ -15,6 +15,7 @@ module Csv
         templates: {
           '0' => {
             name:       'Laboratoria',
+            tag:        'Labs',
             categories: { '0' => { didactic_description: 'Obecność', reward: '5' } },
           },
         },
@@ -25,6 +26,7 @@ module Csv
       assert_equal 'Złoto', preset.ranks.first.name
       assert_equal 'Zuch', preset.badges.first.name
       assert_equal 'Laboratoria', preset.templates.first.name
+      assert_equal 'Labs', preset.templates.first.tag
       assert_equal 'Obecność', preset.templates.first.categories.first.didactic_description
     end
 
