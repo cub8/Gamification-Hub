@@ -12,8 +12,10 @@
 # Expected credentials:
 #   usos:
 #     consumer_key, consumer_secret, base_url, university_name
+#   smtp:
+#     user_name, password   (the outgoing mail account; for Gmail an app password, not the login one)
 #   app:
-#     host            (the public host, e.g. "app.example.com"; used in mailer links and as the
+#     host           (the public host, e.g. "app.example.com"; used in mailer links and as the
 #                      OAuth callback host, so set it in production)
 #     trusted_proxies (optional list of IPs or CIDRs, leave out when there is no reverse proxy)
 module InstanceSettings
@@ -36,6 +38,16 @@ module InstanceSettings
     def usos_university_name = (usos.university_name! if usos_configured?)
 
     def app_host = credentials.dig(:app, :host)
+
+    # Outgoing SMTP account. Read without raising: production.rb evaluates these at boot, and
+    # assets:precompile has no master key. A missing value surfaces as a delivery error instead.
+    def smtp_user_name = credentials.dig(:smtp, :user_name)
+
+    def smtp_password = credentials.dig(:smtp, :password)
+
+    # The sender address of every mail. Gmail rewrites any other From to the account's own address,
+    # so the SMTP account is the sender. The placeholder is used where no SMTP account exists (dev, test).
+    def mail_from = smtp_user_name.presence || 'from@example.com'
 
     # Public root URL of the app, nil without app.host. It is https whenever the app forces SSL.
     def app_url
